@@ -100,6 +100,13 @@ class ClusterDataset(Dataset):
         self.noise_enabled = training and self.radio_noise["enabled"]
         if self.noise_enabled and scattering_dir is not None:
             raise ValueError("radio_noise incompatible avec le scattering précalculé")
+        study_settings = [data_info[k].get('rr_study') for k in keys if data_info[k].get('rr_study')]
+        self.rr_study = bool(study_settings)
+        if study_settings:
+            if len(study_settings) != len(keys) or any(v != study_settings[0] for v in study_settings):
+                raise ValueError('RR study settings must be identical for every input/domain')
+            if mode != 'raw' or modalities not in (None, ['radio']) or scattering_dir is not None or self.noise_enabled or radio_preprocessing != 'historical':
+                raise ValueError('RR study requires raw inputs, no cached scattering or extra noise')
         self._noise_cache = {}
         self.include_targets = include_targets
         data_info = merge_cluster_labels(data_info) if include_targets else data_info
@@ -166,7 +173,7 @@ class ClusterDataset(Dataset):
         return torch.tensor(target, dtype=torch.long if self.task in BINARY_TASKS else torch.float32)
 
     def __getitem__(self, index):
-        if self.modalities is not None:
+        if self.modalities is not None and not self.rr_study:
             return self._modality_item(index)
         if self._matched is not None:
             return self._matched.item(self, index)
@@ -216,7 +223,12 @@ class ClusterDataset(Dataset):
                     size=self.size,
                     processed_dir=self.processed_dir,
                 )
-            channels = [torch.from_numpy(normalize(images["raw"]))]
+            if info.get('rr_study'):
+                from .rr_experimental import normalize_study
+                raw_normalized = normalize_study(images['raw'], info['rr_study'].get('normalization'))
+            else:
+                raw_normalized = normalize(images['raw'])
+            channels = [torch.from_numpy(raw_normalized)]
             if self.mode != "raw":
                 mask = images.get(
                     "chandra_mask", np.zeros((self.size, self.size), dtype=bool)

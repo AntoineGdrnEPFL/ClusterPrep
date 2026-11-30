@@ -25,8 +25,12 @@ def _identity(info, mode, size):
         stat = path.stat()
         sources[name] = [str(path), stat.st_size, stat.st_mtime_ns, stat.st_ctime_ns]
     identity = {"version": CACHE_VERSION, "mode": mode, "size": size, "sources": sources}
+    if info.get('radio_full_field', False):
+        identity['radio_full_field'] = 1
     if info.get("radio_source", "RAW") != "RAW":
         identity.update(radio_source=info["radio_source"], radio_preprocessing_version=1)
+    if info.get('rr_study'):
+        identity['rr_study'] = info['rr_study']
     return identity
 
 
@@ -35,6 +39,11 @@ def processed_paths(info, mode="raw", size=128, processed_dir="processed"):
     if mode not in {"raw", "pair"} or not isinstance(size, int) or size < 1:
         raise ValueError("mode raw/pair et size entier positif attendus")
     source = validate_radio_source(info.get("radio_source", "RAW"))
+    if info.get('radio_full_field', False):
+        processed_dir = Path(processed_dir) / 'radio_full_field_v1'
+    if info.get('rr_study'):
+        from .rr_simulated import digest
+        processed_dir = Path(processed_dir) / ('rr_study_' + digest(info['rr_study'])[:16])
     if source != "RAW":
         processed_dir = Path(processed_dir) / source
     cluster = quote(str(info["cluster_id"]), safe="+")

@@ -49,6 +49,22 @@ def preprocess(info, mode, size=128):
 
     raw, raw_header, raw_wcs = load_celestial_fits(resolve_radio_path(info))
     raw = raw.astype(np.float32)
+    if info.get('rr_study'):
+        if mode != 'raw':
+            raise ValueError('RR study transforms require raw-only inputs')
+        from .rr_experimental import reduce_study
+        small, small_wcs, audit = reduce_study(raw, raw_wcs, size, info['rr_study'].get('fov'))
+        return dict(raw=small, wcs=small_wcs, factor=audit['cropped_shape'][0]/size,
+                    radio_metadata={k: raw_header[k] for k in ('BMAJ', 'BMIN', 'BPA', 'BUNIT') if k in raw_header},
+                    rr_fov_audit=audit)
+    if info.get('radio_full_field', False):
+        if mode != 'raw':
+            raise ValueError('Full-field radio preprocessing requires raw mode')
+        from .field_grid import resize_field, resized_wcs
+        return dict(raw=resize_field(raw, (size, size)).astype(np.float32),
+                    factor=min(raw.shape)/size,
+                    wcs=resized_wcs(raw_wcs, raw.shape, (size, size)),
+                    radio_metadata={k: raw_header[k] for k in ('BMAJ', 'BMIN', 'BPA', 'BUNIT') if k in raw_header})
     ratio = min(raw.shape) // size
     if ratio < 1:
         raise ValueError(f"Carte radio sélectionnée trop petite (aucun padding implicite) : {info['cluster_id']}")

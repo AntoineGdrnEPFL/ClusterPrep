@@ -1,0 +1,44 @@
+{
+  "base_config": "../visibility.json",
+  "visible_registry": "../../../data/simulated_rr/visible_splits/registry.json",
+  "real_split_dir": "../../../data/simulated_rr/splits",
+  "output_dir": "../../../../results/visible_rr_dual_radio",
+  "fold": 1,
+  "training": {
+    "name": "visible_rr_dual_radio_fold_1",
+    "model": "dual_encoder_cnn",
+    "mode": "raw",
+    "modalities": [
+      "radio"
+    ],
+    "missing_modality_policy": "required",
+    "include_masks": false,
+    "task": "rr_binary",
+    "candidate_policy": "ignore",
+    "size": 128,
+    "seed": 42,
+    "device": "mps",
+    "epochs": 200,
+    "batch_size": 16,
+    "learning_rate": 5e-05,
+    "weight_decay": 0.1,
+    "augment": true,
+    "augmentation": {
+      "radio_noise": {
+        "enabled": false
+      }
+    },
+    "processed_dir": null,
+    "cache": true,
+    "num_workers": 0,
+    "use_compile": false,
+    "use_early_stopping": true,
+    "patience": 50,
+    "monitor": "val_loss",
+    "evaluate_test": false,
+    "model_params": {
+      "use_mask": false,
+      "use_coverage": false
+    }
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "data_dir": "../../../scratch/data/PSZ2/classified",
+  "split_dir": "../../data/simulated_rr/splits",
+  "output_dir": "../../results/simulated_rr_empirical",
+  "seed": 42,
+  "n_folds": 5,
+  "snapshots": [
+    {
+      "id": "S072",
+      "path": "../../../simulated_RR/RadioMaps_S072.hdf5",
+      "redshift": 0.4
+    }
+  ],
+  "halo_identity": "snapshot_local",
+  "projection_visibility": {},
+  "visible_only": false,
+  "generation": {
+    "realizations": 5,
+    "spectral_index": 1.2,
+    "reference_frequency_mhz": 1400.0,
+    "observed_frequency_mhz": 144.0,
+    "luminosity_units": "log10_erg_s-1_Hz-1_kpc-2",
+    "cosmology": {
+      "name": "Planck18"
+    },
+    "noise_smoothing_sigma": 1.5,
+    "galleries": true,
+    "noise_model": "empirical_psd",
+    "empirical_patch_side": 64
+  },
+  "experiments": {
+    "A": {
+      "threshold": [
+        0.1,
+        0.5
+      ],
+      "amplitude": 1.0
+    },
+    "B": {
+      "threshold": [
+        0.1,
+        0.5
+      ],
+      "amplitude": [
+        1.0,
+        4.0
+      ]
+    },
+    "C": {
+      "threshold": null,
+      "amplitude": [
+        1.0,
+        4.0
+      ]
+    }
+  },
+  "training": {
+    "model": "cnn",
+    "device": "cpu",
+    "epochs": 200,
+    "batch_size": 16,
+    "size": 128,
+    "augment": true,
+    "processed_dir": null,
+    "use_compile": false,
+    "use_early_stopping": true,
+    "patience": 50,
+    "augmentation": {
+      "radio_noise": {
+        "enabled": false
+      }
+    }
+  },
+  "cnn_preprocessing": {
+    "fov": {
+      "mode": "full_field"
+    },
+    "normalization": {
+      "mode": "noise_referenced",
+      "lower_sigma": -1,
+      "upper_sigma": 10
+    }
+  }
+}

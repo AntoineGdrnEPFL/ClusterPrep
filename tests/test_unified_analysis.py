@@ -469,3 +469,108 @@ def test_ignore_code_version_is_opt_in_and_preserves_other_guards(make_run):
     assert len(a.aggregate_metrics(a.metrics_table(runs))) == 3
     runs[0].analysis_ignore_code_version = False
     assert runs[0].configuration_id == original[0]
+
+
+def simulation_external_run(make_run, name, fold=0):
+    from clusterprep.rr_simulated import digest, checksum
+    path = make_run(name)
+    frame = pd.read_csv(path/'test_predictions.csv')
+    (path/'test_predictions.csv').unlink()
+    splits = json.loads((path/'splits.json').read_text())
+    outer = dict(real_samples=splits['samples'], n_folds=5)
+    generation = dict(outer=outer, fold=dict(fold=fold,train=['t'],validation=['v'],test=['a','b','c','d']))
+    generation['fingerprint']=digest(generation)
+    write(path.parent.parent/'generation.json',generation)
+    splits['reserved_external_test']=splits['test']+['simulation_reserved']
+    splits['test']=[]
+    splits['samples']={k:v for k,v in splits['samples'].items() if k in ['t','v']}
+    splits['split_config']=dict(visible_registry='registry.json',manifest_fingerprint=generation['fingerprint'])
+    write(path/'splits.json',splits)
+    (path/'best.pt').write_bytes(b'analysis does not deserialize checkpoints')
+    records=[dict(key=r.key,cluster_id=r.cluster_id,has_chandra=False,label=r.label,prediction=r.prediction,
+        probabilities=[r.probability_DE,r.probability_NDE]) for r in frame.itertuples()]
+    write(path/'real_test_evaluation.json',dict(domain='held-out real observations only',threshold=.5,
+        splits_sha256=checksum(path/'splits.json'),checkpoint_sha256=checksum(path/'best.pt'),predictions=records))
+    return path
+
+
+def test_separate_real_test_and_simulation_fold_identity(make_run):
+    first=simulation_external_run(make_run,'fold_0/training/run',0)
+    second=simulation_external_run(make_run,'fold_1/training/run',1)
+    before=(first/'splits.json').read_bytes()
+    a0,a1=a.load_run(first),a.load_run(second)
+    assert (a0.fold,a1.fold)==(0,1)
+    assert a0.configuration_id==a1.configuration_id
+    assert len(a0.predictions['test'])==4
+    assert a0.splits['test']==['a','b','c','d']
+    assert score_run(a0)[0]['accuracy']==.75
+    assert (first/'splits.json').read_bytes()==before
+
+
+@pytest.mark.parametrize('damage',['checksum','keys','checkpoint'])
+def test_separate_real_test_rejects_wrong_provenance(make_run,damage):
+    path=simulation_external_run(make_run,'fold_0/training/run')
+    report=json.loads((path/'real_test_evaluation.json').read_text())
+    if damage=='checksum': report['splits_sha256']='wrong'
+    elif damage=='checkpoint': report['checkpoint_sha256']='wrong'
+    else: report['predictions'][0]['key']='outside_reserved'
+    write(path/'real_test_evaluation.json',report)
+    run=a.load_run(path)
+    assert 'test' not in run.predictions
+    assert any('provenance' in message for message in run.issues)
+
+
+def copied_simulation_run(make_run, tmp_path, fold):
+    import shutil
+    from clusterprep.rr_simulated import checksum
+    original=simulation_external_run(make_run,f'original/fold_{fold}/training/run',fold)
+    splits=json.loads((original/'splits.json').read_text())
+    splits['samples']['t'].update(simulation_group_id='Halo001',
+        raw_path=str(original.parent.parent/'fits/example.fits'))
+    write(original/'splits.json',splits)
+    report=json.loads((original/'real_test_evaluation.json').read_text())
+    report['splits_sha256']=checksum(original/'splits.json')
+    write(original/'real_test_evaluation.json',report)
+    copied=tmp_path/'summary'/f'fold_{fold}'/'run'
+    shutil.copytree(original,copied)
+    return copied,original.parent.parent/'generation.json'
+
+
+def test_copied_simulation_runs_recover_verified_folds(make_run,tmp_path):
+    first,_=copied_simulation_run(make_run,tmp_path,0)
+    second,_=copied_simulation_run(make_run,tmp_path,1)
+    runs=[a.load_run(first),a.load_run(second)]
+    assert [r.fold for r in runs]==[0,1]
+    assert len({r.configuration_id for r in runs})==1
+    assert all(len(r.predictions['test'])==4 for r in runs)
+    # No generation file is copied or synthesized in the summary directory.
+    assert not list((tmp_path/'summary').rglob('generation.json'))
+
+
+def test_copied_simulation_rejects_changed_provenance(make_run,tmp_path):
+    copied,generation_path=copied_simulation_run(make_run,tmp_path,0)
+    generation=json.loads(generation_path.read_text())
+    generation['fold']['fold']=4
+    write(generation_path,generation)
+    run=a.load_run(copied)
+    assert run.fold is None
+    assert 'test' not in run.predictions
+    assert any('fingerprint' in issue for issue in run.issues)
+
+
+def test_reserved_real_test_keeps_protocol_before_evaluation(make_run,tmp_path):
+    from clusterprep.rr_simulated import checksum
+    from clusterprep.analysis.comparison import protocol_id
+    paths=[copied_simulation_run(make_run,tmp_path,i)[0] for i in (0,1)]
+    for path in paths:
+        splits=json.loads((path/'splits.json').read_text())
+        splits['reserved_external_test']=['a','b','c','d']
+        write(path/'splits.json',splits)
+        report=json.loads((path/'real_test_evaluation.json').read_text())
+        report['splits_sha256']=checksum(path/'splits.json')
+        write(path/'real_test_evaluation.json',report)
+    (paths[1]/'real_test_evaluation.json').unlink()
+    completed,pending=map(a.load_run,paths)
+    assert protocol_id(completed,'validation')==protocol_id(pending,'validation')
+    assert completed.configuration_id==pending.configuration_id
+    assert 'test' in completed.predictions and 'test' not in pending.predictions

@@ -1692,6 +1692,8 @@ def _run(
         output_names,
         task=config.task,
     )
+    _json(run_dir / "validation_predictions.json", val_predictions)
+    _json(run_dir / "test_predictions.json", test_predictions)
     results = {
         "schema_version": 2,
         "run_id": run_dir.name,

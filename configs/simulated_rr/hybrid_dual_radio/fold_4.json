@@ -1,0 +1,49 @@
+{
+  "base_config": "../visibility.json",
+  "output_dir": "../../../../results/hybrid_rr_dual_radio",
+  "fold": 4,
+  "training": {
+    "name": "hybrid_rr_dual_radio_fold_4",
+    "model": "dual_encoder_cnn",
+    "mode": "raw",
+    "modalities": [
+      "radio"
+    ],
+    "missing_modality_policy": "required",
+    "include_masks": false,
+    "task": "rr_binary",
+    "candidate_policy": "ignore",
+    "size": 128,
+    "seed": 42,
+    "device": "mps",
+    "epochs": 200,
+    "batch_size": 16,
+    "learning_rate": 5e-05,
+    "weight_decay": 0.1,
+    "augment": true,
+    "augmentation": {
+      "radio_noise": {
+        "enabled": false
+      }
+    },
+    "processed_dir": null,
+    "cache": true,
+    "num_workers": 0,
+    "use_compile": false,
+    "use_early_stopping": true,
+    "patience": 50,
+    "monitor": "val_loss",
+    "evaluate_test": false,
+    "model_params": {
+      "use_mask": false,
+      "use_coverage": false
+    }
+  },
+  "random_selection": {
+    "seed": 42,
+    "halo_count": 200,
+    "projections_per_halo": 1,
+    "n_folds": 5
+  },
+  "real_registry": "../../../data/real_rr/splits/registry.json"
+}

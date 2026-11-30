@@ -10,6 +10,8 @@ requires-python = ">=3.10"
 dependencies = ["numpy", "scipy", "astropy", "reproject", "torch", "torchvision", "scikit-learn", "iterative-stratification>=0.1.9", "matplotlib", "tqdm"]
 
 [project.optional-dependencies]
+simulated = ["h5py>=3.8"]
+visibility = ["h5py>=3.8", "streamlit>=1.40,<2", "pandas"]
 test = ["pytest>=8"]
 analysis = ["pandas", "jupyterlab", "nbformat", "nbclient", "ipykernel"]
 download = ["requests", "beautifulsoup4"]

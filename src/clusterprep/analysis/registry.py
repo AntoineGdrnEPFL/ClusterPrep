@@ -50,6 +50,8 @@ def matched_fold(split_config):
 def configuration_split(split_config):
     """Keep shared protocol provenance while excluding the selected fold."""
     result = {k: v for k, v in split_config.items() if k != 'fold_index'}
+    if result.get('simulation_protocol'):
+        result.pop('manifest_fingerprint', None)
     fold = matched_fold(split_config)
     if fold is not None:
         result.pop('fold')
@@ -67,6 +69,7 @@ class TrainingRun:
     splits: dict = field(default_factory=dict)
     history: list = field(default_factory=list)
     predictions: dict = field(default_factory=dict)
+    external_test: dict = field(default_factory=dict)
     issues: list = field(default_factory=list)
     status: str = 'incomplete'
     thresholds: dict | None = None
@@ -192,7 +195,8 @@ class TrainingRun:
 def _load_predictions(run, split):
     path = run.path / f'{split}_predictions.csv'
     epoch_path = run.path / 'validation_epochs' / f"epoch_{run.metrics.get('best_epoch')}.json"
-    if not path.exists() and not (split == 'validation' and epoch_path.exists()):
+    external = run.external_test if split == 'test' and not path.exists() else {}
+    if not path.exists() and not external and not (split == 'validation' and epoch_path.exists()):
         if run.splits.get(split):
             run.issues.append(f'{split}: detailed predictions missing')
         return pd.DataFrame()
@@ -200,7 +204,7 @@ def _load_predictions(run, split):
     if path.exists():
         frame = pd.read_csv(path, dtype={'key': str, 'cluster_id': str})
     else:
-        records = json.loads(epoch_path.read_text())
+        records = external['predictions'] if external else json.loads(epoch_path.read_text())
         normalized = []
         for record in records:
             row = {k: record[k] for k in ('key', 'cluster_id', 'has_chandra')}
@@ -214,7 +218,8 @@ def _load_predictions(run, split):
                 row.update(label=record['label'], prediction=record['prediction'])
             normalized.append(row)
         frame = pd.DataFrame(normalized)
-        run.issues.append(f'validation: loaded epoch {run.metrics.get("best_epoch")} predictions (run best/last, not pooled OOF)')
+        if not external:
+            run.issues.append(f'validation: loaded epoch {run.metrics.get("best_epoch")} predictions (run best/last, not pooled OOF)')
     required = {'key', 'cluster_id', 'has_chandra'} | {f'probability_{n}' for n in names}
     required |= ({'label', 'prediction'} if run.task_type == 'binary' else {f'label_{n}' for n in names})
     if not names or not required <= set(frame):
@@ -288,6 +293,82 @@ def _load_predictions(run, split):
     return frame
 
 
+def _simulation_generation(run, expected):
+    """Resolve copied runs through recorded simulated FITS paths, never folder names."""
+    from ..rr_simulated import digest
+    candidates = [run.path.parent.parent/'generation.json']
+    candidates.extend(Path(sample['raw_path']).parent.parent/'generation.json'
+                      for sample in run.splits.get('samples', {}).values()
+                      if sample.get('simulation_group_id') is not None and sample.get('raw_path'))
+    found = False
+    for path in dict.fromkeys(candidates):
+        if not path.is_file():
+            continue
+        found = True
+        generation = read_json(path)
+        if generation.get('fingerprint') != expected:
+            continue
+        if digest({k:v for k,v in generation.items() if k != 'fingerprint'}) != expected:
+            raise ValueError('Simulation generation fingerprint disagrees with contents')
+        return generation
+    if found:
+        raise ValueError('No simulation generation fingerprint matches the saved run')
+    raise ValueError('Simulation provenance missing at original and recorded FITS locations')
+
+
+def _simulation_artifacts(run):
+    """Recover verified fold provenance and a separately evaluated real-only test.
+
+    Only the in-memory analysis view changes; training artifacts remain untouched.
+    """
+    split = run.splits.get('split_config', {})
+    from ..rr_simulated import checksum, digest
+    if split.get('real_registry'):
+        from ..train_real_rr import saved_fold
+        registry, fold = saved_fold(split)
+        outer = dict(real_samples=registry['samples'])
+    else:
+        if not split.get('visible_registry') or not split.get('manifest_fingerprint'):
+            return
+        from ..rr_simulated import checksum, digest
+        generation = _simulation_generation(run, split['manifest_fingerprint'])
+        fold, outer = generation['fold'], generation['outer']
+        split.update(fold_index=fold['fold'], n_folds=outer['n_folds'],
+            simulation_protocol=digest({k:v for k,v in generation.items() if k not in ('fingerprint','fold')}))
+    # A reserved real-only test defines the same protocol whether or not its
+    # evaluation has run yet. Restore its metadata without fabricating scores.
+    reserved = run.splits.get('reserved_external_test', [])
+    if not run.splits.get('test') and set(reserved) == set(fold['test']):
+        run.splits.setdefault('samples', {}).update({k:outer['real_samples'][k] for k in fold['test']})
+        run.splits['test'] = list(fold['test'])
+    path = run.path/'real_test_evaluation.json'
+    # Standard test predictions keep priority; never silently substitute real-only
+    # results for an existing mixed test.
+    if not path.exists() or (run.path/'test_predictions.csv').exists():
+        return
+    report = read_json(path)
+    if report.get('domain') != 'held-out real observations only' or report.get('threshold') != .5:
+        raise ValueError('Unsupported external test domain/threshold')
+    if report.get('splits_sha256') != checksum(run.path/'splits.json'):
+        raise ValueError('External real test split fingerprint changed')
+    if (run.path/'best.pt').exists() and report.get('checkpoint_sha256') != checksum(run.path/'best.pt'):
+        raise ValueError('External real test checkpoint fingerprint changed')
+    expected = set(fold['test'])
+    records = report['predictions']
+    if len(records) != len(expected) or {r['key'] for r in records} != expected:
+        raise ValueError('External real test does not match reserved real observations')
+    reserved = run.splits.get('reserved_external_test',run.splits.get('test',[]))
+    if not expected <= set(reserved):
+        raise ValueError('External real test is outside reserved partition')
+    development = {outer['real_samples'][k]['cluster_id'] for p in ('train','validation') for k in fold[p]}
+    if any(outer['real_samples'][k]['cluster_id'] in development for k in expected):
+        raise ValueError('External real test overlaps real development clusters')
+    run.splits.setdefault('samples', {}).update({k:outer['real_samples'][k] for k in expected})
+    run.splits['test'] = list(fold['test'])
+    run.external_test = report
+    run.issues.append('test: loaded separately evaluated real-only test (no simulated test samples)')
+
+
 def load_run(directory):
     run = TrainingRun(Path(directory).resolve())
     artifacts = {}
@@ -337,6 +418,10 @@ def load_run(directory):
             run.thresholds = None
     else:
         run.threshold_policy = {'method': 'argmax', 'class_order': run.labels}
+    try:
+        _simulation_artifacts(run)
+    except (ValueError, KeyError, TypeError, OSError) as exc:
+        run.issues.append(f'Simulation/external test provenance: {exc}')
     split_config = run.splits.get('split_config', {})
     run.fold = split_config.get('fold_index') if split_config.get('n_folds') else None
     if run.fold is None:
