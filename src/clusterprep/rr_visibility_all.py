@@ -3,6 +3,8 @@
 The observation recipe intentionally matches rr_visibility.run. Kept separate so
 historical pilot fingerprints remain valid; this module has its own fingerprint.
 """
+from .paths import project_root
+
 import argparse
 import fcntl
 import json
@@ -259,7 +261,7 @@ def run(config_path, source, output, annotations, seed=42, fold_index=0, limit=N
 
 
 def main():
-    project = Path(__file__).resolve().parents[3]
+    project = project_root()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--config', type=Path, default=project/'clusterprep/configs/simulated_rr/visibility.json')
     parser.add_argument('--source', type=Path, default=project/'simulated_RR')

@@ -1,4 +1,6 @@
 """Phase 5: paired RR/RH inventory and provisional splits; never trains models."""
+from .paths import project_root
+
 from collections import Counter
 from copy import deepcopy
 import csv
@@ -327,7 +329,7 @@ def build_cohort(project, output, *, candidate_policy='positive', seed=42):
 def main():
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--project', type=Path, default=Path(__file__).resolve().parents[3])
+    parser.add_argument('--project', type=Path, default=project_root())
     parser.add_argument('--output', type=Path)
     parser.add_argument('--candidate-policy', choices=['positive', 'ignore'], default='positive')
     parser.add_argument('--seed', type=int, default=42)

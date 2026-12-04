@@ -10,6 +10,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from pathlib import Path
+from .paths import resolve_path
 from collections.abc import Mapping
 import math
 import re
@@ -152,8 +153,9 @@ def validate_transfer_modules(model: nn.Module) -> dict[str, nn.Module]:
 
 def read_checkpoint_state(checkpoint_path: str | Path) -> dict[str, torch.Tensor]:
     """Read weights from a plain state_dict or a supported checkpoint wrapper."""
+    from .paths import resolve_path
     checkpoint = torch.load(
-        Path(checkpoint_path), map_location="cpu", weights_only=True
+        resolve_path(checkpoint_path), map_location="cpu", weights_only=True
     )
     return checkpoint_state(checkpoint)
 
@@ -200,7 +202,7 @@ def prepare_transfer_source(target_model, config, factory):
 
     transfer = config.transfer
     modules = validate_transfer_plan(target_model, transfer)
-    source_dir = Path(transfer.source_experiment).expanduser().resolve()
+    source_dir = resolve_path(transfer.source_experiment)
     metadata = json.loads((source_dir / "config.json").read_text())
     raw = metadata.get("config", metadata)
     source_config = ExperimentConfig(**raw)

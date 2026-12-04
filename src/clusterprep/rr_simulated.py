@@ -13,7 +13,8 @@ def digest(value):
 
 def checksum(path):
     h = hashlib.sha256()
-    with open(path, 'rb') as stream:
+    from .paths import resolve_path
+    with resolve_path(path).open('rb') as stream:
         for chunk in iter(lambda: stream.read(1024 * 1024), b''):
             h.update(chunk)
     return h.hexdigest()
@@ -24,11 +25,13 @@ def seed_for(seed, *parts):
 
 
 def read_json(path):
-    return json.loads(Path(path).read_text())
+    from .paths import resolve_path
+    return json.loads(resolve_path(path).read_text())
 
 
 def write_json(path, value, *, immutable=False):
-    path = Path(path)
+    from .paths import resolve_path
+    path = resolve_path(path)
     if immutable and path.exists():
         if read_json(path) != value:
             raise ValueError(f'Existing artifact differs; choose a new output directory: {path}')
@@ -40,14 +43,10 @@ def write_json(path, value, *, immutable=False):
 
 
 def load_config(path):
+    from .paths import resolve_path
+    path = resolve_path(path)
     config = read_json(path)
-    base = Path(path).resolve().parent
-    for key in ('data_dir', 'split_dir', 'output_dir'):
-        config[key] = str((base / config[key]).resolve())
-    if config.get('relic_masks'):
-        config['relic_masks'] = {k: str((base / v).resolve()) for k,v in config['relic_masks'].items()}
     for snapshot in config['snapshots']:
-        snapshot['path'] = str((base / snapshot['path']).resolve())
         z = snapshot.get('redshift')
         if not isinstance(z, (int, float)) or not 0 < z < 100:
             raise ValueError('Each snapshot needs an explicit, verified positive redshift (no filename inference)')
@@ -59,7 +58,8 @@ def load_config(path):
             raise ValueError('Snapshot IDs must be filename-safe')
     config.setdefault('seed', 42)
     config.setdefault('n_folds', 5)
-    return config
+    from .paths import resolve_config
+    return resolve_config(config, config_path=path, relative="config")
 
 
 def audit_fold(outer, fold):

@@ -1,0 +1,6 @@
+# Template, not a runnable environment. Fill from the assigned CSCS platform.
+# See https://docs.cscs.ch/software/container-engine/run/
+image = "REQUIRED_VALIDATED_IMAGE_AT_IMMUTABLE_DIGEST"
+# Bind verified input/config/source and writable cache/run paths explicitly.
+mounts = []
+# Add only hooks/settings confirmed for the allocated platform's CUDA image.

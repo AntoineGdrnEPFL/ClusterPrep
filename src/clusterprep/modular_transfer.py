@@ -206,13 +206,14 @@ class TransferError(ValueError):
 def _load_source(spec, factory, checkpoint_cache):
     from .models import output_names_for_task, task_for_output_names
     from .training import ExperimentConfig
-    path = Path(spec["checkpoint"]).expanduser().resolve()
+    from .paths import resolve_path
+    path = resolve_path(spec["checkpoint"])
     if path not in checkpoint_cache:
         checkpoint_cache[path] = torch.load(path, map_location="cpu", weights_only=True)
     checkpoint = checkpoint_cache[path]
     metadata_origin = "checkpoint"
     if "config_path" in spec:
-        config_path = Path(spec["config_path"]).expanduser().resolve()
+        config_path = resolve_path(spec["config_path"])
         metadata = json.loads(config_path.read_text())
         metadata_origin = str(config_path)
     elif isinstance(checkpoint, Mapping) and isinstance(checkpoint.get("config"), dict):

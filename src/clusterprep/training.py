@@ -84,7 +84,7 @@ class ExperimentConfig(TrainingConfig):
     processed_dir: str | None = "processed"
     verbose: bool = True
     num_workers: int = 0
-    device: str = "mps"
+    device: str = "auto"
     monitor: str = "val_loss"
     min_delta: float = 0.0
     class_weight: str = "balanced"
@@ -627,6 +627,8 @@ class Trainer:
         input_adapter=None,
         n_train=None,
     ):
+        from .devices import resolve_device
+        device = resolve_device(device)
         self.model = model.to(device)
         # Keep model identity and checkpoint keys independent of OptimizedModule.
         # Build once per Trainer, never once per epoch or batch.
@@ -1106,6 +1108,10 @@ def run_experiment(
     input_adapter(batch) peut remplacer cette entrée par un tenseur, tuple ou dict.
     Chaque appel crée un répertoire unique et ne remplace aucune expérience.
     """
+    from .paths import relocate_tree, resolve_path, resolve_config, project_root
+    data_info = relocate_tree(data_info)
+    config = type(config)(**resolve_config(asdict(config), config_path=project_root()/"runtime.json"))
+    output_dir = resolve_path(output_dir, role="outputs")
     if not isinstance(use_val, bool):
         raise ValueError("use_val doit être booléen")
     from .io import select_radio_source
@@ -1287,7 +1293,9 @@ def _run(
     random.seed(config.seed)
     np.random.seed(config.seed)
     torch.manual_seed(config.seed)
-    device = torch.device(config.device)
+    from .devices import resolve_device
+    device = resolve_device(config.device)
+    config = replace(config, device=str(device))
 
     if config.modalities is not None:
         from .modalities import fit_normalization

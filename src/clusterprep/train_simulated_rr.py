@@ -132,14 +132,15 @@ def train(config, fold_index, experiment):
     return run
 
 
-def evaluate_final(config, run):
+def evaluate_final(config, run, *, device="cpu", output=None):
     """Evaluate one frozen, preselected checkpoint; never fit on the final data."""
     import torch
     from torch.utils.data import DataLoader
     from .training import ExperimentConfig, Trainer
     from .models import build_model
     from .dataset import ClusterDataset
-    run = Path(run)
+    from .paths import resolve_path
+    run = resolve_path(run)
     selection = read_json(run / 'simulated_rr_validation.json')
     if selection.get('cnn_preprocessing') != config.get('cnn_preprocessing'):
         raise ValueError('CNN preprocessing changed since training')
@@ -149,13 +150,15 @@ def evaluate_final(config, run):
     if manifest['fingerprint'] != selection['manifest_fingerprint']:
         raise ValueError('Final evaluation manifest differs from training')
     checkpoint = torch.load(run / 'best.pt', map_location='cpu', weights_only=True)
-    options = {**checkpoint['config'], 'use_compile': False, 'use_scheduler': False}
+    from .devices import resolve_device
+    device = str(resolve_device(device))
+    options = {**checkpoint['config'], 'use_compile': False, 'use_scheduler': False, 'device': device}
     cfg = ExperimentConfig(**options)
     model = build_model(cfg, 2, input_shape=(1, cfg.size, cfg.size))
     model.load_state_dict(checkpoint['model_state_dict'])
     names = ('non_RR', 'RR')
     counts = [sum('RR' not in info[k]['labels'] for k in splits[0]), sum('RR' in info[k]['labels'] for k in splits[0])]
-    trainer = Trainer(model, cfg, names, counts, device='cpu', steps_per_epoch=1, n_train=len(splits[0]))
+    trainer = Trainer(model, cfg, names, counts, device=device, steps_per_epoch=1, n_train=len(splits[0]))
     # Refuse changed test files, using hashes recorded before any training.
     for key in splits[2]:
         if checksum(info[key]['raw_path']) != info[key]['hash']:
@@ -167,7 +170,7 @@ def evaluate_final(config, run):
     report = dict(domain='held-out real LoTSS only', label_assumption=LABEL_ASSUMPTION,
                   threshold_source='frozen synthetic/real validation', checkpoint_sha256=selection['checkpoint_sha256'],
                   metrics=metrics(rows, selection['metrics']['threshold']), predictions=rows)
-    write_json(run / 'simulated_rr_final.json', report, immutable=True)
+    write_json(output if output is not None else run / 'simulated_rr_final.json', report, immutable=True)
     return report
 
 
@@ -177,10 +180,14 @@ def main():
     parser.add_argument('--fold', type=int)
     parser.add_argument('--experiment', choices=['A', 'B', 'C'], default='A')
     parser.add_argument('--evaluate-final', metavar='SELECTED_RUN')
+    parser.add_argument("--device")
+    parser.add_argument("--evaluation-output")
     args = parser.parse_args()
     config = load_config(args.config)
+    if args.device:
+        config.setdefault("training", {})["device"] = args.device
     if args.evaluate_final:
-        print(evaluate_final(config, args.evaluate_final))
+        print(evaluate_final(config, args.evaluate_final, device=args.device or "cpu", output=args.evaluation_output))
     elif args.fold is not None:
         print(train(config, args.fold, args.experiment))
     else:

@@ -10,6 +10,7 @@ import importlib.metadata
 import platform
 import json
 from pathlib import Path
+from .paths import resolve_path
 import uuid
 import warnings
 
@@ -262,7 +263,7 @@ def audit_initialization(config, info, train, test, folds):
     pending = _sources(config.transfer)
     while pending:
         source = pending.pop(0)
-        checkpoint = Path(source['checkpoint']).expanduser().resolve()
+        checkpoint = resolve_path(source['checkpoint'])
         identity = (str(checkpoint), source.get('config_path'))
         if identity in seen:
             continue
@@ -271,7 +272,7 @@ def audit_initialization(config, info, train, test, folds):
         entries.append(entry)
         payload = torch.load(checkpoint, map_location='cpu', weights_only=True)
         if source.get('config_path'):
-            metadata_path = Path(source['config_path']).expanduser().resolve()
+            metadata_path = resolve_path(source['config_path'])
             entry['config_path'] = str(metadata_path)
             entry['config_sha256'] = _digest(metadata_path)
             metadata = _read(metadata_path)

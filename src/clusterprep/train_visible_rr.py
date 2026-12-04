@@ -9,12 +9,11 @@ PARTITIONS = ('train', 'validation', 'test')
 
 
 def load_settings(path):
-    path = Path(path).resolve()
+    from .paths import resolve_path
+    path = resolve_path(path)
     settings = read_json(path)
-    for key in ('base_config', 'visible_registry', 'real_split_dir', 'real_registry', 'output_dir'):
-        if key in settings:
-            settings[key] = str((path.parent/settings[key]).resolve())
-    return settings
+    from .paths import resolve_config
+    return resolve_config(settings, config_path=path, relative="config")
 
 
 def audit_mixed(outer, fold):
@@ -48,6 +47,7 @@ def audit_mixed(outer, fold):
 
 
 def prepare(settings):
+    from .paths import resolve_path
     random_selection = 'random_selection' in settings
     if random_selection:
         from .random_rr_selection import select
@@ -96,7 +96,7 @@ def prepare(settings):
     for row in rows:
         snap = snapshots[row['snapshot']]
         if (row['label'] != 1 or row['annotation'] != ('Assumed RR positive' if random_selection else 'Visible RR') or
-            Path(row['hdf5_path']).resolve() != Path(snap['path']).resolve() or
+            resolve_path(row['hdf5_path']) != resolve_path(snap['path']) or
             row['source_sha256'] != hashes[row['snapshot']] or row['redshift'] != snap['redshift']):
             raise ValueError('Selected projection provenance differs from observation config')
         partition = next(p for p in PARTITIONS if row['sample_id'] in simulated[p])
@@ -203,7 +203,7 @@ def run(settings, *, prepare_only=False, generate_only=False, evaluate_test=Fals
     return result
 
 
-def evaluate_real(run_directory):
+def evaluate_real(run_directory, *, device="cpu", output=None):
     """Evaluate the frozen checkpoint on its saved, held-out real observations only."""
     import torch
     from torch.utils.data import DataLoader
@@ -211,7 +211,8 @@ def evaluate_real(run_directory):
     from .models import build_model
     from .dataset import ClusterDataset
     from .train_simulated_rr import aggregate_predictions, metrics
-    root = Path(run_directory).resolve()
+    from .paths import resolve_path
+    root = resolve_path(run_directory)
     saved = read_json(root/'splits.json')
     metadata = read_json(root/'config.json')
     info = dict(saved['samples'])
@@ -246,7 +247,9 @@ def evaluate_real(run_directory):
     checkpoint = torch.load(root/'best.pt', map_location='cpu', weights_only=True)
     if checkpoint['config'] != metadata['config']:
         raise ValueError('Checkpoint and saved training configuration disagree')
-    options = {**checkpoint['config'], 'use_compile':False, 'use_scheduler':False, 'device':'cpu'}
+    from .devices import resolve_device
+    device = str(resolve_device(device))
+    options = {**checkpoint['config'], 'use_compile':False, 'use_scheduler':False, 'device':device}
     cfg = ExperimentConfig(**options)
     names = metadata['class_names']
     if cfg.task != 'rr_binary' or cfg.modalities != ['radio'] or names[-1] != 'RR':
@@ -254,7 +257,7 @@ def evaluate_real(run_directory):
     model = build_model(cfg, len(names))
     model.load_state_dict(checkpoint['model_state_dict'])
     trainer = Trainer(model, cfg, names, [metadata['train_class_counts'][n] for n in names],
-                      device='cpu', steps_per_epoch=1, n_train=len(saved['train']))
+                      device=device, steps_per_epoch=1, n_train=len(saved['train']))
     dataset = ClusterDataset(info,keys,names,size=cfg.size,mode='raw',task=cfg.task,
         candidate_policy=cfg.candidate_policy,processed_dir=None,augment=False,
         modalities=['radio'],missing_modality_policy='required',include_masks=False)
@@ -264,8 +267,9 @@ def evaluate_real(run_directory):
         splits_sha256=checksum(root/'splits.json'), threshold=.5,
         threshold_source='Fixed before test; no fitting on test observations',
         metrics=metrics(grouped,.5), predictions=predictions, grouped_predictions=grouped)
-    write_json(root/'real_test_evaluation.json',report)
-    return root/'real_test_evaluation.json'
+    destination = resolve_path(output) if output is not None else root/'real_test_evaluation.json'
+    write_json(destination, report)
+    return destination
 
 
 def main():
@@ -276,15 +280,20 @@ def main():
     modes.add_argument('--generate-only',action='store_true')
     modes.add_argument('--evaluate-real', metavar='RUN_DIRECTORY', help='Evaluate saved best.pt on held-out real data only; no training')
     parser.add_argument('--evaluate-test',action='store_true',help='Also evaluate test after training; default keeps test unused')
+    parser.add_argument("--device")
+    parser.add_argument("--evaluation-output")
     args=parser.parse_args()
     if args.evaluate_real:
         if args.evaluate_test or args.config:
             parser.error('--evaluate-real uses the saved run; omit --config and --evaluate-test')
-        print(evaluate_real(args.evaluate_real))
+        print(evaluate_real(args.evaluate_real, device=args.device or "cpu", output=args.evaluation_output))
         return
     if not args.config:
         parser.error('--config is required for training/preparation')
-    print(run(load_settings(args.config),prepare_only=args.prepare_only,generate_only=args.generate_only,evaluate_test=args.evaluate_test))
+    settings = load_settings(args.config)
+    if args.device:
+        settings["training"]["device"] = args.device
+    print(run(settings,prepare_only=args.prepare_only,generate_only=args.generate_only,evaluate_test=args.evaluate_test))
 
 
 if __name__ == '__main__':

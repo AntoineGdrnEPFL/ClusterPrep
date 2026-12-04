@@ -17,6 +17,6 @@ for experiment in A C; do
     for fold in {0..4}; do
         config="clusterprep/configs/planck/${geometry}/${experiment}/fold_${fold}.json"
         echo "Planck ${experiment}, ${geometry}, fold ${fold}: training + final test"
-        "$workspace/.venv/bin/python" -m clusterprep "$config" "$@"
+        "${PYTHON_BIN:-python3}" -m clusterprep "$config" "$@"
     done
 done

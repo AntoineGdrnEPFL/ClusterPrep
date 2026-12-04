@@ -52,6 +52,12 @@ class ClusterDataset(Dataset):
         planck=None,
     ):
 
+        from .paths import relocate_tree, resolve_path
+        data_info = relocate_tree(data_info)
+        processed_dir = resolve_path(processed_dir, role="processed") if processed_dir is not None else None
+        scattering_dir = resolve_path(scattering_dir, role="scattering") if scattering_dir is not None else None
+        matched_cache_dir = resolve_path(matched_cache_dir, role="caches") if matched_cache_dir is not None else None
+        planck = relocate_tree(planck)
         if radio_preprocessing not in {"historical", "matched_resolution"}:
             raise ValueError("radio_preprocessing: historical or matched_resolution")
         if radio_preprocessing == "historical" and any(

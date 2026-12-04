@@ -3,6 +3,8 @@
 No reprojection, model changes, normalization for statistics, or training-cache
 writes. Standalone JSON configuration, content-validated per-modality checkpoints.
 """
+from .paths import project_root
+
 from pathlib import Path
 import argparse
 import hashlib
@@ -275,7 +277,7 @@ def _csv(path, frame):
 def run_diagnostic(config, *, progress=True):
     """Measure one row per catalogue cluster/product, including missing sources."""
     validation, output = Path(config['validation_dir']).resolve(), Path(config['output_dir']).resolve()
-    project = Path(__file__).resolve().parents[3]
+    project = project_root()
     protected = [validation, project/'processed', project/'results', project/'scratch/data', project/'clusterprep']
     if any(output == p or output.is_relative_to(p) or p.is_relative_to(output) for p in protected):
         raise ValueError('Diagnostic output must be independent of validation, sources, code and training caches')

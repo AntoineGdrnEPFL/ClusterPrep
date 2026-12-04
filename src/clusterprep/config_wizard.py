@@ -223,7 +223,7 @@ def create_config(output_path=None, *, input_fn=None, print_fn=None):
                         import torch
 
                         try:
-                            return torch.device(value).type in {"cpu", "mps", "cuda"}
+                            return value == "auto" or torch.device(value).type in {"cpu", "mps", "cuda"}
                         except (ValueError, RuntimeError):
                             return False
                     return _valid_field(config, key, value)

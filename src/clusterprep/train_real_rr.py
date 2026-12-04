@@ -8,10 +8,10 @@ from .splits import split_data_keys
 
 
 def load_settings(path):
-    path=Path(path).resolve(); settings=read_json(path)
-    for key in ('data_dir','split_dir','output_dir'):
-        settings[key]=str((path.parent/settings[key]).resolve())
-    return settings
+    from .paths import resolve_path
+    path=resolve_path(path); settings=read_json(path)
+    from .paths import resolve_config
+    return resolve_config(settings, config_path=path, relative="config")
 
 
 def prepare(settings):
@@ -46,6 +46,19 @@ def prepare(settings):
         preprocessing=settings['cnn_preprocessing'])
     registry['fingerprint']=digest(registry)
     root=Path(settings['split_dir'])
+    if (root/'registry.json').exists():
+        from .paths import relocate_tree
+        old = read_json(root/'registry.json')
+        old_body = {k:v for k,v in old.items() if k != 'fingerprint'}
+        if digest(old_body) != old.get('fingerprint'):
+            raise ValueError('Real registry fingerprint changed')
+        new_body = {k:v for k,v in registry.items() if k != 'fingerprint'}
+        if relocate_tree(old_body) != relocate_tree(new_body):
+            raise ValueError('Existing artifact differs: frozen real registry inputs or settings')
+        for fold in old['folds']:
+            if read_json(root/f"fold_{fold['fold']}.json") != fold:
+                raise ValueError('Frozen real fold differs from registry')
+        return old
     write_json(root/'registry.json',registry,immutable=True)
     for fold in folds:write_json(root/f"fold_{fold['fold']}.json",fold,immutable=True)
     return registry
@@ -89,12 +102,17 @@ def main():
     modes=parser.add_mutually_exclusive_group()
     modes.add_argument('--prepare-only',action='store_true')
     modes.add_argument('--evaluate-real',metavar='RUN_DIRECTORY')
+    parser.add_argument("--device")
+    parser.add_argument("--evaluation-output")
     args=parser.parse_args()
     if args.evaluate_real:
         from .train_visible_rr import evaluate_real
-        print(evaluate_real(args.evaluate_real))
+        print(evaluate_real(args.evaluate_real, device=args.device or "cpu", output=args.evaluation_output))
     elif args.config:
-        print(run(load_settings(args.config),args.prepare_only))
+        settings = load_settings(args.config)
+        if args.device:
+            settings["training"]["device"] = args.device
+        print(run(settings,args.prepare_only))
     else:parser.error('--config or --evaluate-real required')
 
 

@@ -264,7 +264,8 @@ def prepare_scattering(
             raise ValueError(f"Sources contradictoires pour {cid}")
         unique.setdefault(cid, key)
     keys = list(unique.values())
-    device = torch.device(device)
+    from .devices import resolve_device
+    device = resolve_device(device)
 
     scattering = Scattering2D(
         J=J,

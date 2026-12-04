@@ -1,0 +1,18 @@
+{
+  "account": null,
+  "partition": null,
+  "qos": null,
+  "walltime": null,
+  "cpus_per_task": null,
+  "memory": null,
+  "gpu_allocation_arguments": null,
+  "cpu_architecture": null,
+  "gpu_model": null,
+  "driver_version": null,
+  "container_image_digest": null,
+  "environment_definition": null,
+  "transfer_host": null,
+  "persistent_root": null,
+  "scratch_root": null,
+  "array_concurrency": null
+}

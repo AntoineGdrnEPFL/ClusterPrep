@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "project_root": null,
+  "roots": {},
+  "relocations": [],
+  "instructions": "Fill project_root with DEST plus original source_root; copy resolved prefix mappings from path_relocation.json after choosing DEST. Optional roots: datasets, processed, scattering, caches, checkpoints, outputs, logs. All values must be verified absolute paths."
+}

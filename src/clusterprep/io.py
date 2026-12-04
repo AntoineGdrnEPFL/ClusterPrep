@@ -22,7 +22,8 @@ def get_data_info_dict(data_dir, class_names=None, *, legacy=None, return_audit=
     Sans liste explicite, découvre les six catégories présentes.
     """
     from .labels import ANNOTATION_NAMES, labels_for
-    data_dir = Path(data_dir)
+    from .paths import resolve_path
+    data_dir = resolve_path(data_dir)
     names = tuple(class_names) if class_names is not None else tuple(
         name for name in ANNOTATION_NAMES if (data_dir / "RAW" / name).is_dir())
     if not names:
@@ -111,6 +112,8 @@ def image_to_2d(data):
 
 def load_celestial_fits(path: str) -> Tuple[np.ndarray, fits.Header, WCS]:
     """Charge l'image 2D, le header de son HDU et son WCS céleste."""
+    from .paths import resolve_path
+    path = resolve_path(path)
     with fits.open(path, memmap=True) as hdul:
         hdu, wcs = _find_celestial_image_hdu(hdul)
         image = image_to_2d(hdu.data).copy()
@@ -118,6 +121,8 @@ def load_celestial_fits(path: str) -> Tuple[np.ndarray, fits.Header, WCS]:
     return image, header, wcs
 
 def read_fits_with_wcs(path):
+    from .paths import resolve_path
+    path = resolve_path(path)
     image, _, wcs = load_celestial_fits(path)
     return image.astype(np.float32), wcs
 
@@ -127,7 +132,8 @@ def discover_legacy(data_info, raw_root=None, filename_pattern="{cluster_id}_leg
     result = {key: dict(info) for key, info in data_info.items()}
     if raw_root is None:
         return result
-    root = Path(raw_root)
+    from .paths import resolve_path
+    root = resolve_path(raw_root)
     for info in result.values():
         cluster = info["cluster_id"]
         name = filename_pattern.format(cluster_id=cluster)
@@ -138,6 +144,8 @@ def discover_legacy(data_info, raw_root=None, filename_pattern="{cluster_id}_leg
 
 def load_optical_fits(path, bands=None, hdu=None):
     """Read selected planes, never silently discard a spectral/band axis."""
+    from .paths import resolve_path
+    path = resolve_path(path)
     with fits.open(path, memmap=False) as hdul:
         if hdu is None:
             selected, wcs = _find_celestial_image_hdu(hdul)
@@ -226,7 +234,8 @@ def resolve_radio_path(info, radio_source=None):
     path = info.get("raw_path") if source == "RAW" else info.get("radio_paths", {}).get(source)
     if not path:
         raise ValueError(f"Produit radio {source} manquant : {info.get('cluster_id', '?')}")
-    return path
+    from .paths import relocate
+    return str(relocate(path))
 
 
 def select_radio_source(data_info, radio_source="RAW", missing_radio_policy="error"):
@@ -266,6 +275,8 @@ def radio_coverage(data_info):
 
 def load_celestial_geometry(path):
     """Read the same celestial image geometry as load_celestial_fits, without pixels."""
+    from .paths import resolve_path
+    path = resolve_path(path)
     with fits.open(path, memmap=True) as hdus:
         for hdu in hdus:
             if not isinstance(hdu, (fits.PrimaryHDU, fits.ImageHDU, fits.CompImageHDU)):

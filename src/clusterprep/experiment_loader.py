@@ -72,7 +72,8 @@ def distribute_new_clusters(
 
 def _read_source_splits(source_experiment):
     """Lit splits.json à partir d'un répertoire d'expérience."""
-    source_dir = Path(source_experiment)
+    from .paths import resolve_path
+    source_dir = resolve_path(source_experiment)
     path = source_dir / "splits.json"
 
     if not path.is_file():

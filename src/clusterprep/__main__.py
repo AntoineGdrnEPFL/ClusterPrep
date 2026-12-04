@@ -44,6 +44,10 @@ def preprocessing_main(argv):
     )
     parser.add_argument("--quiet", action="store_true")
     args = parser.parse_args(argv)
+    from .paths import resolve_path
+    args.data_dir = resolve_path(args.data_dir)
+    args.processed_dir = resolve_path(args.processed_dir, role="processed")
+    args.legacy_root = resolve_path(args.legacy_root)
     if args.size < 1:
         parser.error("--size doit être positif")
     from .io import select_radio_source
@@ -116,6 +120,7 @@ def main(argv=None):
     parser.add_argument(
         "--processed-dir", type=Path, help="Dossier commun des FITS prétraités"
     )
+    parser.add_argument("--device", help="Override runtime device without editing the suite")
     parser.add_argument("--dry-run", action="store_true", help="Valider la configuration sans entraîner")
     args = parser.parse_args(argv)
     if args.list_models:
@@ -123,7 +128,10 @@ def main(argv=None):
         return
     if args.config is None:
         parser.error("Un fichier de configuration est requis")
-    spec = json.loads(args.config.read_text())
+    from .paths import load_config_file, resolve_path
+    spec = load_config_file(args.config)
+    if args.device:
+        spec["experiments"] = [{**item, "device": args.device} for item in spec["experiments"]]
     if "matched_cohort" in spec:
         from .matched_runner import run_config_suite
         run_config_suite(spec, args.config, dry_run=args.dry_run,
@@ -159,7 +167,7 @@ def main(argv=None):
         configs = [replace(c, processed_dir=str(args.processed_dir)) for c in configs]
     if not configs:
         parser.error("La suite doit contenir au moins une expérience")
-    output = Path(spec.get("output_dir", "results/experiments"))
+    output = resolve_path(spec.get("output_dir", "results/experiments"), role="outputs")
     import uuid
     output.mkdir(parents=True, exist_ok=True)
     (output / f"radio-inventory-{uuid.uuid4().hex[:8]}.json").write_text(json.dumps(radio_audit, indent=2))

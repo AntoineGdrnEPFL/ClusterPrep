@@ -25,7 +25,7 @@ for arg in "$@"; do
     esac
 done
 if [[ ${#folds[@]} -eq 0 ]]; then folds=(0 1 2 3 4); fi
-PYTHON_BIN="${PYTHON_BIN:-$PROJECT_ROOT/.venv/bin/python}"
+PYTHON_BIN="${PYTHON_BIN:-python3}"
 export PYTHONPATH="$PROJECT_ROOT/clusterprep/src${PYTHONPATH:+:$PYTHONPATH}"
 for fold in "${folds[@]}"; do
     config="clusterprep/configs/de_nde_raw_planck_raw_splits_5folds/fold_${fold}.json"

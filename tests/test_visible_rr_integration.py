@@ -95,3 +95,22 @@ def test_real_only_evaluation_after_training(mixed):
     assert report['metrics']['counts']['RR'] > 0
     assert report['metrics']['counts']['nRR'] > 0
     assert checksum(result/'best.pt')==checkpoint_hash
+
+
+def test_historical_device_override_preserves_saved_files(mixed, tmp_path):
+    """Emulate a saved Mac checkpoint and evaluate on CPU into a new directory."""
+    from clusterprep.train_visible_rr import evaluate_real
+    from clusterprep.rr_simulated import read_json
+    torch.set_num_threads(1)
+    result=run(mixed)
+    metadata=read_json(result/'config.json')
+    metadata['config']['device']='mps'
+    write_json(result/'config.json',metadata)
+    payload=torch.load(result/'best.pt',map_location='cpu',weights_only=True)
+    payload['config']['device']='mps'
+    torch.save(payload,result/'best.pt')
+    before={name:checksum(result/name) for name in ('best.pt','config.json','splits.json')}
+    output=tmp_path/'separate-evaluation.json'
+    assert evaluate_real(result,device='cpu',output=output)==output
+    assert read_json(output)['predictions']
+    assert before=={name:checksum(result/name) for name in before}

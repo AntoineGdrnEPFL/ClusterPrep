@@ -3,6 +3,7 @@ import argparse
 from dataclasses import replace
 import hashlib
 from pathlib import Path
+from .paths import resolve_path
 import numpy as np
 import torch
 from torch.utils.data import DataLoader
@@ -15,7 +16,8 @@ from .matched_cohort import write_json
 
 
 def prepare(run_dir,source=DEFAULT_SOURCE):
-    run_dir=Path(run_dir).resolve();source=Path(source).resolve()
+    from .paths import resolve_path, project_root
+    run_dir=resolve_path(run_dir);source=resolve_path(source or project_root()/'clusterprep/configs/phase7b_multimodal')
     if read(run_dir/'status.json')['status']!='completed':raise ValueError('Training not completed')
     splits=read(run_dir/'splits.json');metadata=read(run_dir/'config.json')
     config=ExperimentConfig(**metadata['config'])
@@ -46,7 +48,7 @@ def prepare(run_dir,source=DEFAULT_SOURCE):
 
 
 def evaluate(prepared,output,device='auto'):
-    p=prepared;output=Path(output)
+    p=prepared;output=resolve_path(output)
     if output.exists():raise FileExistsError(output)
     device=device_name(device)
     checkpoint=torch.load(p['run_dir']/'best.pt',map_location='cpu',weights_only=True)
@@ -137,11 +139,14 @@ def main(argv=None):
     group.add_argument('--runs-root',type=Path)
     parser.add_argument('--source',type=Path,default=DEFAULT_SOURCE)
     parser.add_argument('--output-root',type=Path,default=Path('outputs/phase7b_external_test'))
-    parser.add_argument('--device',choices=['auto','cpu','mps'],default='auto')
+    parser.add_argument('--device',default='auto')
     parser.add_argument('--dry-run',action='store_true')
     parser.add_argument('--prepare-analysis', action='store_true',
                         help='Attach training metadata to existing evaluations; no inference or training')
     args=parser.parse_args(argv)
+    args.run_dir=resolve_path(args.run_dir)
+    args.runs_root=resolve_path(args.runs_root)
+    args.output_root=resolve_path(args.output_root)
     dirs=[args.run_dir] if args.run_dir else sorted(p.parent for p in args.runs_root.glob('*/*/*/best.pt'))
     if not dirs:parser.error('No model checkpoints found')
     plans=[prepare(d,args.source) for d in dirs]

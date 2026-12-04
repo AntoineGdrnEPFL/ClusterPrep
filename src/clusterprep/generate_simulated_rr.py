@@ -62,7 +62,8 @@ def generate(config, fold_index, experiment='A', *, split_bundle=None):
         from .train_visible_rr import audit_mixed
         outer, fold = split_bundle
         audit_mixed(outer, fold)
-    if config['snapshots'] != outer['snapshots'] or config['seed'] != outer['seed']:
+    from .paths import relocate_tree
+    if relocate_tree(config['snapshots']) != relocate_tree(outer['snapshots']) or config['seed'] != outer['seed']:
         raise ValueError('Snapshot configuration/seed differs from saved splits')
     options = {**EXPERIMENTS[experiment], **config.get('generation', {}),
                **config.get('experiments', {}).get(experiment, {})}

@@ -8,6 +8,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+from .paths import resolve_path
 import tempfile
 
 import numpy as np
@@ -33,7 +34,7 @@ def validate_planck(options, modalities):
 
 
 def source_identity(path):
-    path = Path(path).resolve()
+    path = resolve_path(path)
     stat = path.stat()
     return dict(path=str(path), size=stat.st_size, mtime_ns=stat.st_mtime_ns,
                 ctime_ns=stat.st_ctime_ns)
@@ -81,7 +82,7 @@ def project(options, wcs, shape, reference='radio'):
                      wcs=header.tostring(), order='bilinear', reference=str(reference))
     payload = json.dumps(signature, sort_keys=True)
     digest = hashlib.sha256(payload.encode()).hexdigest()
-    root = Path(options.get('cache_dir', 'processed/planck_PR4'))
+    root = resolve_path(options.get('cache_dir', 'processed/planck_PR4'), role='caches')
     root.mkdir(parents=True, exist_ok=True)
     path = root / f'{digest}.fits'
     existed = path.exists()
@@ -147,7 +148,7 @@ def aligned_images(info, images, size, options, matched=False):
     from .io import load_celestial_geometry, resolve_radio_path
     from .preprocessing import centered_raw_window, block_average
     path = resolve_radio_path(info)
-    reference = str(Path(path).resolve())
+    reference = str(resolve_path(path))
     if matched:
         # No full-radio projection: it was unused on this path.
         return project(options, images['wcs'], images['raw'].shape, reference + ':matched')
@@ -156,7 +157,7 @@ def aligned_images(info, images, size, options, matched=False):
                      field=options.get('field', 'FULL'), factor=images['factor'], size=size,
                      wcs=images['wcs'].to_header(relax=True).tostring())
     digest = hashlib.sha256(json.dumps(signature, sort_keys=True).encode()).hexdigest()
-    root = Path(options.get('cache_dir', 'processed/planck_PR4')) / 'reduced'
+    root = resolve_path(options.get('cache_dir', 'processed/planck_PR4'), role='caches') / 'reduced'
     target = root / f'{digest}.fits'
     existed = target.exists()
     if existed and not options.get('force_rebuild', False):

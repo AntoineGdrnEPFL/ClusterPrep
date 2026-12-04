@@ -16,7 +16,7 @@ def test_json_cli_delegates_exact_configuration(monkeypatch):
     main([str(path),'--quiet'])
     args,kwargs=calls[0]
     assert args[1].radio_source=='T50kpcSUB' and not args[1].evaluate_test
-    assert args[1].augment and args[1].patience==10
+    assert args[1].augment and args[1].patience==runner.read(path)['experiments'][0]['patience']
     assert kwargs['splits']==tuple(runner.load_plan('B',2)['partition'][n] for n in ('train','validation','test'))
     assert all('rr_rh_known_mask' in x for x in args[0].values())
 

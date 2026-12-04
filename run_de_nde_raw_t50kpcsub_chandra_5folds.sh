@@ -35,11 +35,7 @@ for arg in "$@"; do
 done
 if [[ ${#folds[@]} -eq 0 ]]; then folds=(0 1 2 3 4); fi
 if [[ -z "${PYTHON_BIN:-}" ]]; then
-  if [[ -x "$PROJECT_ROOT/.venv/bin/python" ]]; then
-    PYTHON_BIN="$PROJECT_ROOT/.venv/bin/python"
-  else
-    PYTHON_BIN=python3
-  fi
+  PYTHON_BIN="python3"
 fi
 if ! command -v "$PYTHON_BIN" >/dev/null 2>&1; then
   echo "Interpréteur Python introuvable : $PYTHON_BIN" >&2; exit 1

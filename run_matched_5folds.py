@@ -39,7 +39,7 @@ def jobs(source,seed):
 def main(argv=None):
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--run',action='store_true',help='Actually launch training; otherwise verify and display only')
-    p.add_argument('--device',choices=['auto','cpu','mps'],default='auto')
+    p.add_argument('--device',default='auto')
     p.add_argument('--seed',type=int,default=42)
     p.add_argument('--max-epochs',type=int,default=200)
     p.add_argument('--epoch-mode',choices=['full'],default='full')

@@ -55,7 +55,8 @@ def cosmology(options):
 def load_projection(path, halo, projection, expected_shape=(3, 500, 500)):
     if projection not in ('x', 'y', 'z'):
         raise ValueError('Projection must be x, y or z')
-    with h5py.File(path, 'r') as file:
+    from .paths import resolve_path
+    with h5py.File(resolve_path(path), 'r') as file:
         group = file[halo]
         if tuple(group['maps'].shape) != tuple(expected_shape):
             raise ValueError(f'Unexpected map shape: {group["maps"].shape}')

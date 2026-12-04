@@ -12,23 +12,24 @@ from .training import ExperimentConfig, run_experiment
 
 EXPERIMENTS={'A':('RAW','paired'),'B':('T50kpcSUB','paired'),
              'C':('RAW','expanded'),'D':('T50kpcSUB','expanded')}
-ROOT=Path(__file__).resolve().parents[3]
-DEFAULT_SOURCE=ROOT/'clusterprep/configs/phase7b_multimodal'
-CONFIG_ROOT=ROOT/'clusterprep/configs/matched_historical'
+from .paths import project_root, resolve_path
+try:
+    ROOT=project_root()
+except ValueError:
+    ROOT=None
+DEFAULT_SOURCE=(ROOT/'clusterprep/configs/phase7b_multimodal') if ROOT else None
+CONFIG_ROOT=(ROOT/'clusterprep/configs/matched_historical') if ROOT else None
 
-def read(path): return json.loads(Path(path).read_text())
+def read(path): return json.loads(resolve_path(path).read_text())
 
 
 def device_name(requested):
-    available=torch.backends.mps.is_available()
-    if requested=='auto':return 'mps' if available else 'cpu'
-    if requested=='mps' and not available:raise ValueError('MPS unavailable; use --device cpu')
-    if requested not in ('cpu','mps'):raise ValueError('Device must be auto, cpu or mps')
-    return requested
+    from .devices import resolve_device
+    return str(resolve_device(requested))
 
 
 def load_plan(experiment,fold=0,seed=42,source=DEFAULT_SOURCE,mode='multimodal',modalities=None):
-    source=Path(source).resolve()
+    source=resolve_path(source or project_root()/"clusterprep/configs/phase7b_multimodal")
     if (source/'cohort_manifest.json').exists():
         from .modalities import mode_keys
         manifest=read(source/'cohort_manifest.json'); info=manifest['samples']
@@ -50,7 +51,7 @@ def load_plan(experiment,fold=0,seed=42,source=DEFAULT_SOURCE,mode='multimodal',
             normalization=dict(train_keys=partition['train'],scope='train',fit_at_runtime=True),
             provenance={n:hashlib.sha256((source/n).read_bytes()).hexdigest() for n in
                         ('cohort_manifest.json',f'fold_{fold}.json')})
-    source=Path(source).resolve();product,cohort=EXPERIMENTS[experiment]
+    source=resolve_path(source or project_root()/"clusterprep/configs/phase7b_multimodal");product,cohort=EXPERIMENTS[experiment]
     manifest=read(source/'expanded_manifest.json'); folds=read(source/'expanded_folds.json')
     info=manifest['samples']
     partitions=folds['paired_folds'] if cohort=='paired' else folds['folds']
@@ -88,8 +89,9 @@ def load_plan(experiment,fold=0,seed=42,source=DEFAULT_SOURCE,mode='multimodal',
 def training_configuration(plan, device, max_epochs):
     if max_epochs < 1:
         raise ValueError('max-epochs must be positive')
-    fold_config=CONFIG_ROOT/plan['product']/f"fold_{plan['fold']}.json"
-    template=read(fold_config if fold_config.is_file() else CONFIG_ROOT/(plan['product']+'.json'))
+    config_root = CONFIG_ROOT or project_root()/'clusterprep/configs/matched_historical'
+    fold_config=config_root/plan['product']/f"fold_{plan['fold']}.json"
+    template=read(fold_config if fold_config.is_file() else config_root/(plan['product']+'.json'))
     if 'experiments' in template:
         template=template['experiments'][0]
     return replace(ExperimentConfig(**template), seed=plan['seed'], device=device,
@@ -156,7 +158,7 @@ def run(experiment, fold, seed, device, max_epochs, output, source=DEFAULT_SOURC
     plan=load_plan(experiment,fold,seed,source)
     training_budget(plan,max_epochs,epoch_mode)
     config=training_configuration(plan,device_name(device),max_epochs)
-    output=Path(output).resolve()
+    output=resolve_path(output, role="outputs")
     output.mkdir(parents=True,exist_ok=False)
     request=dict(plan=plan,training=asdict(config),budget=training_budget(plan,max_epochs))
     (output/'request.json').write_text(json.dumps(request,indent=2)+'\n')
@@ -175,7 +177,7 @@ def main(argv=None):
     parser.add_argument('--experiment',choices=list(EXPERIMENTS),required=True)
     parser.add_argument('--fold',type=int,default=0)
     parser.add_argument('--seed',type=int,default=42)
-    parser.add_argument('--device',choices=['auto','cpu','mps'],default='auto')
+    parser.add_argument('--device',default='auto')
     parser.add_argument('--source',type=Path,default=DEFAULT_SOURCE)
     parser.add_argument('--max-epochs',type=int,default=200)
     parser.add_argument('--epoch-mode',choices=['full'],default='full')

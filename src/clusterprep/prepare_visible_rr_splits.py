@@ -1,4 +1,6 @@
 """Freeze grouped train/validation/test manifests of manually visible simulated RR."""
+from .paths import project_root
+
 import argparse
 import csv
 from datetime import datetime, timezone
@@ -149,7 +151,7 @@ def prepare(directory, output, seed=42, n_folds=5, test_fraction=.2):
 
 
 def main():
-    project = Path(__file__).resolve().parents[3]
+    project = project_root()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--annotations', type=Path, default=project/'candidate_RR_simulated')
     parser.add_argument('--output', type=Path, default=project/'clusterprep/data/simulated_rr/visible_splits')

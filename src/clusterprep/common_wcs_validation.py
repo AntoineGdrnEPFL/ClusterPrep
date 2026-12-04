@@ -3,6 +3,8 @@
 Bilinear reprojection preserves sampled native units, not integrated flux in
 Jy/beam. No beam matching, photometric conversion, or compact-source removal.
 """
+from .paths import project_root
+
 from dataclasses import dataclass, asdict
 from pathlib import Path
 import csv
@@ -323,7 +325,7 @@ def run_validation(records, fits_root, output_dir, *, config=ValidationConfig(),
     """
     output = Path(output_dir).resolve()
     source_root = Path(fits_root).resolve()
-    project = Path(__file__).resolve().parents[3]
+    project = project_root()
     protected = [source_root, project / 'processed', project / 'results', project / 'scratch/data']
     if any(output == p or output.is_relative_to(p) or p.is_relative_to(output) for p in protected):
         raise ValueError('Output must be independent of source data, training caches and results')
