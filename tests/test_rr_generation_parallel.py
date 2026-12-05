@@ -177,3 +177,89 @@ def test_input_mutation_prevents_manifest(study, monkeypatch):
     with pytest.raises(ValueError, match='changed'):
         generator.generate(study, 0)
     assert not (Path(study['output_dir'])/'A/fold_0/manifest.json').exists()
+
+
+def assert_cache_accounting(cache):
+    assert cache.bytes == sum(size for _, size in cache.items.values())
+    assert 0 <= cache.bytes <= cache.limit
+
+
+def test_cache_evictions_hits_and_replacements():
+    cache = generator._ByteCache(10)
+    a, b, c = [np.zeros(3, dtype=np.uint8) for _ in range(3)]
+    for key, value in zip('abc', (a, b, c)):
+        cache.put(key, value)
+        assert_cache_accounting(cache)
+    assert cache.get('a') is a
+    assert list(cache.items) == ['b', 'c', 'a']
+    assert cache.bytes == 9
+    # One insertion requires two successive evictions, in LRU order.
+    d = np.zeros(7, dtype=np.uint8)
+    cache.put('d', d)
+    assert list(cache.items) == ['a', 'd']
+    assert cache.evictions == 2
+    assert cache.get('b') is None
+    assert cache.get('c') is None
+    assert cache.get('d') is d
+    assert_cache_accounting(cache)
+    # Replace with a smaller value, then a larger value requiring eviction.
+    cache.put('d', np.zeros(2, dtype=np.uint8))
+    assert cache.bytes == 5
+    assert_cache_accounting(cache)
+    cache.put('d', np.zeros(9, dtype=np.uint8))
+    assert cache.bytes == 9 and list(cache.items) == ['d']
+    assert cache.evictions == 3
+    assert_cache_accounting(cache)
+    cache.put('d', np.ones(9, dtype=np.uint8))
+    assert cache.bytes == 9 and cache.evictions == 3
+    assert_cache_accounting(cache)
+    assert cache.hits == 2 and cache.misses == 2
+
+
+def test_cache_oversized_and_zero_capacity():
+    cache = generator._ByteCache(4)
+    retained = np.zeros(4, dtype=np.uint8)
+    cache.put('kept', retained)
+    for key in ('new', 'kept'):
+        cache.put(key, np.zeros(5, dtype=np.uint8))
+        assert list(cache.items) == ['kept']
+        assert cache.get('kept') is retained
+        assert cache.evictions == 0
+        assert_cache_accounting(cache)
+    disabled = generator._ByteCache(0)
+    for value in (np.zeros(1), np.zeros(0), {}, []):
+        disabled.put('key', value)
+        assert not disabled.items
+        assert disabled.get('key') is None
+        assert_cache_accounting(disabled)
+
+
+@pytest.mark.parametrize('empirical', [False, True])
+def test_generation_forced_eviction_matches_uncached(study, empirical):
+    from pathlib import Path
+    from astropy.io import fits
+    if empirical:
+        for path in sorted(Path(study['data_dir']).rglob('*.fits')):
+            image, header, _ = reference((512, 512), sum(path.name.encode()))
+            fits.writeto(path, image, header, overwrite=True)
+        study['generation'].update(noise_model='empirical_psd', empirical_patch_side=32)
+    prepare(study)
+    study['generation'].update(num_workers=1, worker_cache_mb=0)
+    manifest = generator.generate(study, 0)
+    root = manifest.parent
+    expected_manifest = manifest.read_bytes()
+    expected_files = {p.name:p.read_bytes() for p in (root/'fits').iterdir()}
+    # Historical: one reference fits. Empirical: one mapped PSD factor fits,
+    # while the reference and calibration are oversized and not retained.
+    budget = 8192 if empirical else 10240
+    for workers, capacity in ((1, budget), (2, budget), (2, 0)):
+        shutil.rmtree(root/'fits')  # Force real generation, not resume hits.
+        study['generation'].update(num_workers=workers, worker_cache_mb=capacity / 1024**2)
+        assert generator.generate(study, 0).read_bytes() == expected_manifest
+        assert {p.name:p.read_bytes() for p in (root/'fits').iterdir()} == expected_files
+        stats = read_json(root/'generation_performance.json')['samples']
+        assert all(not s['reused'] and 0 <= s['cache_bytes'] <= capacity for s in stats)
+        if capacity:
+            assert max(s['cache_evictions'] for s in stats) > 0
+        else:
+            assert all(s['cache_evictions'] == 0 for s in stats)

@@ -62,10 +62,12 @@ _LIMITER = None
 
 
 class _ByteCache:
+    """Worker-local LRU with entries stored as key -> (value, accounted bytes)."""
     def __init__(self, limit):
         from collections import OrderedDict
         self.items = OrderedDict()
         self.limit, self.bytes, self.hits, self.misses = limit, 0, 0, 0
+        self.evictions = 0
 
     def get(self, key):
         if key not in self.items:
@@ -83,10 +85,17 @@ class _ByteCache:
             if isinstance(v, (list, tuple)): return sum(size(x) for x in v)
             return 1024  # Conservative allowance for headers/WCS/scalar metadata.
         n = size(value)
-        if n > self.limit: return
-        if key in self.items: self.bytes -= self.items.pop(key)[1]
+        # Skip oversized replacements without discarding the retained value.
+        # Zero capacity disables retention, including zero-byte arrays.
+        if self.limit == 0 or n > self.limit:
+            return
+        if key in self.items:
+            _, previous_size = self.items.pop(key)
+            self.bytes -= previous_size
         while self.items and self.bytes + n > self.limit:
-            self.bytes -= self.items.popitem(last=False)[1]
+            _, (_, evicted_size) = self.items.popitem(last=False)
+            self.bytes -= evicted_size
+            self.evictions += 1
         self.items[key] = value, n
         self.bytes += n
 
@@ -163,7 +172,8 @@ def _diagnostic(started, reused):
     import os, resource, sys, time
     return dict(pid=os.getpid(), seconds=time.perf_counter()-started, reused=reused,
                 peak_rss_bytes=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss * (1 if sys.platform == 'darwin' else 1024),
-                cache_bytes=_CACHE.bytes, cache_hits=_CACHE.hits, cache_misses=_CACHE.misses)
+                cache_bytes=_CACHE.bytes, cache_hits=_CACHE.hits, cache_misses=_CACHE.misses,
+                cache_evictions=_CACHE.evictions)
 
 
 def _execute(tasks, context, execution, verified):

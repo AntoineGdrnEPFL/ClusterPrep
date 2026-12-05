@@ -237,3 +237,26 @@ resampling and SNR Monte Carlo; per-sample FITS/JSON metadata traffic on a share
 filesystem. Worker-affinity scheduling, persistent on-disk calibration caches and
 lazy package imports are deferred because they introduce more policy, provenance or
 structural complexity. Measure representative workloads before pursuing them.
+
+## Follow-up: eviction failure reported on Daint
+
+The initial small-fixture benchmark did not force the default 128 MiB cache to
+evict entries. Daint exposed a tuple-unpacking bug: `OrderedDict.popitem()` returns
+`(key, (value, size))`, whereas `pop(key)` returns `(value, size)`. Eviction now
+explicitly unpacks and subtracts the stored size. Replacement subtracts the previous
+size once; hits change recency without changing bytes. Oversized insertions are
+skipped, preserving any existing entry with that key. Zero capacity now retains
+nothing, including empty arrays/containers. The separate HDF5-handle LRU stores
+handles directly and its eviction operation was already correct.
+
+Diagnostics now include cumulative per-worker `cache_evictions`. Regression tests
+use a 10-byte unit-test budget and generation budgets of 10,240 bytes (historical
+reference cache) or 8,192 bytes (empirical mapped PSD cache), asserting actual
+worker evictions and accounted bytes within budget. They cover successive
+evictions, hit recency, smaller/equal/larger replacements, oversized replacements,
+zero capacity, and fresh serial/two-process generation versus uncached generation.
+FITS, sidecars and manifests are byte-identical for both noise models. All **20
+cache/generation tests passed in 47.70 s locally**. Repeat the existing pytest
+command above on Daint; this follow-up was not executed remotely. The budget bounds
+accounted cache storage, not total process RSS. Physics and seeds are unchanged;
+the earlier benchmark measurements remain historical records and were not replaced.
