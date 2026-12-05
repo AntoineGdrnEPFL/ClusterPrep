@@ -7,7 +7,7 @@ name = "clusterprep"
 version = "0.3.0"
 description = "Radio and Chandra FITS preparation for PyTorch training"
 requires-python = ">=3.12"
-dependencies = ["numpy", "scipy", "astropy", "reproject", "torch", "torchvision", "scikit-learn", "iterative-stratification>=0.1.9", "matplotlib", "tqdm"]
+dependencies = ["numpy", "scipy", "astropy", "reproject", "torch", "torchvision", "scikit-learn", "iterative-stratification>=0.1.9", "matplotlib", "tqdm", "threadpoolctl>=3"]
 
 [project.optional-dependencies]
 simulated = ["h5py>=3.8"]

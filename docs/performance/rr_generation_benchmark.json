@@ -1,0 +1,198 @@
+{
+  "environment": {
+    "date": "2026-12-05",
+    "logical_cpus": 14,
+    "packages": {
+      "astropy": "8.0.1",
+      "h5py": "3.16.0",
+      "numpy": "2.5.3",
+      "scipy": "1.18.1",
+      "threadpoolctl": "3.7.0",
+      "torch": "2.14.1"
+    },
+    "physical_memory_bytes": 25769803776,
+    "platform": "macOS-27.0.1-arm64-arm-64bit",
+    "python": "3.12.14"
+  },
+  "fixture": {
+    "empirical_patch_side": 32,
+    "empirical_reference_shape": [
+      512,
+      512
+    ],
+    "fold": 0,
+    "galleries": false,
+    "halos": 5,
+    "historical_reference_shape": [
+      32,
+      32
+    ],
+    "output_shape": [
+      32,
+      32
+    ],
+    "projections": 3,
+    "realizations": 5,
+    "samples": 75,
+    "seed": 42,
+    "source_shape": [
+      3,
+      8,
+      8
+    ]
+  },
+  "method": "Single trial per worker count; fresh outputs; OS caches not flushed; no concurrent tests. Wall time includes audit, hashes, pool startup/shutdown. RSS covers workers that completed samples only; not total job memory. Small synthetic inputs, not Daint measurements.",
+  "results": {
+    "empirical_psd": [
+      {
+        "active_workers": 1,
+        "identical": true,
+        "max_worker_peak_rss_bytes": 568705024,
+        "samples": 75,
+        "samples_per_second": 45.050613246287845,
+        "sum_worker_peaks_bytes": 568705024,
+        "wall_seconds": 1.6647942080162466,
+        "workers": 1
+      },
+      {
+        "active_workers": 4,
+        "identical": true,
+        "max_worker_peak_rss_bytes": 555171840,
+        "samples": 75,
+        "samples_per_second": 17.76574900601707,
+        "sum_worker_peaks_bytes": 2216886272,
+        "wall_seconds": 4.221606416627765,
+        "workers": 4
+      },
+      {
+        "active_workers": 8,
+        "identical": true,
+        "max_worker_peak_rss_bytes": 558645248,
+        "samples": 75,
+        "samples_per_second": 15.906376340923773,
+        "sum_worker_peaks_bytes": 4443553792,
+        "wall_seconds": 4.715090250130743,
+        "workers": 8
+      },
+      {
+        "active_workers": 12,
+        "identical": true,
+        "max_worker_peak_rss_bytes": 505446400,
+        "samples": 75,
+        "samples_per_second": 13.103095637634395,
+        "sum_worker_peaks_bytes": 5964005376,
+        "wall_seconds": 5.723838249687105,
+        "workers": 12
+      },
+      {
+        "active_workers": 24,
+        "identical": true,
+        "max_worker_peak_rss_bytes": 405880832,
+        "samples": 75,
+        "samples_per_second": 3.2076266869537173,
+        "sum_worker_peaks_bytes": 9419210752,
+        "wall_seconds": 23.38177329208702,
+        "workers": 24
+      },
+      {
+        "active_workers": 20,
+        "identical": true,
+        "max_worker_peak_rss_bytes": 403734528,
+        "samples": 75,
+        "samples_per_second": 1.3339357060955455,
+        "sum_worker_peaks_bytes": 6756843520,
+        "wall_seconds": 56.22459887480363,
+        "workers": 32
+      }
+    ],
+    "historical": [
+      {
+        "active_workers": 1,
+        "identical": true,
+        "max_worker_peak_rss_bytes": 522125312,
+        "samples": 75,
+        "samples_per_second": 78.23407608332944,
+        "sum_worker_peaks_bytes": 522125312,
+        "wall_seconds": 0.9586615418083966,
+        "workers": 1
+      },
+      {
+        "active_workers": 4,
+        "identical": true,
+        "max_worker_peak_rss_bytes": 500695040,
+        "samples": 75,
+        "samples_per_second": 18.82858935492615,
+        "sum_worker_peaks_bytes": 1999142912,
+        "wall_seconds": 3.9833042500540614,
+        "workers": 4
+      },
+      {
+        "active_workers": 8,
+        "identical": true,
+        "max_worker_peak_rss_bytes": 474021888,
+        "samples": 75,
+        "samples_per_second": 17.869555816564,
+        "sum_worker_peaks_bytes": 3782066176,
+        "wall_seconds": 4.197082499973476,
+        "workers": 8
+      },
+      {
+        "active_workers": 12,
+        "identical": true,
+        "max_worker_peak_rss_bytes": 513884160,
+        "samples": 75,
+        "samples_per_second": 16.060732837341213,
+        "sum_worker_peaks_bytes": 6127616000,
+        "wall_seconds": 4.669774459209293,
+        "workers": 12
+      },
+      {
+        "active_workers": 10,
+        "identical": true,
+        "max_worker_peak_rss_bytes": 392052736,
+        "samples": 75,
+        "samples_per_second": 4.206191636070042,
+        "sum_worker_peaks_bytes": 3883335680,
+        "wall_seconds": 17.8308566249907,
+        "workers": 24
+      },
+      {
+        "active_workers": 12,
+        "identical": true,
+        "max_worker_peak_rss_bytes": 381321216,
+        "samples": 75,
+        "samples_per_second": 1.5062747212554122,
+        "sum_worker_peaks_bytes": 4030873600,
+        "wall_seconds": 49.79171391623095,
+        "workers": 32
+      }
+    ]
+  },
+  "source_sha256": {
+    "hpc/scripts/benchmark_rr_generation.py": "c213620a1b12afc215889a7b10804581d39a96c7f9504531134f2ded70a28f3e",
+    "src/clusterprep/empirical_radio_noise.py": "81218b0f076058ad40270724b4d606a8c148a72e6d734efdbb2819cf03248f87",
+    "src/clusterprep/generate_simulated_rr.py": "9ed25b24ed67dd7e56ee744489c62fa854528b659d9f17bd27f76bb47912cda0",
+    "src/clusterprep/rr_simulated.py": "c06a490546d242ca7276358e97cbf2d724a3d6103d87624ee8f7f793cd983b58",
+    "src/clusterprep/simulated_rr_diagnostics.py": "a049c34ec81e480888b9bce03731d42a1f6c22f8f72535746eda446ff83211d2",
+    "src/clusterprep/simulated_rr_physics.py": "3dbca907b909413c13564582f41dcbc3d869511a39f6cc96f866aab1ea3a06be",
+    "src/clusterprep/train_simulated_rr.py": "6fd7f32edeb031600387d6d894ad3411d95d092c1217a9664d0110d336f2d810"
+  },
+  "validation": {
+    "additional_targeted_tests": {
+      "passed": 2,
+      "seconds": 3.82
+    },
+    "base_commit": "7fa75d00a7305f1d5b5c23f968b3693b820cd53a",
+    "daint_validated": false,
+    "legacy_equivalence": {
+      "empirical_samples": 15,
+      "fits_sidecars_manifest_byte_identical": true,
+      "historical_samples": 15
+    },
+    "selected_suite": {
+      "passed": 97,
+      "seconds": 49.76,
+      "warnings": 7
+    }
+  }
+}

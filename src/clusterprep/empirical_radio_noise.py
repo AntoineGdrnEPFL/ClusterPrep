@@ -61,27 +61,40 @@ def calibrate(image, wcs, reference_id, reference_info, training_ids, seed=0, si
     return dict(power=power, provenance=provenance)
 
 
+_TRANSFORMS = None  # Bounded worker-owned cache; standalone calls remain uncached.
+
+
 def generate_noise(shape, wcs, calibration, rng):
     """Resample PSD in sky-frequency coordinates, preserving anisotropy/handedness."""
     p = calibration['provenance']; power = calibration['power']; n = len(power)
     out_jac = local_jacobian(wcs, shape)
-    transform = np.asarray(p['reference_jacobian']).T @ np.linalg.inv(out_jac).T
-    singular = np.linalg.svd(transform, compute_uv=False)
-    if singular.min() < .5 or singular.max() > 2:
-        raise ValueError('Empirical PSD grid supports scale ratios within [0.5, 2] only')
-    ky, kx = np.meshgrid(np.fft.fftfreq(shape[0]), np.fft.fftfreq(shape[1]), indexing='ij')
-    # Aliased replicas provide correct discrete sampling if output pixels grow.
-    mapped = np.zeros(shape)
-    for dy in (-1, 0, 1):
-        for dx in (-1, 0, 1):
-            coords = transform @ np.stack([kx+dx, ky+dy]).reshape(2, -1)
-            valid = np.all((coords >= -.5) & (coords < .5), axis=0)
-            interp = map_coordinates(np.fft.fftshift(power),
-                [coords[1]*n+n//2, coords[0]*n+n//2], order=1, mode='grid-wrap')
-            mapped += (interp*valid).reshape(shape)
-    inverse = np.ix_((-np.arange(shape[0])) % shape[0], (-np.arange(shape[1])) % shape[1])
-    mapped = np.maximum((mapped+mapped[inverse])/2, 0)
-    fourier = np.fft.fft2(rng.standard_normal(shape))*np.sqrt(mapped)
+    import hashlib
+    key = ('psd', tuple(shape), p.get('fingerprint'), out_jac.tobytes(),
+           np.asarray(p['reference_jacobian']).tobytes(),
+           hashlib.sha256(power.tobytes()).digest())
+    factor = _TRANSFORMS.get(key) if _TRANSFORMS is not None else None
+    if factor is None:
+        transform = np.asarray(p['reference_jacobian']).T @ np.linalg.inv(out_jac).T
+        singular = np.linalg.svd(transform, compute_uv=False)
+        if singular.min() < .5 or singular.max() > 2:
+            raise ValueError('Empirical PSD grid supports scale ratios within [0.5, 2] only')
+        ky, kx = np.meshgrid(np.fft.fftfreq(shape[0]), np.fft.fftfreq(shape[1]), indexing='ij')
+        # Aliased replicas provide correct discrete sampling if output pixels grow.
+        mapped = np.zeros(shape)
+        for dy in (-1, 0, 1):
+            for dx in (-1, 0, 1):
+                coords = transform @ np.stack([kx+dx, ky+dy]).reshape(2, -1)
+                valid = np.all((coords >= -.5) & (coords < .5), axis=0)
+                interp = map_coordinates(np.fft.fftshift(power),
+                    [coords[1]*n+n//2, coords[0]*n+n//2], order=1, mode='grid-wrap')
+                mapped += (interp*valid).reshape(shape)
+        inverse = np.ix_((-np.arange(shape[0])) % shape[0], (-np.arange(shape[1])) % shape[1])
+        mapped = np.maximum((mapped+mapped[inverse])/2, 0)
+        factor = np.sqrt(mapped)
+        factor.setflags(write=False)
+        if _TRANSFORMS is not None:
+            _TRANSFORMS.put(key, factor)
+    fourier = np.fft.fft2(rng.standard_normal(shape))*factor
     fourier[0, 0] = 0
     field = np.fft.ifft2(fourier)
     if np.max(abs(field.imag)) > 1e-10*max(1., np.max(abs(field.real))):

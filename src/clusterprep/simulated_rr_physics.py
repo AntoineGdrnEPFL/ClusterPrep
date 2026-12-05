@@ -4,6 +4,7 @@ Assumes log10 spectral surface luminosity in erg/s/Hz/kpc², square physical
 pixels given by pxArea, and no uv sampling or CLEAN. Extent is retained as
 comoving kpc/h metadata, never used as a physical size without conversion.
 """
+from contextlib import nullcontext
 import h5py
 import numpy as np
 from astropy import units as u
@@ -52,11 +53,11 @@ def cosmology(options):
     raise ValueError('Explicit Planck18 or FlatLambdaCDM cosmology required')
 
 
-def load_projection(path, halo, projection, expected_shape=(3, 500, 500)):
+def load_projection(path, halo, projection, expected_shape=(3, 500, 500), *, handle=None):
     if projection not in ('x', 'y', 'z'):
         raise ValueError('Projection must be x, y or z')
     from .paths import resolve_path
-    with h5py.File(resolve_path(path), 'r') as file:
+    with (h5py.File(resolve_path(path), 'r') if handle is None else nullcontext(handle)) as file:
         group = file[halo]
         if tuple(group['maps'].shape) != tuple(expected_shape):
             raise ValueError(f'Unexpected map shape: {group["maps"].shape}')
@@ -177,7 +178,6 @@ def observe(log_map, metadata, redshift, reference, header, wcs, options, tau, e
     pixels_per_beam = float(2*np.pi*np.sqrt(np.linalg.det(covariance)))
     convolved = fftconvolve(grid, kernel, mode='same')
     signal = eta * convolved * pixels_per_beam
-    rms = estimate_rms(reference)
     sigma = options.get('noise_smoothing_sigma', 1.5)
     output_scale = float(np.sqrt(abs(np.linalg.det(local_jacobian(output_wcs, output_shape))))*3600)
     # Preserve the candidate smoothing's angular scale when sampling changes.
@@ -192,6 +192,7 @@ def observe(log_map, metadata, redshift, reference, header, wcs, options, tau, e
         metrics['noise_calibration'] = calibration['provenance']
         sigma = output_sigma = 0.
     elif noise_model == 'historical':
+        rms = estimate_rms(reference)
         noise, _ = correlated_noise(output_shape, covariance, rms, output_sigma, rng)
     else:
         raise ValueError('Unknown noise_model')

@@ -193,8 +193,11 @@ def prepare(settings):
         config["label_assumption"] = (
             "All randomly selected simulated projections are assumed RR positives; visibility is not verified"
         )
+    from .generate_simulated_rr import EXECUTION_KEYS
+    execution = {k: v for k, v in settings.get("generation", {}).items() if k in EXECUTION_KEYS}
     config["generation"] = {
         **config["generation"],
+        **execution,
         "realizations": 1,
         "galleries": False,
     }
