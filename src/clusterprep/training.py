@@ -13,7 +13,14 @@ import re
 import time
 import uuid
 import warnings
-from .labels import BINARY_TASKS, SUBTYPE_TASKS, TASK_NAMES, labels_for, task_target, merge_cluster_labels
+from .labels import (
+    BINARY_TASKS,
+    SUBTYPE_TASKS,
+    TASK_NAMES,
+    labels_for,
+    task_target,
+    merge_cluster_labels,
+)
 import numpy as np
 import torch
 from torch import nn
@@ -54,7 +61,12 @@ from .transfer import (
     validate_transfer_plan,
     prepare_transfer_source,
 )
-from .modular_transfer import ModularTransferConfig, TransferError, initialize_transfer, parse_transfer
+from .modular_transfer import (
+    ModularTransferConfig,
+    TransferError,
+    initialize_transfer,
+    parse_transfer,
+)
 from .experiment_loader import resolve_transfer_splits, audit_transfer_splits
 from .cross_validation import CrossValidationConfig, parse_cross_validation
 
@@ -80,6 +92,7 @@ class ExperimentConfig(TrainingConfig):
     width: int = 16
     augmentation: dict = field(default_factory=dict)
     augment: bool = True
+    balanced_rr_sampling: bool = False
     cache: bool = True
     processed_dir: str | None = "processed"
     verbose: bool = True
@@ -112,34 +125,67 @@ class ExperimentConfig(TrainingConfig):
             raise ValueError("Unknown radio_preprocessing")
         if self.radio_preprocessing == "matched_resolution":
             from .matched_dataset import MatchedResolutionConfig
+
             MatchedResolutionConfig.parse(self.matched_resolution)
-            if (self.modalities != ["radio", "xray"] and
-                    (not self.modalities or 'planck' not in self.modalities or
-                     'radio' not in self.modalities or set(self.modalities) - {'radio', 'xray', 'planck'})):
-                raise ValueError("Matched training requires explicit radio/xray or radio/planck modalities")
+            if self.modalities != ["radio", "xray"] and (
+                not self.modalities
+                or "planck" not in self.modalities
+                or "radio" not in self.modalities
+                or set(self.modalities) - {"radio", "xray", "planck"}
+            ):
+                raise ValueError(
+                    "Matched training requires explicit radio/xray or radio/planck modalities"
+                )
         from .planck import validate_planck, normalization_options
+
         validate_planck(self.planck, self.modalities)
-        object.__setattr__(self, 'normalization', normalization_options(self.normalization, self.modalities))
+        object.__setattr__(
+            self,
+            "normalization",
+            normalization_options(self.normalization, self.modalities),
+        )
         from .io import validate_radio_source
+
         validate_radio_source(self.radio_source)
         if self.missing_radio_policy != "error":
             raise ValueError("missing_radio_policy: seule 'error' est supportée")
         from .modalities import validate_modalities
-        validate_modalities(self.modalities, self.missing_modality_policy, self.legacy, self.include_masks)
+
+        validate_modalities(
+            self.modalities,
+            self.missing_modality_policy,
+            self.legacy,
+            self.include_masks,
+        )
         from .radio_noise import validate_radio_noise
-        if not isinstance(self.augmentation, dict) or set(self.augmentation) - {"radio_noise", "zoom"}:
-            raise ValueError("augmentation: seules les clés radio_noise et zoom sont acceptées")
+
+        if not isinstance(self.augmentation, dict) or set(self.augmentation) - {
+            "radio_noise",
+            "zoom",
+        }:
+            raise ValueError(
+                "augmentation: seules les clés radio_noise et zoom sont acceptées"
+            )
         validate_zoom(self.augmentation.get("zoom"))
         noise = validate_radio_noise(self.augmentation.get("radio_noise"))
         if noise["enabled"] and self.model == "dual_ssn":
-            raise ValueError("radio_noise incompatible avec dual_ssn (scattering précalculé)")
-        object.__setattr__(self, "cross_validation", parse_cross_validation(self.cross_validation))
+            raise ValueError(
+                "radio_noise incompatible avec dual_ssn (scattering précalculé)"
+            )
+        object.__setattr__(
+            self, "cross_validation", parse_cross_validation(self.cross_validation)
+        )
         object.__setattr__(self, "transfer", parse_transfer(self.transfer))
         if isinstance(self.transfer, TransferConfig) and self.task != "rr_rh":
-            raise ValueError("Legacy transfer learning requires task='rr_rh'; use sources/mappings for other tasks")
+            raise ValueError(
+                "Legacy transfer learning requires task='rr_rh'; use sources/mappings for other tasks"
+            )
         if not isinstance(self.training_phases, (list, tuple)):
             raise ValueError("training_phases must be a list")
-        phases = [TransferPhase(**p) if isinstance(p, dict) else p for p in self.training_phases]
+        phases = [
+            TransferPhase(**p) if isinstance(p, dict) else p
+            for p in self.training_phases
+        ]
         if not all(isinstance(p, TransferPhase) for p in phases):
             raise ValueError("training_phases must contain phase objects")
         for phase in phases:
@@ -147,7 +193,9 @@ class ExperimentConfig(TrainingConfig):
         if len({p.name for p in phases}) != len(phases):
             raise ValueError("Duplicate training phase names")
         if phases and isinstance(self.transfer, TransferConfig):
-            raise ValueError("Use either legacy transfer.phases or training_phases, not both")
+            raise ValueError(
+                "Use either legacy transfer.phases or training_phases, not both"
+            )
         object.__setattr__(self, "training_phases", phases)
         resolve_thresholds(self.thresholds)
         if self.threshold_selection not in {"fixed", "f1", "recall_at_precision"}:
@@ -253,8 +301,14 @@ def _seed_worker(worker_id):
 
 
 def _validate_splits(
-    info, splits, class_names, task="de_nde", candidate_policy="positive",
-    *, allow_empty_validation=False, allow_empty_test=False,
+    info,
+    splits,
+    class_names,
+    task="de_nde",
+    candidate_policy="positive",
+    *,
+    allow_empty_validation=False,
+    allow_empty_test=False,
 ):
     if len(class_names) < 2 or len(set(class_names)) != len(class_names):
         raise ValueError("Au moins deux classes distinctes requises")
@@ -262,7 +316,11 @@ def _validate_splits(
         raise ValueError("Trois splits train/validation/test attendus")
     seen = set()
     for index, keys in enumerate(splits):
-        if (not keys and not (index == 1 and allow_empty_validation) and not (index == 2 and allow_empty_test)) or len(keys) != len(set(keys)):
+        if (
+            not keys
+            and not (index == 1 and allow_empty_validation)
+            and not (index == 2 and allow_empty_test)
+        ) or len(keys) != len(set(keys)):
             raise ValueError("Splits non vides et sans clés dupliquées requis")
         clusters = set()
         for key in keys:
@@ -278,7 +336,10 @@ def _validate_splits(
         if task in SUBTYPE_TASKS and keys:
             targets = {task_target(info[k], task, candidate_policy)[0] for k in keys}
             if len(targets) != 2:
-                warnings.warn(f"{task} split {index}: classe absente, ROC-AUC indéfinie", UserWarning)
+                warnings.warn(
+                    f"{task} split {index}: classe absente, ROC-AUC indéfinie",
+                    UserWarning,
+                )
     labels = {}
     for keys in splits:
         for key in keys:
@@ -317,7 +378,11 @@ def compute_task_counts(
     return (np.asarray(targets) * np.asarray(masks)).sum(axis=0).tolist()
 
 
-from .profiling import scope as _profile_scope, current as _profile_current, timed as _profile_timed
+from .profiling import (
+    scope as _profile_scope,
+    current as _profile_current,
+    timed as _profile_timed,
+)
 
 
 @_profile_timed("epoch_loop")
@@ -338,7 +403,9 @@ def _epoch(
 ):
     training = optimizer is not None
     profile = _profile_current()
-    measured_loader = profile.batches(loader, training) if profile is not None else loader
+    measured_loader = (
+        profile.batches(loader, training) if profile is not None else loader
+    )
     model.train(training)
     if training and frozen_modules:
         set_transfer_train_mode(model, frozen_modules)
@@ -346,7 +413,11 @@ def _epoch(
     loss_denominator = 0.0
     task = getattr(config, "task", "de_nde")
     total_loss, count = 0.0, 0
-    prediction_thresholds = np.array(list(resolve_thresholds(config.thresholds, class_names).values())) if task == "rr_rh" and not training else None
+    prediction_thresholds = (
+        np.array(list(resolve_thresholds(config.thresholds, class_names).values()))
+        if task == "rr_rh" and not training
+        else None
+    )
     criterion = criterion or (
         nn.BCEWithLogitsLoss()
         if task == "rr_rh"
@@ -362,7 +433,9 @@ def _epoch(
     ):
         for batch in bar:
             with _profile_scope("host_to_device"):
-                batch = move_batch_to_device(batch, device, non_blocking=config.non_blocking)
+                batch = move_batch_to_device(
+                    batch, device, non_blocking=config.non_blocking
+                )
             target = batch["label"]
             if task == "rr_rh":
                 observed = batch.get("label_mask", torch.ones_like(target))
@@ -401,9 +474,21 @@ def _epoch(
                     inputs, target_a, target_b, lam = mixup_batch(
                         inputs, target, config.mixup_alpha
                     )
-            with _profile_scope("forward"), profile.autocast() if profile is not None else _profile_scope("precision_disabled"):
+            with (
+                _profile_scope("forward"),
+                (
+                    profile.autocast()
+                    if profile is not None
+                    else _profile_scope("precision_disabled")
+                ),
+            ):
                 logits = forward_model(
-                    training_model if training and training_model is not None else model, inputs
+                    (
+                        training_model
+                        if training and training_model is not None
+                        else model
+                    ),
+                    inputs,
                 )
             if (
                 logits.shape != (len(target), len(class_names))
@@ -425,7 +510,14 @@ def _epoch(
                     or not ((target == 0) | (target == 1)).all()
                 ):
                     raise ValueError("Targets binaires finis requis")
-            with _profile_scope("loss"), profile.autocast() if profile is not None else _profile_scope("precision_disabled"):
+            with (
+                _profile_scope("loss"),
+                (
+                    profile.autocast()
+                    if profile is not None
+                    else _profile_scope("precision_disabled")
+                ),
+            ):
                 # CE simple conservée séparément pour les comparaisons de cohortes.
                 if getattr(config, "task", "de_nde") in BINARY_TASKS:
                     if not training:
@@ -433,14 +525,17 @@ def _epoch(
                             logits, target, reduction="none"
                         )
                     if mixed:
-                        loss = lam * criterion(logits, target_a) + (1 - lam) * criterion(
-                            logits, target_b
-                        )
+                        loss = lam * criterion(logits, target_a) + (
+                            1 - lam
+                        ) * criterion(logits, target_b)
                     else:
                         loss = criterion(logits, target)
                 elif getattr(config, "task", "de_nde") == "rr_rh":
                     mask = batch.get("label_mask", torch.ones_like(target))
-                    if mask.shape != target.shape or not ((mask == 0) | (mask == 1)).all():
+                    if (
+                        mask.shape != target.shape
+                        or not ((mask == 0) | (mask == 1)).all()
+                    ):
                         raise ValueError("Masque de labels binaire [B, 2] requis")
                     if not training:
                         elements = nn.functional.binary_cross_entropy_with_logits(
@@ -494,7 +589,9 @@ def _epoch(
                         scheduler.step()
             with _profile_scope("batch_metrics"):
                 metric_logits = logits.detach()
-                if profile is not None and (profile.benchmark or {}).get('precision') in ('bf16', 'fp16'):
+                if profile is not None and (profile.benchmark or {}).get(
+                    "precision"
+                ) in ("bf16", "fp16"):
                     metric_logits = metric_logits.float()
                 if getattr(config, "task", "de_nde") in BINARY_TASKS:
                     proba = metric_logits.softmax(dim=1).cpu().numpy()
@@ -529,12 +626,7 @@ def _epoch(
                         elif getattr(config, "task", "de_nde") == "rr_rh":
                             true_label = truth[i].astype(int).tolist()
                             predicted_label = (
-                                (
-                                    proba[i]
-                                    >= prediction_thresholds
-                                )
-                                .astype(int)
-                                .tolist()
+                                (proba[i] >= prediction_thresholds).astype(int).tolist()
                             )
                         else:
                             raise ValueError(f"Tâche inconnue : {config.task}")
@@ -543,10 +635,14 @@ def _epoch(
                                 "key": batch.get(
                                     "key", list(range(count - len(target), count))
                                 )[i],
-                                "cluster_id": batch.get("cluster_id", [None] * len(target))[
-                                    i
-                                ],
-                                **({"annotations": batch["annotations"][i]} if task in SUBTYPE_TASKS else {}),
+                                "cluster_id": batch.get(
+                                    "cluster_id", [None] * len(target)
+                                )[i],
+                                **(
+                                    {"annotations": batch["annotations"][i]}
+                                    if task in SUBTYPE_TASKS
+                                    else {}
+                                ),
                                 "label": true_label,
                                 "label_mask": (
                                     mask[i].cpu().tolist() if task == "rr_rh" else None
@@ -588,8 +684,16 @@ def _epoch(
                 "count": len(rows),
                 "false_positives": sum(p["prediction"] == 1 for p in rows),
             }
-            for category in sorted({p["annotations"] for p in predictions if p["label"] == 0})
-            for rows in [[p for p in predictions if p["label"] == 0 and p["annotations"] == category]]
+            for category in sorted(
+                {p["annotations"] for p in predictions if p["label"] == 0}
+            )
+            for rows in [
+                [
+                    p
+                    for p in predictions
+                    if p["label"] == 0 and p["annotations"] == category
+                ]
+            ]
         }
     metrics["loss"] = total_loss / max(loss_denominator, 1)
     return metrics, predictions
@@ -651,6 +755,7 @@ class Trainer:
         n_train=None,
     ):
         from .devices import resolve_device
+
         device = resolve_device(device)
         self.model = model.to(device)
         # Keep model identity and checkpoint keys independent of OptimizedModule.
@@ -668,9 +773,7 @@ class Trainer:
         self.steps_per_epoch = steps_per_epoch
         self.frozen_modules = []
         self.optimizer = (
-            None
-            if _training_phases(config)
-            else build_optimizer(model, config)
+            None if _training_phases(config) else build_optimizer(model, config)
         )
         self.scheduler = (
             build_scheduler(self.optimizer, config, steps_per_epoch)
@@ -718,8 +821,16 @@ class Trainer:
             description=description,
         )
 
-    def fit(self, train_loader, val_loader=None, *, run_dir=None, phase=None,
-            selection="validation", epoch_callback=None):
+    def fit(
+        self,
+        train_loader,
+        val_loader=None,
+        *,
+        run_dir=None,
+        phase=None,
+        selection="validation",
+        epoch_callback=None,
+    ):
         """Restaure le meilleur modèle sur validation, ou garde la dernière époque.
 
         Sans val_loader (ou avec un loader vide), entraîne exactement epochs fois.
@@ -729,7 +840,10 @@ class Trainer:
             raise ValueError("selection must be validation or last_epoch")
         self.has_validation = val_loader is not None and len(val_loader) > 0
         self.select_last = selection == "last_epoch" or not self.has_validation
-        if not self.has_validation and getattr(self.config, "threshold_selection", "fixed") != "fixed":
+        if (
+            not self.has_validation
+            and getattr(self.config, "threshold_selection", "fixed") != "fixed"
+        ):
             raise ValueError("Sans validation, threshold_selection doit être fixed")
         history = []
         if run_dir is not None:
@@ -743,14 +857,20 @@ class Trainer:
             started = time.perf_counter()
             if run_dir is None:
                 train, _ = self.train_one_epoch(train_loader)
-                validation, val_predictions = self.evaluate(val_loader) if self.has_validation else (None, [])
+                validation, val_predictions = (
+                    self.evaluate(val_loader) if self.has_validation else (None, [])
+                )
             else:
                 train, _ = self.train_one_epoch(
                     train_loader, f"Époque {epoch}/{self.config.epochs} · train"
                 )
-                validation, val_predictions = self.evaluate(
-                    val_loader, f"Époque {epoch}/{self.config.epochs} · validation"
-                ) if self.has_validation else (None, [])
+                validation, val_predictions = (
+                    self.evaluate(
+                        val_loader, f"Époque {epoch}/{self.config.epochs} · validation"
+                    )
+                    if self.has_validation
+                    else (None, [])
+                )
             record = {
                 "epoch": epoch,
                 "seconds": time.perf_counter() - started,
@@ -772,12 +892,17 @@ class Trainer:
             if run_dir is not None:
                 _record_history(run_dir, record)
             if self.select_last:
-                self.best_epoch = epoch  # Selected epoch, retained for artifact compatibility.
+                self.best_epoch = (
+                    epoch  # Selected epoch, retained for artifact compatibility.
+                )
                 if getattr(self.config, "verbose", False):
-                    message(f"Époque {epoch:03d}/{self.config.epochs} | loss train={train['loss']:.4f} | durée fixe", True)
+                    message(
+                        f"Époque {epoch:03d}/{self.config.epochs} | loss train={train['loss']:.4f} | durée fixe",
+                        True,
+                    )
                 if profile is not None:
                     profile.sync()
-                    profile.record('epoch_total', time.perf_counter() - started)
+                    profile.record("epoch_total", time.perf_counter() - started)
                 continue
             key = getattr(self.config, "monitor", "val_loss").removeprefix("val_")
             if validation[key] is None:
@@ -798,7 +923,7 @@ class Trainer:
                 )
             if profile is not None:
                 profile.sync()
-                profile.record('epoch_total', time.perf_counter() - started)
+                profile.record("epoch_total", time.perf_counter() - started)
             if stop and self.config.use_early_stopping:
                 self.stopped_early = True
                 message("Arrêt anticipé.", getattr(self.config, "verbose", False))
@@ -807,7 +932,9 @@ class Trainer:
             self.stopping.restore(self.model)
         elif run_dir is not None:
             with _profile_scope("checkpoint"):
-                torch.save(self._checkpoint(self.best_epoch, phase), run_dir / "best.pt")
+                torch.save(
+                    self._checkpoint(self.best_epoch, phase), run_dir / "best.pt"
+                )
         return history
 
     def _checkpoint(self, epoch, phase=None):
@@ -821,19 +948,35 @@ class Trainer:
             "class_names": list(self.class_names),
             "epoch": epoch,
             "selection": "last_epoch" if self.select_last else "validation",
-            "monitor": getattr(self.config, "monitor", "val_loss") if not self.select_last else None,
+            "monitor": (
+                getattr(self.config, "monitor", "val_loss")
+                if not self.select_last
+                else None
+            ),
             "score": self.stopping.best,
             "phase": phase,
             "preprocessing": {
                 "size": getattr(self.config, "size", None),
                 "mode": getattr(self.config, "mode", None),
-                "normalization": {"percentile_lo": 30, "percentile_hi": 99, "alpha": 10.0},
+                "normalization": {
+                    "percentile_lo": 30,
+                    "percentile_hi": 99,
+                    "alpha": 10.0,
+                },
             },
             "transfer_report": getattr(self, "initialization_report", None),
         }
 
-    def fit_transfer(self, train_loader, val_loader, *, run_dir=None, phases=None,
-                     selection="validation", epoch_callback=None):
+    def fit_transfer(
+        self,
+        train_loader,
+        val_loader,
+        *,
+        run_dir=None,
+        phases=None,
+        selection="validation",
+        epoch_callback=None,
+    ):
         """Train phases through fit(), restoring each best before the next phase.
 
         With validation, compare phase bests. Without it, retain the final phase's
@@ -842,11 +985,16 @@ class Trainer:
         original = self.config
         phase_plan = list(phases) if phases is not None else _training_phases(original)
         if not phase_plan:
-            raise ValueError("fit_transfer requires training_phases or legacy config.transfer.phases")
+            raise ValueError(
+                "fit_transfer requires training_phases or legacy config.transfer.phases"
+            )
         if isinstance(getattr(original, "transfer", None), TransferConfig):
-            modules = validate_transfer_plan(self.model, replace(original.transfer, phases=phase_plan))
+            modules = validate_transfer_plan(
+                self.model, replace(original.transfer, phases=phase_plan)
+            )
         else:
             from .transfer import validate_training_phases
+
             modules = validate_training_phases(self.model, phase_plan)
         if len(train_loader) < 1:
             raise ValueError("No training batches")
@@ -889,12 +1037,21 @@ class Trainer:
                 phase_dir = run_dir / "phases" / phase.name if run_dir else None
                 offset = len(history)
                 records = self.fit(
-                    train_loader, val_loader, run_dir=phase_dir, phase=phase.name,
+                    train_loader,
+                    val_loader,
+                    run_dir=phase_dir,
+                    phase=phase.name,
                     selection=selection,
                     epoch_callback=(
-                        lambda record, predictions: epoch_callback(
-                            {**record, "epoch": offset + record["epoch"]}, predictions)
-                    ) if epoch_callback else None,
+                        (
+                            lambda record, predictions: epoch_callback(
+                                {**record, "epoch": offset + record["epoch"]},
+                                predictions,
+                            )
+                        )
+                        if epoch_callback
+                        else None
+                    ),
                 )
                 phase_report = {
                     **asdict(phase),
@@ -918,14 +1075,24 @@ class Trainer:
                     if run_dir:
                         _record_history(run_dir, global_record)
                 score = self.stopping.best
-                better = self.select_last or best_score is None or (
-                    score < best_score if monitor == "val_loss" else score > best_score
+                better = (
+                    self.select_last
+                    or best_score is None
+                    or (
+                        score < best_score
+                        if monitor == "val_loss"
+                        else score > best_score
+                    )
                 )
                 if better:
                     best_score, selected_phase = score, phase.name
                     selected_epoch = offset + self.best_epoch
                     selected_stopping = self.stopping
-                    selected_state = self.stopping.best_state_dict if not self.select_last else copy.deepcopy(self.model.state_dict())
+                    selected_state = (
+                        self.stopping.best_state_dict
+                        if not self.select_last
+                        else copy.deepcopy(self.model.state_dict())
+                    )
                     if run_dir:
                         checkpoint = torch.load(
                             phase_dir / "best.pt", map_location="cpu", weights_only=True
@@ -1145,19 +1312,30 @@ def run_experiment(
     Chaque appel crée un répertoire unique et ne remplace aucune expérience.
     """
     from .paths import relocate_tree, resolve_path, resolve_config, project_root
+
     data_info = relocate_tree(data_info)
-    config = type(config)(**resolve_config(asdict(config), config_path=project_root()/"runtime.json"))
+    config = type(config)(
+        **resolve_config(asdict(config), config_path=project_root() / "runtime.json")
+    )
     output_dir = resolve_path(output_dir, role="outputs")
     if not isinstance(use_val, bool):
         raise ValueError("use_val doit être booléen")
     from .io import select_radio_source
-    data_info = select_radio_source(merge_cluster_labels(data_info), config.radio_source,
-                                    config.missing_radio_policy)
+
+    data_info = select_radio_source(
+        merge_cluster_labels(data_info),
+        config.radio_source,
+        config.missing_radio_policy,
+    )
     message(f"Produit radio : {config.radio_source}", config.verbose)
     if config.modalities is not None:
         from .io import discover_legacy
-        data_info = discover_legacy(data_info, config.legacy.get("raw_root"),
-                                   config.legacy.get("filename_pattern", "{cluster_id}_legacy.fits"))
+
+        data_info = discover_legacy(
+            data_info,
+            config.legacy.get("raw_root"),
+            config.legacy.get("filename_pattern", "{cluster_id}_legacy.fits"),
+        )
     class_names = ("RR", "RH") if config.task == "rr_rh" else tuple(class_names)
     if config.task == "de_nde" and set(class_names) != {"DE", "NDE"}:
         class_names = CLASS_NAMES
@@ -1165,7 +1343,11 @@ def run_experiment(
         positive = "RR" if config.task == "rr_binary" else "RH"
         class_names = ("non_" + positive, positive)
     transfer_splits_report = None
-    if _cv_execution is None and isinstance(config.transfer, TransferConfig) and config.transfer.reuse_splits:
+    if (
+        _cv_execution is None
+        and isinstance(config.transfer, TransferConfig)
+        and config.transfer.reuse_splits
+    ):
         resolved, transfer_splits_report = resolve_transfer_splits(
             config.transfer.source_experiment,
             data_info,
@@ -1182,7 +1364,11 @@ def run_experiment(
     if splits is None:
         splits = split_data_keys(
             data_info,
-            mode=(config.mode if config.task == "rr_rh" and "planck" not in (config.modalities or []) else "raw"),
+            mode=(
+                config.mode
+                if config.task == "rr_rh" and "planck" not in (config.modalities or [])
+                else "raw"
+            ),
             task=config.task,
             candidate_policy=config.candidate_policy,
             seed=config.seed,
@@ -1191,15 +1377,30 @@ def run_experiment(
         splits = _unique_cluster_splits(data_info, splits)
     splits = tuple(list(keys) for keys in splits)
     _validate_splits(
-        data_info, splits, class_names, config.task, config.candidate_policy,
+        data_info,
+        splits,
+        class_names,
+        config.task,
+        config.candidate_policy,
         allow_empty_validation=True,
         allow_empty_test=_cv_execution is not None and _cv_execution["stage"] == "fold",
     )
-    if config.cross_validation is not None and config.cross_validation.enabled and _cv_execution is None:
+    if (
+        config.cross_validation is not None
+        and config.cross_validation.enabled
+        and _cv_execution is None
+    ):
         from .cross_validation import run_cross_validation
+
         return run_cross_validation(
-            data_info, config, output_dir, splits=splits, class_names=class_names,
-            model_factory=model_factory, input_adapter=input_adapter, split_metadata=split_metadata,
+            data_info,
+            config,
+            output_dir,
+            splits=splits,
+            class_names=class_names,
+            model_factory=model_factory,
+            input_adapter=input_adapter,
+            split_metadata=split_metadata,
         )
     if not use_val:
         splits = (splits[0] + splits[1], [], splits[2])
@@ -1218,7 +1419,11 @@ def run_experiment(
         transfer_splits_report["leakage_audit"] = audit
         for warning in audit["warnings"]:
             warnings.warn(warning, UserWarning)
-    if config.task in SUBTYPE_TASKS and isinstance(config.transfer, ModularTransferConfig) and config.transfer.enabled:
+    if (
+        config.task in SUBTYPE_TASKS
+        and isinstance(config.transfer, ModularTransferConfig)
+        and config.transfer.enabled
+    ):
         audits = {}
         for name, source in config.transfer.sources.items():
             source_dir = Path(source["checkpoint"]).resolve().parent
@@ -1226,24 +1431,43 @@ def run_experiment(
                 audit = audit_transfer_splits(source_dir, data_info, splits)
                 audit["independent_evaluation"] = not audit["warnings"]
             else:
-                audit = {"independent_evaluation": False,
-                         "warnings": [f"Source {name}: splits.json absent, indépendance de l'évaluation non vérifiable"]}
+                audit = {
+                    "independent_evaluation": False,
+                    "warnings": [
+                        f"Source {name}: splits.json absent, indépendance de l'évaluation non vérifiable"
+                    ],
+                }
             for warning in audit["warnings"]:
                 warnings.warn(warning, UserWarning)
             audits[name] = audit
-        transfer_splits_report = {"sources": audits,
-                                  "independent_evaluation": all(a["independent_evaluation"] for a in audits.values())}
+        transfer_splits_report = {
+            "sources": audits,
+            "independent_evaluation": all(
+                a["independent_evaluation"] for a in audits.values()
+            ),
+        }
     base_splits = splits
     if config.modalities is not None and config.missing_modality_policy == "required":
         from .modalities import PATHS, required_modalities
+
         required = required_modalities(config.modalities, config.mode)
-        splits = tuple([k for k in keys if all(data_info[k].get(PATHS[m]) for m in required)]
-                       for keys in splits)
+        splits = tuple(
+            [k for k in keys if all(data_info[k].get(PATHS[m]) for m in required)]
+            for keys in splits
+        )
     if config.mode == "pair":
         from .modalities import mode_keys
-        splits = tuple(mode_keys(data_info, keys, config.mode, config.modalities) for keys in splits)
+
+        splits = tuple(
+            mode_keys(data_info, keys, config.mode, config.modalities)
+            for keys in splits
+        )
     _validate_splits(
-        data_info, splits, class_names, config.task, config.candidate_policy,
+        data_info,
+        splits,
+        class_names,
+        config.task,
+        config.candidate_policy,
         allow_empty_validation=not has_validation,
         allow_empty_test=_cv_execution is not None and _cv_execution["stage"] == "fold",
     )
@@ -1271,7 +1495,9 @@ def run_experiment(
                 "Chaque label doit également avoir " "au moins un exemple négatif"
             )
     run_id = f"{config.name}-{datetime.now(timezone.utc):%Y%m%dT%H%M%S}-{uuid.uuid4().hex[:8]}"
-    run_dir = Path(_cv_execution["run_dir"]) if _cv_execution else Path(output_dir) / run_id
+    run_dir = (
+        Path(_cv_execution["run_dir"]) if _cv_execution else Path(output_dir) / run_id
+    )
     run_dir.mkdir(parents=True, exist_ok=False)
     _json(run_dir / "status.json", {"status": "running"})
     try:
@@ -1318,39 +1544,73 @@ def _run(
         base_splits = (base_splits[0], base_splits[1], [])
         active = set(splits[0] + splits[1])
         info = {k: v for k, v in info.items() if k in active}
-    dataset_options = dict(planck=config.planck, radio_preprocessing=config.radio_preprocessing,
-                           matched_resolution=config.matched_resolution,
-                           matched_records=config.matched_records,
-                           matched_cache_dir=config.matched_cache_dir)
+    dataset_options = dict(
+        planck=config.planck,
+        radio_preprocessing=config.radio_preprocessing,
+        matched_resolution=config.matched_resolution,
+        matched_records=config.matched_records,
+        matched_cache_dir=config.matched_cache_dir,
+    )
     from .io import radio_coverage
-    _json(run_dir / "radio_coverage.json", {"radio_source": config.radio_source,
-                                           "products": radio_coverage(info), "excluded": []})
+
+    _json(
+        run_dir / "radio_coverage.json",
+        {
+            "radio_source": config.radio_source,
+            "products": radio_coverage(info),
+            "excluded": [],
+        },
+    )
     started = time.perf_counter()
     random.seed(config.seed)
     np.random.seed(config.seed)
     torch.manual_seed(config.seed)
     from .devices import resolve_device
+
     device = resolve_device(config.device)
     config = replace(config, device=str(device))
 
     if config.modalities is not None:
         from .modalities import fit_normalization
-        fitting = ClusterDataset(info, splits[0], class_names, mode=config.mode, size=config.size,
-                                 task=config.task, candidate_policy=config.candidate_policy,
-                                 processed_dir=config.processed_dir, modalities=config.modalities,
-                                 legacy=config.legacy, include_masks=config.include_masks,
-                                 normalization=config.normalization,
-                                 missing_modality_policy=config.missing_modality_policy, **dataset_options)
+
+        fitting = ClusterDataset(
+            info,
+            splits[0],
+            class_names,
+            mode=config.mode,
+            size=config.size,
+            task=config.task,
+            candidate_policy=config.candidate_policy,
+            processed_dir=config.processed_dir,
+            modalities=config.modalities,
+            legacy=config.legacy,
+            include_masks=config.include_masks,
+            normalization=config.normalization,
+            missing_modality_policy=config.missing_modality_policy,
+            **dataset_options,
+        )
         # Refit per fold; never reuse another fold's bounds during training.
         bounds = fit_normalization(fitting)
         config = replace(config, normalization_bounds=bounds)
-        _json(run_dir / "normalization.json", {"train_keys": list(splits[0]), "bounds": bounds,
-                                              "radio_source": config.radio_source,
-                                              "normalization": config.normalization,
-                                              "legacy": config.legacy.get("normalization", {})})
-        _json(run_dir / "modality_exclusions.json", {
-            name: [k for k in base if k not in set(used)]
-            for name, base, used in zip(("train", "validation", "test"), base_splits, splits)})
+        _json(
+            run_dir / "normalization.json",
+            {
+                "train_keys": list(splits[0]),
+                "bounds": bounds,
+                "radio_source": config.radio_source,
+                "normalization": config.normalization,
+                "legacy": config.legacy.get("normalization", {}),
+            },
+        )
+        _json(
+            run_dir / "modality_exclusions.json",
+            {
+                name: [k for k in base if k not in set(used)]
+                for name, base, used in zip(
+                    ("train", "validation", "test"), base_splits, splits
+                )
+            },
+        )
     output_names = tuple(class_names)
     model = factory(
         config,
@@ -1369,8 +1629,11 @@ def _run(
             _json(run_dir / "transfer_splits_report.json", transfer_splits_report)
         _json(run_dir / "transfer.json", transfer_report)
         for entry in transfer_report["mappings"]:
-            message(f"Transfer {entry['source']}:{entry['from']} -> {entry['to']}: "
-                    f"{entry['status']} ({entry['reason']})", config.verbose)
+            message(
+                f"Transfer {entry['source']}:{entry['from']} -> {entry['to']}: "
+                f"{entry['status']} ({entry['reason']})",
+                config.verbose,
+            )
     elif isinstance(config.transfer, TransferConfig):
         transfer_report = prepare_transfer_source(model, config, factory)
         transfer_report["split_provenance"] = transfer_splits_report
@@ -1431,16 +1694,26 @@ def _run(
         # Evaluation always reads historical, unzoomed variant zero, even
         # when the training factors omit 1.0 or place it at another index.
         scattering_preparation = {"created": 0, "reused": 0}
-        groups = [(splits[0], zoom if config.augment else None),
-                  ([k for keys in splits[1:] for k in keys], None)]
+        groups = [
+            (splits[0], zoom if config.augment else None),
+            ([k for keys in splits[1:] for k in keys], None),
+        ]
         for keys, split_zoom in groups:
             if not keys:
                 continue
             counts = prepare_scattering(
-                info, keys, class_names, mode=config.mode, size=config.size,
-                processed_dir=config.processed_dir, scattering_dir=scattering_dir,
-                device=device, verbose=config.verbose, task=config.task,
-                candidate_policy=config.candidate_policy, zoom=split_zoom,
+                info,
+                keys,
+                class_names,
+                mode=config.mode,
+                size=config.size,
+                processed_dir=config.processed_dir,
+                scattering_dir=scattering_dir,
+                device=device,
+                verbose=config.verbose,
+                task=config.task,
+                candidate_policy=config.candidate_policy,
+                zoom=split_zoom,
                 **scattering_params,
             )
             for name in scattering_preparation:
@@ -1477,22 +1750,79 @@ def _run(
         ]
     message(f"Exemples par split : {[len(ds) for ds in datasets]}", config.verbose)
     from .training_core import loader_options
+
+    from .samplers import BalancedRRSampler
+
     loaders = []
+
     for i, ds in enumerate(datasets):
         generator = torch.Generator().manual_seed(config.seed + i)
+
+        sampler = None
+
+        if i == 0 and config.balanced_rr_sampling:
+            if config.task != "rr_binary":
+                raise ValueError("Balanced RR sampling requires rr_binary")
+
+            labels = [
+                task_target(
+                    info[key],
+                    config.task,
+                    config.candidate_policy,
+                    class_names,
+                )[0]
+                for key in ds.keys
+            ]
+
+            sampler = BalancedRRSampler(
+                labels,
+                n_variants=ds.N_VARIANTS if ds.augment else 1,
+                seed=config.seed,
+            )
+            ## TO BE DELETED
+            from collections import Counter
+
+            indices = list(iter(sampler))
+
+            source_indices = [idx // sampler.n_variants for idx in indices]
+
+            counts = Counter(int(labels[idx]) for idx in source_indices)
+
+            print("\n--- Balanced sampler diagnostics ---")
+            print("Original class counts:", Counter(labels))
+            print("Sampled class counts:", counts)
+            print("Samples per epoch:", len(indices))
+
+            assert counts[0] == counts[1]
+            assert counts[1] == sum(int(y) == 1 for y in labels)
+            ##
+
         batching = {
             "batch_size": config.batch_size,
-            "shuffle": i == 0,
-            "drop_last": i == 0 and config.drop_last_train,
+            "shuffle": i == 0 and sampler is None,
+            "drop_last": (i == 0 and config.drop_last_train and sampler is None),
         }
-        if i == 0 and needs_multiple and not config.drop_last_train:
+
+        if sampler is not None:
+            batching["sampler"] = sampler
+
+        if (
+            i == 0
+            and needs_multiple
+            and (not config.drop_last_train or sampler is not None)
+        ):
             batching = {
                 "batch_sampler": _MergeSingletonBatchSampler(
-                    RandomSampler(ds, generator=generator),
+                    (
+                        sampler
+                        if sampler is not None
+                        else RandomSampler(ds, generator=generator)
+                    ),
                     config.batch_size,
                     drop_last=False,
                 )
             }
+
         loaders.append(
             DataLoader(
                 ds,
@@ -1502,6 +1832,7 @@ def _run(
                 generator=generator,
             )
         )
+
     trainer = Trainer(
         model,
         config,
@@ -1528,8 +1859,9 @@ def _run(
         "train_class_counts": dict(zip(class_names, class_counts)),
         "augmentation_summary": {
             "train_variants_per_cluster": n_variants,
-            "examples_per_split": dict(zip(("train", "validation", "test"),
-                                           (len(ds) for ds in datasets))),
+            "examples_per_split": dict(
+                zip(("train", "validation", "test"), (len(ds) for ds in datasets))
+            ),
             "train_batches_per_epoch": len(loaders[0]),
         },
         "model_class": f"{type(model).__module__}.{type(model).__qualname__}",
@@ -1582,16 +1914,25 @@ def _run(
     sources = {k: _source_signature(info[k]) for keys in base_splits for k in keys}
     split_manifest["source_signatures"] = sources
     from .processed import _identity
+
     split_manifest["radio_source"] = config.radio_source
     split_manifest["active_radio_signatures"] = {
-        k: _identity(info[k], "raw", config.size) for keys in base_splits for k in keys}
+        k: _identity(info[k], "raw", config.size) for keys in base_splits for k in keys
+    }
     if config.modalities is not None:
         split_manifest["optical_source_signatures"] = {
-            k: ({"path": str(Path(info[k]["legacy_path"]).resolve()),
-                 "bytes": Path(info[k]["legacy_path"]).stat().st_size,
-                 "mtime_ns": Path(info[k]["legacy_path"]).stat().st_mtime_ns}
-                if info[k].get("legacy_path") else None)
-            for keys in base_splits for k in keys}
+            k: (
+                {
+                    "path": str(Path(info[k]["legacy_path"]).resolve()),
+                    "bytes": Path(info[k]["legacy_path"]).stat().st_size,
+                    "mtime_ns": Path(info[k]["legacy_path"]).stat().st_mtime_ns,
+                }
+                if info[k].get("legacy_path")
+                else None
+            )
+            for keys in base_splits
+            for k in keys
+        }
     _json(run_dir / "splits.json", split_manifest)
     _json(
         run_dir / "split_distribution.json",
@@ -1601,6 +1942,7 @@ def _run(
     profile = _profile_current()
     if profile is not None and profile.benchmark is not None:
         from .benchmark import measure_trainer
+
         measure_trainer(trainer, loaders, run_dir, profile)
         return run_dir
     fit_options = {}
@@ -1610,9 +1952,12 @@ def _run(
             predictions_dir = run_dir / "validation_epochs"
             predictions_dir.mkdir()
             fit_options["epoch_callback"] = lambda record, predictions: _json(
-                predictions_dir / f"epoch_{record['epoch']}.json", predictions)
+                predictions_dir / f"epoch_{record['epoch']}.json", predictions
+            )
     if _training_phases(config):
-        history = trainer.fit_transfer(loaders[0], loaders[1], run_dir=run_dir, **fit_options)
+        history = trainer.fit_transfer(
+            loaders[0], loaders[1], run_dir=run_dir, **fit_options
+        )
         _json(run_dir / "training_phases.json", trainer.transfer_report)
         if isinstance(config.transfer, TransferConfig):
             transfer_report.update(trainer.transfer_report)
@@ -1623,27 +1968,44 @@ def _run(
         metadata["execution"] = cv_execution
         _json(run_dir / "config.json", metadata)
         if cv_execution["stage"] == "final":
-            checkpoint = torch.load(run_dir / "best.pt", map_location="cpu", weights_only=True)
+            checkpoint = torch.load(
+                run_dir / "best.pt", map_location="cpu", weights_only=True
+            )
             checkpoint["cross_validation"] = cv_execution["cross_validation"]
             checkpoint["split_provenance"] = split_manifest
             with _profile_scope("checkpoint"):
                 torch.save(checkpoint, run_dir / "best.pt")
         if not cv_execution["evaluate_test"]:
-            _json(run_dir / "metrics.json", {
-                "schema_version": 2, "run_id": run_dir.name, "config": asdict(config),
-                "class_names": list(class_names), "epochs_ran": len(history),
-                "best_epoch": trainer.best_epoch, "stopped_early": False,
-                "selection": "last_epoch", "monitor_best": None,
-                "validation": history[-1]["validation"], "test": None,
-                "split_counts": dict(zip(("train", "validation", "test"), map(len, splits))),
-            })
-            _json(run_dir / "status.json", {"status": "completed", "test_evaluated": False})
+            _json(
+                run_dir / "metrics.json",
+                {
+                    "schema_version": 2,
+                    "run_id": run_dir.name,
+                    "config": asdict(config),
+                    "class_names": list(class_names),
+                    "epochs_ran": len(history),
+                    "best_epoch": trainer.best_epoch,
+                    "stopped_early": False,
+                    "selection": "last_epoch",
+                    "monitor_best": None,
+                    "validation": history[-1]["validation"],
+                    "test": None,
+                    "split_counts": dict(
+                        zip(("train", "validation", "test"), map(len, splits))
+                    ),
+                },
+            )
+            _json(
+                run_dir / "status.json",
+                {"status": "completed", "test_evaluated": False},
+            )
             return run_dir
     stopping = trainer.stopping
     best_epoch, stopped = trainer.best_epoch, trainer.stopped_early
     val_metrics, val_predictions = (
         trainer.evaluate(loaders[1], description="Validation finale")
-        if splits[1] else (None, [])
+        if splits[1]
+        else (None, [])
     )
     threshold_selection = None
     if config.task == "rr_rh" and splits[1]:
@@ -1687,47 +2049,77 @@ def _run(
             torch.save(checkpoint, run_dir / "best.pt")
     if config.task == "rr_rh" and not splits[1]:
         threshold_selection = {
-            "method": "fixed", "selection_split": None,
+            "method": "fixed",
+            "selection_split": None,
             "thresholds": resolve_thresholds(config.thresholds),
-            "grid": [], "min_precision": None, "per_label": {},
+            "grid": [],
+            "min_precision": None,
+            "per_label": {},
         }
         _json(run_dir / "thresholds.json", threshold_selection)
         metadata["evaluation"] = threshold_selection
         _json(run_dir / "config.json", metadata)
-        checkpoint = torch.load(run_dir / "best.pt", map_location="cpu", weights_only=True)
+        checkpoint = torch.load(
+            run_dir / "best.pt", map_location="cpu", weights_only=True
+        )
         checkpoint["evaluation"] = threshold_selection
         with _profile_scope("checkpoint"):
             torch.save(checkpoint, run_dir / "best.pt")
-    if cv_execution and cv_execution.get("cross_validation", {}).get("threshold_selection"):
+    if cv_execution and cv_execution.get("cross_validation", {}).get(
+        "threshold_selection"
+    ):
         threshold_selection = cv_execution["cross_validation"]["threshold_selection"]
         _json(run_dir / "thresholds.json", threshold_selection)
         metadata["evaluation"] = threshold_selection
         _json(run_dir / "config.json", metadata)
-        checkpoint = torch.load(run_dir / "best.pt", map_location="cpu", weights_only=True)
+        checkpoint = torch.load(
+            run_dir / "best.pt", map_location="cpu", weights_only=True
+        )
         checkpoint["evaluation"] = threshold_selection
         with _profile_scope("checkpoint"):
             torch.save(checkpoint, run_dir / "best.pt")
     if cv_execution and cv_execution["stage"] == "final":
         # Reload only after all metadata and selected thresholds have been saved.
         # Keep optimizer tensors on CPU; only model weights need the accelerator.
-        checkpoint = torch.load(run_dir / "best.pt", map_location="cpu", weights_only=True)
+        checkpoint = torch.load(
+            run_dir / "best.pt", map_location="cpu", weights_only=True
+        )
         trainer.model.load_state_dict(checkpoint["model_state_dict"])
         del checkpoint
     if not config.evaluate_test:
-        _write_predictions(run_dir / "validation_predictions.csv", val_predictions,
-                           output_names, task=config.task)
+        _write_predictions(
+            run_dir / "validation_predictions.csv",
+            val_predictions,
+            output_names,
+            task=config.task,
+        )
         _json(run_dir / "validation_predictions.json", val_predictions)
         _json(run_dir / "validation_metrics.json", val_metrics)
-        _json(run_dir / "metrics.json", dict(
-            schema_version=2, run_id=run_dir.name, config=asdict(config),
-            class_names=list(class_names), best_epoch=best_epoch,
-            epochs_ran=len(history), stopped_early=stopped,
-            seconds=time.perf_counter()-started, validation=val_metrics,
-            test=None, test_cohorts={}, test_evaluated=False,
-            threshold_selection=threshold_selection,
-            annotation_convention="rr_rh_known_mask_when_present",
-            split_counts=dict(train=len(splits[0]), validation=len(splits[1]),
-                              test=0, reserved_test=len(reserved_test))))
+        _json(
+            run_dir / "metrics.json",
+            dict(
+                schema_version=2,
+                run_id=run_dir.name,
+                config=asdict(config),
+                class_names=list(class_names),
+                best_epoch=best_epoch,
+                epochs_ran=len(history),
+                stopped_early=stopped,
+                seconds=time.perf_counter() - started,
+                validation=val_metrics,
+                test=None,
+                test_cohorts={},
+                test_evaluated=False,
+                threshold_selection=threshold_selection,
+                annotation_convention="rr_rh_known_mask_when_present",
+                split_counts=dict(
+                    train=len(splits[0]),
+                    validation=len(splits[1]),
+                    test=0,
+                    reserved_test=len(reserved_test),
+                ),
+            ),
+        )
         _json(run_dir / "status.json", {"status": "completed", "test_evaluated": False})
         return run_dir
     test_metrics, test_predictions = trainer.evaluate(
@@ -1828,7 +2220,9 @@ def _run(
     if transfer_report is not None:
         results["transfer"] = transfer_report
     if config.task in SUBTYPE_TASKS and transfer_splits_report is not None:
-        results["independent_evaluation"] = transfer_splits_report["independent_evaluation"]
+        results["independent_evaluation"] = transfer_splits_report[
+            "independent_evaluation"
+        ]
     _json(run_dir / "metrics.json", results)
     _json(run_dir / "status.json", {"status": "completed"})
     message(
