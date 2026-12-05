@@ -1,0 +1,41 @@
+{
+  "description": "Computational benchmark only; one-factor variants. No scientific test evaluation.",
+  "jobs": [
+    {
+      "id": "reduce-overhead",
+      "config": "../../configs/rr_rh_radio_5folds/fold_0.json",
+      "kind": "benchmark",
+      "seconds": 750,
+      "options": {
+        "epochs": 2,
+        "max_batches": 12,
+        "warmup": 3,
+        "repeats": 3,
+        "level": "wall",
+        "threads": 1,
+        "overrides": {
+          "use_compile": true,
+          "compile_mode": "reduce-overhead"
+        }
+      }
+    },
+    {
+      "id": "max-autotune-no-graphs",
+      "config": "../../configs/rr_rh_radio_5folds/fold_0.json",
+      "kind": "benchmark",
+      "seconds": 750,
+      "options": {
+        "epochs": 2,
+        "max_batches": 12,
+        "warmup": 3,
+        "repeats": 3,
+        "level": "wall",
+        "threads": 1,
+        "overrides": {
+          "use_compile": true,
+          "compile_mode": "max-autotune-no-cudagraphs"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "description": "Computational benchmark only; one-factor variants. No scientific test evaluation.",
+  "jobs": [
+    {
+      "id": "batch-16",
+      "config": "../../configs/rr_rh_radio_5folds/fold_0.json",
+      "kind": "benchmark",
+      "seconds": 240,
+      "options": {
+        "epochs": 2,
+        "max_batches": 12,
+        "warmup": 3,
+        "repeats": 3,
+        "level": "wall",
+        "threads": 1,
+        "overrides": {
+          "use_compile": false,
+          "batch_size": 16
+        }
+      }
+    },
+    {
+      "id": "batch-32",
+      "config": "../../configs/rr_rh_radio_5folds/fold_0.json",
+      "kind": "benchmark",
+      "seconds": 240,
+      "options": {
+        "epochs": 2,
+        "max_batches": 12,
+        "warmup": 3,
+        "repeats": 3,
+        "level": "wall",
+        "threads": 1,
+        "overrides": {
+          "use_compile": false,
+          "batch_size": 32
+        }
+      }
+    },
+    {
+      "id": "batch-64",
+      "config": "../../configs/rr_rh_radio_5folds/fold_0.json",
+      "kind": "benchmark",
+      "seconds": 240,
+      "options": {
+        "epochs": 2,
+        "max_batches": 12,
+        "warmup": 3,
+        "repeats": 3,
+        "level": "wall",
+        "threads": 1,
+        "overrides": {
+          "use_compile": false,
+          "batch_size": 64
+        }
+      }
+    },
+    {
+      "id": "batch-128",
+      "config": "../../configs/rr_rh_radio_5folds/fold_0.json",
+      "kind": "benchmark",
+      "seconds": 240,
+      "options": {
+        "epochs": 2,
+        "max_batches": 12,
+        "warmup": 3,
+        "repeats": 3,
+        "level": "wall",
+        "threads": 1,
+        "overrides": {
+          "use_compile": false,
+          "batch_size": 128
+        }
+      }
+    }
+  ]
+}

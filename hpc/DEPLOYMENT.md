@@ -1,5 +1,13 @@
 # Phase 3 — chronological Mac → CSCS deployment
 
+> **Phase 4 update (2026-12-05):** the user reports that deployment, input
+> verification, CPU/CUDA smoke and the first Daint training have succeeded.
+> Continue with the [Daint performance and orchestration procedure](PERFORMANCE.md)
+> for short debug benchmarks and independent four-GPU campaigns. The Phase 3
+> commands below remain historical deployment instructions; their former unknown
+> account/platform values and eager-only launcher restrictions are not the full
+> Phase 4 interface. Phase 4 CUDA/Slurm performance is not locally validated.
+
 Prepared 2026-12-04 from the Phase 2 [implementation report](../docs/migration/implementation_report.md),
 [validation results](../docs/migration/validation_results.json) and existing HPC modules.
 Only this guide was added in Phase 3. Commands below are instructions for you:

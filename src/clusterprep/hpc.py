@@ -1,6 +1,6 @@
 """Migration utilities: explicit commands, validation and tiny FP32 smoke tests.
 
-No command in this module submits a Slurm job or transfers data.
+No command transfers data. Phase 4 launch previews by default; --submit explicitly submits.
 """
 import argparse
 import copy
@@ -108,6 +108,13 @@ def validate_inputs(manifest_path, mirror_root=None):
 
 
 def main(argv=None):
+    argv = list(sys.argv[1:] if argv is None else argv)
+    if argv and argv[0] == 'benchmark':
+        from .benchmark import main as benchmark_main
+        return benchmark_main(argv[1:])
+    if argv and argv[0] in {'launch', 'campaign', 'worker'}:
+        from .hpc_campaign import main as campaign_main
+        return campaign_main(argv)
     p=argparse.ArgumentParser(description=__doc__);sub=p.add_subparsers(dest='action',required=True)
     for action in ('validate-env','smoke'):
         q=sub.add_parser(action);q.add_argument('--device',default='cpu')

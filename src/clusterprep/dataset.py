@@ -1,4 +1,6 @@
 """Dataset PyTorch avec variantes géométriques synchronisées par amas."""
+from .profiling import timed as _profile_timed
+
 
 import numpy as np
 import torch
@@ -178,6 +180,7 @@ class ClusterDataset(Dataset):
         target, _ = task_target(info, self.task, self.candidate_policy, list(self.class_to_idx))
         return torch.tensor(target, dtype=torch.long if self.task in BINARY_TASKS else torch.float32)
 
+    @_profile_timed("sample_prepare")
     def __getitem__(self, index):
         if self.modalities is not None and not self.rr_study:
             return self._modality_item(index)

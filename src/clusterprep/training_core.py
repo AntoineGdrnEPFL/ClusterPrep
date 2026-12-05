@@ -33,8 +33,20 @@ class TrainingConfig:
     compile_backend: str = "inductor"
     compile_mode: str = "default"
     compile_dynamic: bool | None = None
+    # Execution controls: defaults reproduce the historical loader/transfer behavior.
+    pin_memory: bool | None = None
+    persistent_workers: bool | None = None
+    prefetch_factor: int | None = None
+    non_blocking: bool = True
 
     def __post_init__(self):
+        for name in ("pin_memory", "persistent_workers"):
+            if getattr(self, name) is not None and not isinstance(getattr(self, name), bool):
+                raise ValueError(f"{name} must be boolean or None")
+        if not isinstance(self.non_blocking, bool):
+            raise ValueError("non_blocking must be boolean")
+        if self.prefetch_factor is not None and (type(self.prefetch_factor) is not int or self.prefetch_factor < 1):
+            raise ValueError("prefetch_factor must be a positive integer or None")
         if not isinstance(self.use_compile, bool) and self.use_compile != "auto":
             raise ValueError("use_compile doit être booléen ou 'auto'")
         if not isinstance(self.compile_backend, str) or not self.compile_backend.strip():
@@ -183,7 +195,7 @@ def _map_tensors(value, function):
     return value
 
 
-def move_batch_to_device(batch, device):
+def move_batch_to_device(batch, device, *, non_blocking=True):
     """Move model inputs without sending physical provenance to the accelerator.
 
     Default collation turns Python float metadata into float64 tensors. Keep
@@ -193,13 +205,17 @@ def move_batch_to_device(batch, device):
     target = torch.device(device)
     def move(tensor):
         dtype = torch.float32 if target.type == 'mps' and tensor.dtype == torch.float64 else tensor.dtype
-        return tensor.to(target, dtype=dtype, non_blocking=target.type == 'cuda')
+        return tensor.to(target, dtype=dtype, non_blocking=non_blocking and target.type == 'cuda')
     if isinstance(batch, dict):
         return {key: value if key == 'resolution_metadata' else _map_tensors(value, move)
                 for key, value in batch.items()}
     return _map_tensors(batch, move)
 
 
+from .profiling import timed as _profile_timed
+
+
+@_profile_timed("compile_setup")
 def compile_training_model(model, config, device):
     """Create one training callable, retaining the original module for state/transfer.
 
@@ -289,3 +305,20 @@ class EarlyStopping:
         if self.best_state_dict is None:
             raise RuntimeError("Aucun meilleur état du modèle enregistré")
         model.load_state_dict(self.best_state_dict)
+
+
+def loader_options(config, device):
+    """Historical defaults, with explicit, validated execution-only overrides."""
+    workers = getattr(config, "num_workers", 0)
+    if type(workers) is not int or workers < 0:
+        raise ValueError("num_workers must be a nonnegative integer")
+    persistent = getattr(config, "persistent_workers", None)
+    prefetch = getattr(config, "prefetch_factor", None)
+    if workers == 0 and (persistent or prefetch is not None):
+        raise ValueError("persistent_workers/prefetch_factor require num_workers > 0")
+    options = dict(num_workers=workers,
+                   persistent_workers=workers > 0 if persistent is None else persistent,
+                   pin_memory=torch.device(device).type == "cuda" if config.pin_memory is None else config.pin_memory)
+    if prefetch is not None:
+        options["prefetch_factor"] = prefetch
+    return options

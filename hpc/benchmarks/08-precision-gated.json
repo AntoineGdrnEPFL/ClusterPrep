@@ -1,0 +1,77 @@
+{
+  "description": "Computational benchmark only; one-factor variants. No scientific test evaluation.",
+  "jobs": [
+    {
+      "id": "fp32",
+      "config": "../../configs/rr_rh_radio_5folds/fold_0.json",
+      "kind": "benchmark",
+      "seconds": 240,
+      "options": {
+        "epochs": 2,
+        "max_batches": 12,
+        "warmup": 3,
+        "repeats": 3,
+        "level": "wall",
+        "threads": 1,
+        "overrides": {
+          "use_compile": false
+        },
+        "precision": "fp32"
+      }
+    },
+    {
+      "id": "tf32",
+      "config": "../../configs/rr_rh_radio_5folds/fold_0.json",
+      "kind": "benchmark",
+      "seconds": 240,
+      "options": {
+        "epochs": 2,
+        "max_batches": 12,
+        "warmup": 3,
+        "repeats": 3,
+        "level": "wall",
+        "threads": 1,
+        "overrides": {
+          "use_compile": false
+        },
+        "precision": "tf32"
+      }
+    },
+    {
+      "id": "bf16",
+      "config": "../../configs/rr_rh_radio_5folds/fold_0.json",
+      "kind": "benchmark",
+      "seconds": 240,
+      "options": {
+        "epochs": 2,
+        "max_batches": 12,
+        "warmup": 3,
+        "repeats": 3,
+        "level": "wall",
+        "threads": 1,
+        "overrides": {
+          "use_compile": false
+        },
+        "precision": "bf16"
+      }
+    },
+    {
+      "id": "fp16",
+      "config": "../../configs/rr_rh_radio_5folds/fold_0.json",
+      "kind": "benchmark",
+      "seconds": 240,
+      "options": {
+        "epochs": 2,
+        "max_batches": 12,
+        "warmup": 3,
+        "repeats": 3,
+        "level": "wall",
+        "threads": 1,
+        "overrides": {
+          "use_compile": false
+        },
+        "precision": "fp16"
+      }
+    }
+  ]
+}

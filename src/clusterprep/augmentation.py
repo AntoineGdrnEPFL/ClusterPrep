@@ -1,4 +1,6 @@
 """Deterministic, centred geometry on already aligned, normalized images."""
+from .profiling import timed as _profile_timed
+
 import math
 
 import torch
@@ -58,6 +60,7 @@ def decode_variant(index, config=None):
     return ROTATIONS[rotation_index], FLIPS[flip_index], scale
 
 
+@_profile_timed("augmentation")
 def transform_aligned(tensor, angle=0, flip=False, scale=1.0, zoom=None):
     """Transform [radio, optional Chandra, mask] with one common inverse grid.
 

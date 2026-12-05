@@ -1,0 +1,80 @@
+{
+  "description": "Computational benchmark only; one-factor variants. No scientific test evaluation.",
+  "jobs": [
+    {
+      "id": "workers-4",
+      "config": "../../configs/rr_rh_radio_5folds/fold_0.json",
+      "kind": "benchmark",
+      "seconds": 240,
+      "options": {
+        "epochs": 2,
+        "max_batches": 12,
+        "warmup": 3,
+        "repeats": 3,
+        "level": "wall",
+        "threads": 1,
+        "overrides": {
+          "use_compile": false,
+          "num_workers": 4
+        }
+      }
+    },
+    {
+      "id": "persistent-off",
+      "config": "../../configs/rr_rh_radio_5folds/fold_0.json",
+      "kind": "benchmark",
+      "seconds": 240,
+      "options": {
+        "epochs": 2,
+        "max_batches": 12,
+        "warmup": 3,
+        "repeats": 3,
+        "level": "wall",
+        "threads": 1,
+        "overrides": {
+          "use_compile": false,
+          "num_workers": 4,
+          "persistent_workers": false
+        }
+      }
+    },
+    {
+      "id": "prefetch-1",
+      "config": "../../configs/rr_rh_radio_5folds/fold_0.json",
+      "kind": "benchmark",
+      "seconds": 240,
+      "options": {
+        "epochs": 2,
+        "max_batches": 12,
+        "warmup": 3,
+        "repeats": 3,
+        "level": "wall",
+        "threads": 1,
+        "overrides": {
+          "use_compile": false,
+          "num_workers": 4,
+          "prefetch_factor": 1
+        }
+      }
+    },
+    {
+      "id": "prefetch-4",
+      "config": "../../configs/rr_rh_radio_5folds/fold_0.json",
+      "kind": "benchmark",
+      "seconds": 240,
+      "options": {
+        "epochs": 2,
+        "max_batches": 12,
+        "warmup": 3,
+        "repeats": 3,
+        "level": "wall",
+        "threads": 1,
+        "overrides": {
+          "use_compile": false,
+          "num_workers": 4,
+          "prefetch_factor": 4
+        }
+      }
+    }
+  ]
+}

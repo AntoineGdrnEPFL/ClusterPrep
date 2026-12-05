@@ -317,6 +317,10 @@ def compute_task_counts(
     return (np.asarray(targets) * np.asarray(masks)).sum(axis=0).tolist()
 
 
+from .profiling import scope as _profile_scope, current as _profile_current, timed as _profile_timed
+
+
+@_profile_timed("epoch_loop")
 def _epoch(
     model,
     loader,
@@ -333,6 +337,8 @@ def _epoch(
     training_model=None,
 ):
     training = optimizer is not None
+    profile = _profile_current()
+    measured_loader = profile.batches(loader, training) if profile is not None else loader
     model.train(training)
     if training and frozen_modules:
         set_transfer_train_mode(model, frozen_modules)
@@ -340,6 +346,7 @@ def _epoch(
     loss_denominator = 0.0
     task = getattr(config, "task", "de_nde")
     total_loss, count = 0.0, 0
+    prediction_thresholds = np.array(list(resolve_thresholds(config.thresholds, class_names).values())) if task == "rr_rh" and not training else None
     criterion = criterion or (
         nn.BCEWithLogitsLoss()
         if task == "rr_rh"
@@ -348,13 +355,14 @@ def _epoch(
     with (
         torch.enable_grad() if training else torch.inference_mode(),
         progress(
-            loader,
+            measured_loader,
             description or ("Entraînement" if training else "Évaluation"),
             getattr(config, "verbose", False),
         ) as bar,
     ):
         for batch in bar:
-            batch = move_batch_to_device(batch, device)
+            with _profile_scope("host_to_device"):
+                batch = move_batch_to_device(batch, device, non_blocking=config.non_blocking)
             target = batch["label"]
             if task == "rr_rh":
                 observed = batch.get("label_mask", torch.ones_like(target))
@@ -393,9 +401,10 @@ def _epoch(
                     inputs, target_a, target_b, lam = mixup_batch(
                         inputs, target, config.mixup_alpha
                     )
-            logits = forward_model(
-                training_model if training and training_model is not None else model, inputs
-            )
+            with _profile_scope("forward"), profile.autocast() if profile is not None else _profile_scope("precision_disabled"):
+                logits = forward_model(
+                    training_model if training and training_model is not None else model, inputs
+                )
             if (
                 logits.shape != (len(target), len(class_names))
                 or not torch.isfinite(logits).all()
@@ -416,147 +425,161 @@ def _epoch(
                     or not ((target == 0) | (target == 1)).all()
                 ):
                     raise ValueError("Targets binaires finis requis")
-            # CE simple conservée séparément pour les comparaisons de cohortes.
-            if getattr(config, "task", "de_nde") in BINARY_TASKS:
-                if not training:
-                    losses = nn.functional.cross_entropy(
-                        logits, target, reduction="none"
-                    )
-                if mixed:
-                    loss = lam * criterion(logits, target_a) + (1 - lam) * criterion(
-                        logits, target_b
-                    )
-                else:
-                    loss = criterion(logits, target)
-            elif getattr(config, "task", "de_nde") == "rr_rh":
-                mask = batch.get("label_mask", torch.ones_like(target))
-                if mask.shape != target.shape or not ((mask == 0) | (mask == 1)).all():
-                    raise ValueError("Masque de labels binaire [B, 2] requis")
-                if not training:
-                    elements = nn.functional.binary_cross_entropy_with_logits(
-                        logits, target, reduction="none"
-                    )
-                    losses = (elements * mask).sum(1) / mask.sum(1).clamp_min(1)
+            with _profile_scope("loss"), profile.autocast() if profile is not None else _profile_scope("precision_disabled"):
+                # CE simple conservée séparément pour les comparaisons de cohortes.
+                if getattr(config, "task", "de_nde") in BINARY_TASKS:
+                    if not training:
+                        losses = nn.functional.cross_entropy(
+                            logits, target, reduction="none"
+                        )
+                    if mixed:
+                        loss = lam * criterion(logits, target_a) + (1 - lam) * criterion(
+                            logits, target_b
+                        )
+                    else:
+                        loss = criterion(logits, target)
+                elif getattr(config, "task", "de_nde") == "rr_rh":
+                    mask = batch.get("label_mask", torch.ones_like(target))
+                    if mask.shape != target.shape or not ((mask == 0) | (mask == 1)).all():
+                        raise ValueError("Masque de labels binaire [B, 2] requis")
+                    if not training:
+                        elements = nn.functional.binary_cross_entropy_with_logits(
+                            logits, target, reduction="none"
+                        )
+                        losses = (elements * mask).sum(1) / mask.sum(1).clamp_min(1)
 
-                def masked_loss(y, m):
-                    values = nn.functional.binary_cross_entropy_with_logits(
-                        logits, y, pos_weight=criterion.pos_weight, reduction="none"
-                    )
-                    return (values * m).sum(), m.sum()
+                    def masked_loss(y, m):
+                        values = nn.functional.binary_cross_entropy_with_logits(
+                            logits, y, pos_weight=criterion.pos_weight, reduction="none"
+                        )
+                        return (values * m).sum(), m.sum()
 
-                if mixed:
-                    numerator_a, denominator_a = masked_loss(target_a, mask_a)
-                    numerator_b, denominator_b = masked_loss(target_b, mask_b)
-                    denominator = lam * denominator_a + (1 - lam) * denominator_b
-                    loss = (
-                        lam * numerator_a + (1 - lam) * numerator_b
-                    ) / denominator.clamp_min(1)
+                    if mixed:
+                        numerator_a, denominator_a = masked_loss(target_a, mask_a)
+                        numerator_b, denominator_b = masked_loss(target_b, mask_b)
+                        denominator = lam * denominator_a + (1 - lam) * denominator_b
+                        loss = (
+                            lam * numerator_a + (1 - lam) * numerator_b
+                        ) / denominator.clamp_min(1)
+                    else:
+                        numerator, denominator = masked_loss(target, mask)
+                        loss = numerator / denominator.clamp_min(1)
+                    masks.extend(mask.cpu().tolist())
                 else:
-                    numerator, denominator = masked_loss(target, mask)
-                    loss = numerator / denominator.clamp_min(1)
-                masks.extend(mask.cpu().tolist())
-            else:
-                raise ValueError(f"Tâche inconnue : {config.task}")
+                    raise ValueError(f"Tâche inconnue : {config.task}")
             if not torch.isfinite(loss):
                 raise ValueError("Perte non finie")
             if training and (task != "rr_rh" or float(denominator) > 0):
-                loss.backward()
-                if config.gradient_clip_norm > 0:
-                    nn.utils.clip_grad_norm_(
-                        model.parameters(), max_norm=config.gradient_clip_norm
-                    )
-                optimizer.step()
-                if scheduler is not None:
-                    scheduler.step()
-            if getattr(config, "task", "de_nde") in BINARY_TASKS:
-                proba = logits.detach().softmax(dim=1).cpu().numpy()
-            elif getattr(config, "task", "de_nde") == "rr_rh":
-                proba = logits.detach().sigmoid().cpu().numpy()
-            else:
-                raise ValueError(f"Tâche inconnue : {config.task}")
-            truth = target.cpu().numpy()
-            if task == "rr_rh":
-                batch_denominator = float(denominator)
-            elif (
-                isinstance(criterion, nn.CrossEntropyLoss)
-                and criterion.weight is not None
-            ):
-                batch_denominator = float(criterion.weight[target].sum())
-            else:
-                batch_denominator = len(target)
-            total_loss += loss.item() * batch_denominator
-            loss_denominator += batch_denominator
-            count += len(target)
-            bar.set_postfix(
-                loss=f"{total_loss / max(loss_denominator, 1):.4f}", refresh=False
-            )
-            labels.extend(truth.tolist())
-            probabilities.extend(proba.tolist())
-            if not training:
-                sample_losses = losses.detach().cpu().tolist()
-                for i in range(len(target)):
-                    if getattr(config, "task", "de_nde") in BINARY_TASKS:
-                        true_label = int(truth[i])
-                        predicted_label = int(proba[i].argmax())
-                    elif getattr(config, "task", "de_nde") == "rr_rh":
-                        true_label = truth[i].astype(int).tolist()
-                        predicted_label = (
-                            (
-                                proba[i]
-                                >= np.array(
-                                    list(
-                                        resolve_thresholds(
-                                            config.thresholds, class_names
-                                        ).values()
-                                    )
-                                )
-                            )
-                            .astype(int)
-                            .tolist()
-                        )
+                with _profile_scope("backward"):
+                    scaler = profile.scaler if profile is not None else None
+                    if scaler is not None:
+                        scaler.scale(loss).backward()
+                        scaler.unscale_(optimizer)
                     else:
-                        raise ValueError(f"Tâche inconnue : {config.task}")
-                    predictions.append(
-                        {
-                            "key": batch.get(
-                                "key", list(range(count - len(target), count))
-                            )[i],
-                            "cluster_id": batch.get("cluster_id", [None] * len(target))[
-                                i
-                            ],
-                            **({"annotations": batch["annotations"][i]} if task in SUBTYPE_TASKS else {}),
-                            "label": true_label,
-                            "label_mask": (
-                                mask[i].cpu().tolist() if task == "rr_rh" else None
-                            ),
-                            "prediction": predicted_label,
-                            "has_chandra": bool(
-                                batch.get("has_chandra", [False] * len(target))[i]
-                            ),
-                            "loss": sample_losses[i],
-                            "probabilities": proba[i].tolist(),
-                        }
-                    )
+                        loss.backward()
+                    if config.gradient_clip_norm > 0:
+                        nn.utils.clip_grad_norm_(
+                            model.parameters(), max_norm=config.gradient_clip_norm
+                        )
+                with _profile_scope("optimizer"):
+                    stepped = True
+                    if scaler is not None:
+                        previous_scale = scaler.get_scale()
+                        scaler.step(optimizer)
+                        scaler.update()
+                        stepped = scaler.get_scale() >= previous_scale
+                    else:
+                        optimizer.step()
+                    if scheduler is not None and stepped:
+                        scheduler.step()
+            with _profile_scope("batch_metrics"):
+                metric_logits = logits.detach()
+                if profile is not None and (profile.benchmark or {}).get('precision') in ('bf16', 'fp16'):
+                    metric_logits = metric_logits.float()
+                if getattr(config, "task", "de_nde") in BINARY_TASKS:
+                    proba = metric_logits.softmax(dim=1).cpu().numpy()
+                elif getattr(config, "task", "de_nde") == "rr_rh":
+                    proba = metric_logits.sigmoid().cpu().numpy()
+                else:
+                    raise ValueError(f"Tâche inconnue : {config.task}")
+                truth = target.cpu().numpy()
+                if task == "rr_rh":
+                    batch_denominator = float(denominator)
+                elif (
+                    isinstance(criterion, nn.CrossEntropyLoss)
+                    and criterion.weight is not None
+                ):
+                    batch_denominator = float(criterion.weight[target].sum())
+                else:
+                    batch_denominator = len(target)
+                total_loss += loss.item() * batch_denominator
+                loss_denominator += batch_denominator
+                count += len(target)
+                bar.set_postfix(
+                    loss=f"{total_loss / max(loss_denominator, 1):.4f}", refresh=False
+                )
+                labels.extend(truth.tolist())
+                probabilities.extend(proba.tolist())
+                if not training:
+                    sample_losses = losses.detach().cpu().tolist()
+                    for i in range(len(target)):
+                        if getattr(config, "task", "de_nde") in BINARY_TASKS:
+                            true_label = int(truth[i])
+                            predicted_label = int(proba[i].argmax())
+                        elif getattr(config, "task", "de_nde") == "rr_rh":
+                            true_label = truth[i].astype(int).tolist()
+                            predicted_label = (
+                                (
+                                    proba[i]
+                                    >= prediction_thresholds
+                                )
+                                .astype(int)
+                                .tolist()
+                            )
+                        else:
+                            raise ValueError(f"Tâche inconnue : {config.task}")
+                        predictions.append(
+                            {
+                                "key": batch.get(
+                                    "key", list(range(count - len(target), count))
+                                )[i],
+                                "cluster_id": batch.get("cluster_id", [None] * len(target))[
+                                    i
+                                ],
+                                **({"annotations": batch["annotations"][i]} if task in SUBTYPE_TASKS else {}),
+                                "label": true_label,
+                                "label_mask": (
+                                    mask[i].cpu().tolist() if task == "rr_rh" else None
+                                ),
+                                "prediction": predicted_label,
+                                "has_chandra": bool(
+                                    batch.get("has_chandra", [False] * len(target))[i]
+                                ),
+                                "loss": sample_losses[i],
+                                "probabilities": proba[i].tolist(),
+                            }
+                        )
     if loss_denominator == 0 and count:
         raise ValueError("Aucun label connu dans ce split")
     if count == 0:
         raise ValueError("Aucun exemple dans le DataLoader")
-    if getattr(config, "task", "de_nde") in BINARY_TASKS:
-        metrics = classification_metrics(
-            labels,
-            probabilities,
-            class_names,
-        )
-    elif getattr(config, "task", "de_nde") == "rr_rh":
-        metrics = multilabel_metrics(
-            labels,
-            probabilities,
-            label_names=class_names,
-            thresholds=getattr(config, "thresholds", None),
-            mask=masks,
-        )
-    else:
-        raise ValueError(f"Tâche inconnue : {config.task}")
+    with _profile_scope("metrics"):
+        if getattr(config, "task", "de_nde") in BINARY_TASKS:
+            metrics = classification_metrics(
+                labels,
+                probabilities,
+                class_names,
+            )
+        elif getattr(config, "task", "de_nde") == "rr_rh":
+            metrics = multilabel_metrics(
+                labels,
+                probabilities,
+                label_names=class_names,
+                thresholds=getattr(config, "thresholds", None),
+                mask=masks,
+            )
+        else:
+            raise ValueError(f"Tâche inconnue : {config.task}")
     if task in SUBTYPE_TASKS:
         metrics["task"] = task
         metrics["positive_class"] = class_names[1]
@@ -712,7 +735,11 @@ class Trainer:
         if run_dir is not None:
             run_dir = Path(run_dir)
             run_dir.mkdir(parents=True, exist_ok=True)
+        profile = _profile_current()
         for epoch in range(1, self.config.epochs + 1):
+            if profile is not None:
+                profile.epoch = epoch - 1
+                profile.sync()
             started = time.perf_counter()
             if run_dir is None:
                 train, _ = self.train_one_epoch(train_loader)
@@ -748,6 +775,9 @@ class Trainer:
                 self.best_epoch = epoch  # Selected epoch, retained for artifact compatibility.
                 if getattr(self.config, "verbose", False):
                     message(f"Époque {epoch:03d}/{self.config.epochs} | loss train={train['loss']:.4f} | durée fixe", True)
+                if profile is not None:
+                    profile.sync()
+                    profile.record('epoch_total', time.perf_counter() - started)
                 continue
             key = getattr(self.config, "monitor", "val_loss").removeprefix("val_")
             if validation[key] is None:
@@ -756,7 +786,8 @@ class Trainer:
             if improved:
                 self.best_epoch = epoch
                 if run_dir is not None:
-                    torch.save(self._checkpoint(epoch, phase), run_dir / "best.pt")
+                    with _profile_scope("checkpoint"):
+                        torch.save(self._checkpoint(epoch, phase), run_dir / "best.pt")
             if getattr(self.config, "verbose", False):
                 message(
                     f"Époque {epoch:03d}/{self.config.epochs} | loss train={train['loss']:.4f} "
@@ -765,6 +796,9 @@ class Trainer:
                     f"| {record['seconds']:.1f} s",
                     True,
                 )
+            if profile is not None:
+                profile.sync()
+                profile.record('epoch_total', time.perf_counter() - started)
             if stop and self.config.use_early_stopping:
                 self.stopped_early = True
                 message("Arrêt anticipé.", getattr(self.config, "verbose", False))
@@ -772,7 +806,8 @@ class Trainer:
         if not self.select_last:
             self.stopping.restore(self.model)
         elif run_dir is not None:
-            torch.save(self._checkpoint(self.best_epoch, phase), run_dir / "best.pt")
+            with _profile_scope("checkpoint"):
+                torch.save(self._checkpoint(self.best_epoch, phase), run_dir / "best.pt")
         return history
 
     def _checkpoint(self, epoch, phase=None):
@@ -900,7 +935,8 @@ class Trainer:
                             phase_epoch=self.best_epoch,
                             epoch=selected_epoch,
                         )
-                        torch.save(checkpoint, run_dir / "best.pt")
+                        with _profile_scope("checkpoint"):
+                            torch.save(checkpoint, run_dir / "best.pt")
                 any_stopped |= self.stopped_early
             self.model.load_state_dict(selected_state)
             self.stopping = selected_stopping
@@ -1411,34 +1447,36 @@ def _run(
                 scattering_preparation[name] += counts[name]
         _json(run_dir / "scattering.json", scattering_preparation)
 
-    datasets = [
-        ClusterDataset(
-            info,
-            keys,
-            class_names,
-            mode=config.mode,
-            modalities=config.modalities,
-            missing_modality_policy=config.missing_modality_policy,
-            legacy=config.legacy,
-            include_masks=config.include_masks,
-            normalization=config.normalization,
-            normalization_bounds=config.normalization_bounds,
-            size=config.size,
-            augment=config.augment and i == 0,
-            zoom=zoom,
-            radio_noise=config.augmentation.get("radio_noise"),
-            training=i == 0,
-            cache=config.cache,
-            processed_dir=config.processed_dir,
-            scattering_dir=scattering_dir,
-            scattering_params=scattering_params,
-            task=config.task,
-            candidate_policy=config.candidate_policy,
-            **dataset_options,
-        )
-        for i, keys in enumerate(splits)
-    ]
+    with _profile_scope("datasets"):
+        datasets = [
+            ClusterDataset(
+                info,
+                keys,
+                class_names,
+                mode=config.mode,
+                modalities=config.modalities,
+                missing_modality_policy=config.missing_modality_policy,
+                legacy=config.legacy,
+                include_masks=config.include_masks,
+                normalization=config.normalization,
+                normalization_bounds=config.normalization_bounds,
+                size=config.size,
+                augment=config.augment and i == 0,
+                zoom=zoom,
+                radio_noise=config.augmentation.get("radio_noise"),
+                training=i == 0,
+                cache=config.cache,
+                processed_dir=config.processed_dir,
+                scattering_dir=scattering_dir,
+                scattering_params=scattering_params,
+                task=config.task,
+                candidate_policy=config.candidate_policy,
+                **dataset_options,
+            )
+            for i, keys in enumerate(splits)
+        ]
     message(f"Exemples par split : {[len(ds) for ds in datasets]}", config.verbose)
+    from .training_core import loader_options
     loaders = []
     for i, ds in enumerate(datasets):
         generator = torch.Generator().manual_seed(config.seed + i)
@@ -1459,11 +1497,9 @@ def _run(
             DataLoader(
                 ds,
                 **batching,
-                num_workers=config.num_workers,
+                **loader_options(config, device),
                 worker_init_fn=_seed_worker,
                 generator=generator,
-                persistent_workers=config.num_workers > 0,
-                pin_memory=torch.device(device).type == "cuda",
             )
         )
     trainer = Trainer(
@@ -1562,6 +1598,11 @@ def _run(
         split_distribution(info, splits, config.task, config.candidate_policy),
     )
     trainer.initialization_report = transfer_report
+    profile = _profile_current()
+    if profile is not None and profile.benchmark is not None:
+        from .benchmark import measure_trainer
+        measure_trainer(trainer, loaders, run_dir, profile)
+        return run_dir
     fit_options = {}
     if cv_execution:
         fit_options["selection"] = "last_epoch"
@@ -1585,7 +1626,8 @@ def _run(
             checkpoint = torch.load(run_dir / "best.pt", map_location="cpu", weights_only=True)
             checkpoint["cross_validation"] = cv_execution["cross_validation"]
             checkpoint["split_provenance"] = split_manifest
-            torch.save(checkpoint, run_dir / "best.pt")
+            with _profile_scope("checkpoint"):
+                torch.save(checkpoint, run_dir / "best.pt")
         if not cv_execution["evaluate_test"]:
             _json(run_dir / "metrics.json", {
                 "schema_version": 2, "run_id": run_dir.name, "config": asdict(config),
@@ -1641,7 +1683,8 @@ def _run(
             run_dir / "best.pt", map_location="cpu", weights_only=True
         )
         checkpoint["evaluation"] = threshold_selection
-        torch.save(checkpoint, run_dir / "best.pt")
+        with _profile_scope("checkpoint"):
+            torch.save(checkpoint, run_dir / "best.pt")
     if config.task == "rr_rh" and not splits[1]:
         threshold_selection = {
             "method": "fixed", "selection_split": None,
@@ -1653,7 +1696,8 @@ def _run(
         _json(run_dir / "config.json", metadata)
         checkpoint = torch.load(run_dir / "best.pt", map_location="cpu", weights_only=True)
         checkpoint["evaluation"] = threshold_selection
-        torch.save(checkpoint, run_dir / "best.pt")
+        with _profile_scope("checkpoint"):
+            torch.save(checkpoint, run_dir / "best.pt")
     if cv_execution and cv_execution.get("cross_validation", {}).get("threshold_selection"):
         threshold_selection = cv_execution["cross_validation"]["threshold_selection"]
         _json(run_dir / "thresholds.json", threshold_selection)
@@ -1661,7 +1705,8 @@ def _run(
         _json(run_dir / "config.json", metadata)
         checkpoint = torch.load(run_dir / "best.pt", map_location="cpu", weights_only=True)
         checkpoint["evaluation"] = threshold_selection
-        torch.save(checkpoint, run_dir / "best.pt")
+        with _profile_scope("checkpoint"):
+            torch.save(checkpoint, run_dir / "best.pt")
     if cv_execution and cv_execution["stage"] == "final":
         # Reload only after all metadata and selected thresholds have been saved.
         # Keep optimizer tensors on CPU; only model weights need the accelerator.

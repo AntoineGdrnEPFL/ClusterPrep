@@ -1,0 +1,92 @@
+{
+  "description": "Computational benchmark only; one-factor variants. No scientific test evaluation.",
+  "jobs": [
+    {
+      "id": "wall",
+      "config": "../../configs/rr_rh_radio_5folds/fold_0.json",
+      "kind": "benchmark",
+      "seconds": 240,
+      "options": {
+        "epochs": 2,
+        "max_batches": 12,
+        "warmup": 3,
+        "repeats": 3,
+        "level": "wall",
+        "threads": 1,
+        "overrides": {
+          "use_compile": false
+        }
+      }
+    },
+    {
+      "id": "timings",
+      "config": "../../configs/rr_rh_radio_5folds/fold_0.json",
+      "kind": "benchmark",
+      "seconds": 240,
+      "options": {
+        "epochs": 2,
+        "max_batches": 12,
+        "warmup": 3,
+        "repeats": 1,
+        "level": "timings",
+        "threads": 1,
+        "overrides": {
+          "use_compile": false
+        }
+      }
+    },
+    {
+      "id": "trace",
+      "config": "../../configs/rr_rh_radio_5folds/fold_0.json",
+      "kind": "benchmark",
+      "seconds": 240,
+      "options": {
+        "epochs": 2,
+        "max_batches": 12,
+        "warmup": 3,
+        "repeats": 1,
+        "level": "trace",
+        "threads": 1,
+        "overrides": {
+          "use_compile": false
+        }
+      }
+    },
+    {
+      "id": "synthetic",
+      "config": "../../configs/rr_rh_radio_5folds/fold_0.json",
+      "kind": "benchmark",
+      "seconds": 240,
+      "options": {
+        "epochs": 2,
+        "max_batches": 12,
+        "warmup": 3,
+        "repeats": 3,
+        "level": "wall",
+        "threads": 1,
+        "overrides": {
+          "use_compile": false
+        },
+        "synthetic": true
+      }
+    },
+    {
+      "id": "warm-cache",
+      "config": "../../configs/rr_rh_radio_5folds/fold_0.json",
+      "kind": "benchmark",
+      "seconds": 240,
+      "options": {
+        "epochs": 2,
+        "max_batches": 12,
+        "warmup": 3,
+        "repeats": 3,
+        "level": "wall",
+        "threads": 1,
+        "overrides": {
+          "use_compile": false
+        },
+        "cache_state": "warm"
+      }
+    }
+  ]
+}
