@@ -1,0 +1,544 @@
+{
+  "jobs": [
+    {
+      "config": "configs/cnn_pair_fold_0.json",
+      "id": "cnn_pair_fold_0",
+      "kind": "train",
+      "options": {
+        "threads": 1
+      },
+      "seconds": 7200
+    },
+    {
+      "config": "configs/cnn_multimodal_fold_0.json",
+      "id": "cnn_multimodal_fold_0",
+      "kind": "train",
+      "options": {
+        "threads": 1
+      },
+      "seconds": 7200
+    },
+    {
+      "config": "configs/cnn_pair_fold_1.json",
+      "id": "cnn_pair_fold_1",
+      "kind": "train",
+      "options": {
+        "threads": 1
+      },
+      "seconds": 7200
+    },
+    {
+      "config": "configs/cnn_multimodal_fold_1.json",
+      "id": "cnn_multimodal_fold_1",
+      "kind": "train",
+      "options": {
+        "threads": 1
+      },
+      "seconds": 7200
+    },
+    {
+      "config": "configs/cnn_pair_fold_2.json",
+      "id": "cnn_pair_fold_2",
+      "kind": "train",
+      "options": {
+        "threads": 1
+      },
+      "seconds": 7200
+    },
+    {
+      "config": "configs/cnn_multimodal_fold_2.json",
+      "id": "cnn_multimodal_fold_2",
+      "kind": "train",
+      "options": {
+        "threads": 1
+      },
+      "seconds": 7200
+    },
+    {
+      "config": "configs/cnn_pair_fold_3.json",
+      "id": "cnn_pair_fold_3",
+      "kind": "train",
+      "options": {
+        "threads": 1
+      },
+      "seconds": 7200
+    },
+    {
+      "config": "configs/cnn_multimodal_fold_3.json",
+      "id": "cnn_multimodal_fold_3",
+      "kind": "train",
+      "options": {
+        "threads": 1
+      },
+      "seconds": 7200
+    },
+    {
+      "config": "configs/cnn_pair_fold_4.json",
+      "id": "cnn_pair_fold_4",
+      "kind": "train",
+      "options": {
+        "threads": 1
+      },
+      "seconds": 7200
+    },
+    {
+      "config": "configs/cnn_multimodal_fold_4.json",
+      "id": "cnn_multimodal_fold_4",
+      "kind": "train",
+      "options": {
+        "threads": 1
+      },
+      "seconds": 7200
+    },
+    {
+      "config": "configs/image_cnn_pair_fold_0.json",
+      "id": "image_cnn_pair_fold_0",
+      "kind": "train",
+      "options": {
+        "threads": 1
+      },
+      "seconds": 7200
+    },
+    {
+      "config": "configs/image_cnn_multimodal_fold_0.json",
+      "id": "image_cnn_multimodal_fold_0",
+      "kind": "train",
+      "options": {
+        "threads": 1
+      },
+      "seconds": 7200
+    },
+    {
+      "config": "configs/image_cnn_pair_fold_1.json",
+      "id": "image_cnn_pair_fold_1",
+      "kind": "train",
+      "options": {
+        "threads": 1
+      },
+      "seconds": 7200
+    },
+    {
+      "config": "configs/image_cnn_multimodal_fold_1.json",
+      "id": "image_cnn_multimodal_fold_1",
+      "kind": "train",
+      "options": {
+        "threads": 1
+      },
+      "seconds": 7200
+    },
+    {
+      "config": "configs/image_cnn_pair_fold_2.json",
+      "id": "image_cnn_pair_fold_2",
+      "kind": "train",
+      "options": {
+        "threads": 1
+      },
+      "seconds": 7200
+    },
+    {
+      "config": "configs/image_cnn_multimodal_fold_2.json",
+      "id": "image_cnn_multimodal_fold_2",
+      "kind": "train",
+      "options": {
+        "threads": 1
+      },
+      "seconds": 7200
+    },
+    {
+      "config": "configs/image_cnn_pair_fold_3.json",
+      "id": "image_cnn_pair_fold_3",
+      "kind": "train",
+      "options": {
+        "threads": 1
+      },
+      "seconds": 7200
+    },
+    {
+      "config": "configs/image_cnn_multimodal_fold_3.json",
+      "id": "image_cnn_multimodal_fold_3",
+      "kind": "train",
+      "options": {
+        "threads": 1
+      },
+      "seconds": 7200
+    },
+    {
+      "config": "configs/image_cnn_pair_fold_4.json",
+      "id": "image_cnn_pair_fold_4",
+      "kind": "train",
+      "options": {
+        "threads": 1
+      },
+      "seconds": 7200
+    },
+    {
+      "config": "configs/image_cnn_multimodal_fold_4.json",
+      "id": "image_cnn_multimodal_fold_4",
+      "kind": "train",
+      "options": {
+        "threads": 1
+      },
+      "seconds": 7200
+    },
+    {
+      "config": "configs/fusion_pair_fold_0.json",
+      "id": "fusion_pair_fold_0",
+      "kind": "train",
+      "options": {
+        "threads": 1
+      },
+      "seconds": 7200
+    },
+    {
+      "config": "configs/fusion_multimodal_fold_0.json",
+      "id": "fusion_multimodal_fold_0",
+      "kind": "train",
+      "options": {
+        "threads": 1
+      },
+      "seconds": 7200
+    },
+    {
+      "config": "configs/fusion_pair_fold_1.json",
+      "id": "fusion_pair_fold_1",
+      "kind": "train",
+      "options": {
+        "threads": 1
+      },
+      "seconds": 7200
+    },
+    {
+      "config": "configs/fusion_multimodal_fold_1.json",
+      "id": "fusion_multimodal_fold_1",
+      "kind": "train",
+      "options": {
+        "threads": 1
+      },
+      "seconds": 7200
+    },
+    {
+      "config": "configs/fusion_pair_fold_2.json",
+      "id": "fusion_pair_fold_2",
+      "kind": "train",
+      "options": {
+        "threads": 1
+      },
+      "seconds": 7200
+    },
+    {
+      "config": "configs/fusion_multimodal_fold_2.json",
+      "id": "fusion_multimodal_fold_2",
+      "kind": "train",
+      "options": {
+        "threads": 1
+      },
+      "seconds": 7200
+    },
+    {
+      "config": "configs/fusion_pair_fold_3.json",
+      "id": "fusion_pair_fold_3",
+      "kind": "train",
+      "options": {
+        "threads": 1
+      },
+      "seconds": 7200
+    },
+    {
+      "config": "configs/fusion_multimodal_fold_3.json",
+      "id": "fusion_multimodal_fold_3",
+      "kind": "train",
+      "options": {
+        "threads": 1
+      },
+      "seconds": 7200
+    },
+    {
+      "config": "configs/fusion_pair_fold_4.json",
+      "id": "fusion_pair_fold_4",
+      "kind": "train",
+      "options": {
+        "threads": 1
+      },
+      "seconds": 7200
+    },
+    {
+      "config": "configs/fusion_multimodal_fold_4.json",
+      "id": "fusion_multimodal_fold_4",
+      "kind": "train",
+      "options": {
+        "threads": 1
+      },
+      "seconds": 7200
+    },
+    {
+      "config": "configs/dual_encoder_cnn_pair_fold_0.json",
+      "id": "dual_encoder_cnn_pair_fold_0",
+      "kind": "train",
+      "options": {
+        "threads": 1
+      },
+      "seconds": 7200
+    },
+    {
+      "config": "configs/dual_encoder_cnn_multimodal_fold_0.json",
+      "id": "dual_encoder_cnn_multimodal_fold_0",
+      "kind": "train",
+      "options": {
+        "threads": 1
+      },
+      "seconds": 7200
+    },
+    {
+      "config": "configs/dual_encoder_cnn_pair_fold_1.json",
+      "id": "dual_encoder_cnn_pair_fold_1",
+      "kind": "train",
+      "options": {
+        "threads": 1
+      },
+      "seconds": 7200
+    },
+    {
+      "config": "configs/dual_encoder_cnn_multimodal_fold_1.json",
+      "id": "dual_encoder_cnn_multimodal_fold_1",
+      "kind": "train",
+      "options": {
+        "threads": 1
+      },
+      "seconds": 7200
+    },
+    {
+      "config": "configs/dual_encoder_cnn_pair_fold_2.json",
+      "id": "dual_encoder_cnn_pair_fold_2",
+      "kind": "train",
+      "options": {
+        "threads": 1
+      },
+      "seconds": 7200
+    },
+    {
+      "config": "configs/dual_encoder_cnn_multimodal_fold_2.json",
+      "id": "dual_encoder_cnn_multimodal_fold_2",
+      "kind": "train",
+      "options": {
+        "threads": 1
+      },
+      "seconds": 7200
+    },
+    {
+      "config": "configs/dual_encoder_cnn_pair_fold_3.json",
+      "id": "dual_encoder_cnn_pair_fold_3",
+      "kind": "train",
+      "options": {
+        "threads": 1
+      },
+      "seconds": 7200
+    },
+    {
+      "config": "configs/dual_encoder_cnn_multimodal_fold_3.json",
+      "id": "dual_encoder_cnn_multimodal_fold_3",
+      "kind": "train",
+      "options": {
+        "threads": 1
+      },
+      "seconds": 7200
+    },
+    {
+      "config": "configs/dual_encoder_cnn_pair_fold_4.json",
+      "id": "dual_encoder_cnn_pair_fold_4",
+      "kind": "train",
+      "options": {
+        "threads": 1
+      },
+      "seconds": 7200
+    },
+    {
+      "config": "configs/dual_encoder_cnn_multimodal_fold_4.json",
+      "id": "dual_encoder_cnn_multimodal_fold_4",
+      "kind": "train",
+      "options": {
+        "threads": 1
+      },
+      "seconds": 7200
+    },
+    {
+      "config": "configs/dual_ssn_pair_fold_0.json",
+      "id": "dual_ssn_pair_fold_0",
+      "kind": "train",
+      "options": {
+        "threads": 1
+      },
+      "seconds": 7200
+    },
+    {
+      "config": "configs/dual_ssn_multimodal_fold_0.json",
+      "id": "dual_ssn_multimodal_fold_0",
+      "kind": "train",
+      "options": {
+        "threads": 1
+      },
+      "seconds": 7200
+    },
+    {
+      "config": "configs/dual_ssn_pair_fold_1.json",
+      "id": "dual_ssn_pair_fold_1",
+      "kind": "train",
+      "options": {
+        "threads": 1
+      },
+      "seconds": 7200
+    },
+    {
+      "config": "configs/dual_ssn_multimodal_fold_1.json",
+      "id": "dual_ssn_multimodal_fold_1",
+      "kind": "train",
+      "options": {
+        "threads": 1
+      },
+      "seconds": 7200
+    },
+    {
+      "config": "configs/dual_ssn_pair_fold_2.json",
+      "id": "dual_ssn_pair_fold_2",
+      "kind": "train",
+      "options": {
+        "threads": 1
+      },
+      "seconds": 7200
+    },
+    {
+      "config": "configs/dual_ssn_multimodal_fold_2.json",
+      "id": "dual_ssn_multimodal_fold_2",
+      "kind": "train",
+      "options": {
+        "threads": 1
+      },
+      "seconds": 7200
+    },
+    {
+      "config": "configs/dual_ssn_pair_fold_3.json",
+      "id": "dual_ssn_pair_fold_3",
+      "kind": "train",
+      "options": {
+        "threads": 1
+      },
+      "seconds": 7200
+    },
+    {
+      "config": "configs/dual_ssn_multimodal_fold_3.json",
+      "id": "dual_ssn_multimodal_fold_3",
+      "kind": "train",
+      "options": {
+        "threads": 1
+      },
+      "seconds": 7200
+    },
+    {
+      "config": "configs/dual_ssn_pair_fold_4.json",
+      "id": "dual_ssn_pair_fold_4",
+      "kind": "train",
+      "options": {
+        "threads": 1
+      },
+      "seconds": 7200
+    },
+    {
+      "config": "configs/dual_ssn_multimodal_fold_4.json",
+      "id": "dual_ssn_multimodal_fold_4",
+      "kind": "train",
+      "options": {
+        "threads": 1
+      },
+      "seconds": 7200
+    },
+    {
+      "config": "configs/dual_encoder_ssn_pair_fold_0.json",
+      "id": "dual_encoder_ssn_pair_fold_0",
+      "kind": "train",
+      "options": {
+        "threads": 1
+      },
+      "seconds": 7200
+    },
+    {
+      "config": "configs/dual_encoder_ssn_multimodal_fold_0.json",
+      "id": "dual_encoder_ssn_multimodal_fold_0",
+      "kind": "train",
+      "options": {
+        "threads": 1
+      },
+      "seconds": 7200
+    },
+    {
+      "config": "configs/dual_encoder_ssn_pair_fold_1.json",
+      "id": "dual_encoder_ssn_pair_fold_1",
+      "kind": "train",
+      "options": {
+        "threads": 1
+      },
+      "seconds": 7200
+    },
+    {
+      "config": "configs/dual_encoder_ssn_multimodal_fold_1.json",
+      "id": "dual_encoder_ssn_multimodal_fold_1",
+      "kind": "train",
+      "options": {
+        "threads": 1
+      },
+      "seconds": 7200
+    },
+    {
+      "config": "configs/dual_encoder_ssn_pair_fold_2.json",
+      "id": "dual_encoder_ssn_pair_fold_2",
+      "kind": "train",
+      "options": {
+        "threads": 1
+      },
+      "seconds": 7200
+    },
+    {
+      "config": "configs/dual_encoder_ssn_multimodal_fold_2.json",
+      "id": "dual_encoder_ssn_multimodal_fold_2",
+      "kind": "train",
+      "options": {
+        "threads": 1
+      },
+      "seconds": 7200
+    },
+    {
+      "config": "configs/dual_encoder_ssn_pair_fold_3.json",
+      "id": "dual_encoder_ssn_pair_fold_3",
+      "kind": "train",
+      "options": {
+        "threads": 1
+      },
+      "seconds": 7200
+    },
+    {
+      "config": "configs/dual_encoder_ssn_multimodal_fold_3.json",
+      "id": "dual_encoder_ssn_multimodal_fold_3",
+      "kind": "train",
+      "options": {
+        "threads": 1
+      },
+      "seconds": 7200
+    },
+    {
+      "config": "configs/dual_encoder_ssn_pair_fold_4.json",
+      "id": "dual_encoder_ssn_pair_fold_4",
+      "kind": "train",
+      "options": {
+        "threads": 1
+      },
+      "seconds": 7200
+    },
+    {
+      "config": "configs/dual_encoder_ssn_multimodal_fold_4.json",
+      "id": "dual_encoder_ssn_multimodal_fold_4",
+      "kind": "train",
+      "options": {
+        "threads": 1
+      },
+      "seconds": 7200
+    }
+  ]
+}

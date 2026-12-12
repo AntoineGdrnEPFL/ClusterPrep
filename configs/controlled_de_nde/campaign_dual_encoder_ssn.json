@@ -1,0 +1,94 @@
+{
+  "jobs": [
+    {
+      "config": "configs/dual_encoder_ssn_pair_fold_0.json",
+      "id": "dual_encoder_ssn_pair_fold_0",
+      "kind": "train",
+      "options": {
+        "threads": 1
+      },
+      "seconds": 7200
+    },
+    {
+      "config": "configs/dual_encoder_ssn_multimodal_fold_0.json",
+      "id": "dual_encoder_ssn_multimodal_fold_0",
+      "kind": "train",
+      "options": {
+        "threads": 1
+      },
+      "seconds": 7200
+    },
+    {
+      "config": "configs/dual_encoder_ssn_pair_fold_1.json",
+      "id": "dual_encoder_ssn_pair_fold_1",
+      "kind": "train",
+      "options": {
+        "threads": 1
+      },
+      "seconds": 7200
+    },
+    {
+      "config": "configs/dual_encoder_ssn_multimodal_fold_1.json",
+      "id": "dual_encoder_ssn_multimodal_fold_1",
+      "kind": "train",
+      "options": {
+        "threads": 1
+      },
+      "seconds": 7200
+    },
+    {
+      "config": "configs/dual_encoder_ssn_pair_fold_2.json",
+      "id": "dual_encoder_ssn_pair_fold_2",
+      "kind": "train",
+      "options": {
+        "threads": 1
+      },
+      "seconds": 7200
+    },
+    {
+      "config": "configs/dual_encoder_ssn_multimodal_fold_2.json",
+      "id": "dual_encoder_ssn_multimodal_fold_2",
+      "kind": "train",
+      "options": {
+        "threads": 1
+      },
+      "seconds": 7200
+    },
+    {
+      "config": "configs/dual_encoder_ssn_pair_fold_3.json",
+      "id": "dual_encoder_ssn_pair_fold_3",
+      "kind": "train",
+      "options": {
+        "threads": 1
+      },
+      "seconds": 7200
+    },
+    {
+      "config": "configs/dual_encoder_ssn_multimodal_fold_3.json",
+      "id": "dual_encoder_ssn_multimodal_fold_3",
+      "kind": "train",
+      "options": {
+        "threads": 1
+      },
+      "seconds": 7200
+    },
+    {
+      "config": "configs/dual_encoder_ssn_pair_fold_4.json",
+      "id": "dual_encoder_ssn_pair_fold_4",
+      "kind": "train",
+      "options": {
+        "threads": 1
+      },
+      "seconds": 7200
+    },
+    {
+      "config": "configs/dual_encoder_ssn_multimodal_fold_4.json",
+      "id": "dual_encoder_ssn_multimodal_fold_4",
+      "kind": "train",
+      "options": {
+        "threads": 1
+      },
+      "seconds": 7200
+    }
+  ]
+}

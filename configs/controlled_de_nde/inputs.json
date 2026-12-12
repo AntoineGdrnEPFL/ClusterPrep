@@ -1,0 +1,1170 @@
+[
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/DE/PSZ2G123.00-35.52.fits",
+    "sha256": "ea5014ac343a12fe9c8a10610829da38048c1afa93b85675237a097518f58516"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G071.63+29.78.fits",
+    "sha256": "b660815a1a1a30022af75e45f33b9a933ad0415a916c092ce612c2bd9f7fcbea"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/CHANDRA/NDE/PSZ2G071.63+29.78CHANDRA.fits",
+    "sha256": "dec39f1ae65942923ab237ddc37326e608decc4f661c276d9b174aadea4e1e78"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/DE/PSZ2G057.61+34.93.fits",
+    "sha256": "52e2e9b51f7d57bff0cacc6f5a1c27a7b91eee46036f8bc6e61b9b413e4b37cf"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/CHANDRA/DE/PSZ2G057.61+34.93CHANDRA.fits",
+    "sha256": "ad1339d47d58c4136449f80a24013393d963dcd67334019e11df270c8e8caefc"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G098.75-28.63.fits",
+    "sha256": "4b304934c2ebf02034e84f55724c9d3b84136bb68826066a1cbee2cb746e6f2f"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/DE/PSZ2G190.61+66.46.fits",
+    "sha256": "11287bc0737593e08c8eeaae20bb3eca34c45f8a78100703ab1e14ae46639561"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/CHANDRA/DE/PSZ2G190.61+66.46CHANDRA.fits",
+    "sha256": "61f96ccd917657fda8edf9c728fa7eb9b50513f9f5e5c9cc320d327795d3353c"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/DE/PSZ2G189.31+59.24.fits",
+    "sha256": "a6ca5c1b193e46b5604b38363664587bfc10d39a43f7e2f6623d135441178ed6"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/CHANDRA/DE/PSZ2G189.31+59.24CHANDRA.fits",
+    "sha256": "ae906011f276f757f817ff007595cdcf8b050f01b83d60da884c151c0400b2ca"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G094.44+36.13.fits",
+    "sha256": "6e85de5f20e7f8e58061c2d1b9f6b1d08163aaac8232025c4fdd293e10d13ab9"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/CHANDRA/NDE/PSZ2G094.44+36.13CHANDRA.fits",
+    "sha256": "4f273840e9adc341aded7d80ccb387bd4c997e4e122137c5c55f6cc2fef208d4"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/DE/PSZ2G083.29-31.03.fits",
+    "sha256": "102bb5b5235137dc14660e7735b2c7bb65c83785a898b6d0f49b8d663b6b7999"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/CHANDRA/DE/PSZ2G083.29-31.03CHANDRA.fits",
+    "sha256": "237557598c2f50c1fe6f60bf01ed50d010ad347815d171f0df87d6ba3781089e"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G153.57+36.26.fits",
+    "sha256": "7de08fc4713e930a7df5db23dc6917a7fb51328426b91a3c782f5219c695ff1a"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/DE/PSZ2G149.22+54.18.fits",
+    "sha256": "0f04fe48dce481bcd1427f8beea2935fc41edf44dcb1e7a245ef5d2c57ccc584"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/CHANDRA/DE/PSZ2G149.22+54.18CHANDRA.fits",
+    "sha256": "eecd9805675b8ebcfc8e3c05e4853ae4abb024f8972332d5022dc0935cbf2c53"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G146.13+40.97.fits",
+    "sha256": "a6a846aa0fb905a26c8673da6b13736679f18447ed2568b91280d547a337987b"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/DE/PSZ2G121.03+57.02.fits",
+    "sha256": "01657732f44e7baa9974ffa0551e3d0842d05196a51b13902130d8c20db7ead8"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/CHANDRA/DE/PSZ2G121.03+57.02CHANDRA.fits",
+    "sha256": "1b1f55c1c9462d71caee38234d41a2fdcd5de1e61ae945a324352fbe96000a85"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G122.89-36.82.fits",
+    "sha256": "c9d66fef5d58ea4a1ec968be3bd0b9000e50e475561f0348ff9257c9029c8195"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G120.08-44.41.fits",
+    "sha256": "f0d3915f99926ff5dc21b6f4fd3cf09092e883544ab37abbd5fd1d3f3f050fdd"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/DE/PSZ2G183.90+42.99.fits",
+    "sha256": "22d1fa387487dce36916ba70ea43ba83a0003f70372afa17cfdc9ade742ffa4d"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G059.29+44.49.fits",
+    "sha256": "1a3b7a8ad02545da1917a2e3202ddec8ddcab1441312a726948cfec197c0b3aa"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/DE/PSZ2G149.75+34.68.fits",
+    "sha256": "9cc2cb0a50c10e1b7455c4410d378ba628cee20e3f90999718787f02f8206f8f"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/CHANDRA/DE/PSZ2G149.75+34.68CHANDRA.fits",
+    "sha256": "f01ad9b42c41cf56bfe5133a061185dce4568eb111767844919292bddcc82d27"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G130.25-26.50.fits",
+    "sha256": "9d0b0cc45ca901f31a2f240d165b3ace3881c7d3ea3053748930407788f98774"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G092.69+59.92.fits",
+    "sha256": "0d7766b1401e97778a2f5fd8b17774a13c060abc9de87a57f23da40303d5d190"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/CHANDRA/NDE/PSZ2G092.69+59.92CHANDRA.fits",
+    "sha256": "fe57c8dd7b882fe3158ccda0c9890700d12bd070058ec25e3c17a609d2962c89"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G058.31+41.96.fits",
+    "sha256": "901138b20fd978385758850e39289fac5454a44936784a848ebd3578ba974969"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G086.54-26.67.fits",
+    "sha256": "5b135e1007d865db36eefc7df8586728d04952cceabbd6b25d0c0a13125f2a8f"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/CHANDRA/NDE/PSZ2G086.54-26.67CHANDRA.fits",
+    "sha256": "0ca993a4a3fb72e7141dc32a42c4cedc6ab7a6fc1727ffd5ef38c8a9776f72b7"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G114.14+58.96.fits",
+    "sha256": "72a6960f82c6625a157746c82fd358d2a167909f8a36d7cc76e037fc8cb1023b"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G087.44-21.56.fits",
+    "sha256": "49cd6c3f174af169d245e2dc96c6128bfacccf5163ad4003b1a6509b6d2de9d5"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G121.87-45.97.fits",
+    "sha256": "0784e3ead53383ef0cd032774e47f6782954a249ff72653debf94ae800ac9bd1"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G165.95+41.01.fits",
+    "sha256": "d57c70f5c3bf9653698dc835c1a95f15a787dfdb94ea5428100508ae482edca4"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/CHANDRA/NDE/PSZ2G165.95+41.01CHANDRA.fits",
+    "sha256": "f7eae0fc2fb6f5a5c165c025ebac82e38ae9fec2493ac78a62f4c3d08fda8ad6"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G093.04-32.38.fits",
+    "sha256": "86489bed371576b7492f70a85f9bd60199a3fb513e23764f7ec25c9683a30f25"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G202.66+66.98.fits",
+    "sha256": "b82f05bf56fcf0284a5ce3f35b3d34fa410be3f9fa1fa47362e11970cf1833f3"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G101.52-29.98.fits",
+    "sha256": "0fe8858ae13394ee7b0602dfebf5a98ccb11ffbfd51d7e0818d634c7cc9a1cdd"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/DE/PSZ2G143.26+65.24.fits",
+    "sha256": "e7a63d449e312eea2f7bc4753985171d8135c6ccb2af559060eacccf5c6cf5bf"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/CHANDRA/DE/PSZ2G143.26+65.24CHANDRA.fits",
+    "sha256": "615e5c94b8a22f86963f405536c9ce4fd549c8122342c7328687d91bd65b3ad4"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G080.55-24.82.fits",
+    "sha256": "8cedc20ba815979ad1b57c4a027841c960126bcfaaa06afa69fe7e003b51b40b"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/DE/PSZ2G076.55+60.29.fits",
+    "sha256": "277bd733b2c84d0747c6a84a1d845dc94dfb93a8f541637f6c3f5376bac4635a"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/CHANDRA/DE/PSZ2G076.55+60.29CHANDRA.fits",
+    "sha256": "8317dd513547b540a06b3847f2019790ea034f90eb5eec540120fc9c8f1698c3"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G122.30+54.52.fits",
+    "sha256": "3edd2ecfb00fb7c0e7d45a2d36713adc21b9526fa83a8a1a40ad1c78a97e5a81"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/DE/PSZ2G135.17+65.43.fits",
+    "sha256": "12c75094af0fd1e2232b528953902ca750d6751d4a0cea0ecf0d4abf95e9b69d"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/CHANDRA/DE/PSZ2G135.17+65.43CHANDRA.fits",
+    "sha256": "31e669b456792dc24284b01e73eb9503976247540f50ed22ba877845a578a1ae"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G165.76+31.15.fits",
+    "sha256": "0e3c2b9f43f863f12197bb077f299ece56af517a23a7f24732903111404e7094"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G136.64-25.03.fits",
+    "sha256": "ca3b09e3f13ce9efafb9a99c49c03e3b7ee02b4cd7f5c6d9def25e84c326f015"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/CHANDRA/NDE/PSZ2G136.64-25.03CHANDRA.fits",
+    "sha256": "d3ea85e74457aef68b795bad828614127129720b227e463f3aacfd56c0d919a9"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G139.00+50.92.fits",
+    "sha256": "04113bf5f2a7c826c36939a6065b310d3c9803464936cef4c3dd6986e1d069e4"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/DE/PSZ2G114.31+64.89.fits",
+    "sha256": "ccc65d7d5c80cfe830e87f9bdd6f04461be63fee4ddd099f92de742bb2507d60"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/CHANDRA/DE/PSZ2G114.31+64.89CHANDRA.fits",
+    "sha256": "9fc4b1b3b962b1f3a800af2a86ae2eeec08c6012b1bfcc7352ea88f665b71d54"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G114.79-33.71.fits",
+    "sha256": "afbfae1f396f33adc505f5007a1460d6787dafa8c3c3d71db3e511418df0d6b6"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/CHANDRA/NDE/PSZ2G114.79-33.71CHANDRA.fits",
+    "sha256": "f7da55338f9b83f3f01f1dfc361983a6bd2e354ecd4f0f8a32a8bafc537145ea"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/DE/PSZ2G091.79-27.00.fits",
+    "sha256": "6a326eefd9cffb2ea68ff2c7958a6fe51ef2fdd6f452b02e3c6c21eaf8c0684e"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G165.68+44.01.fits",
+    "sha256": "b4d688a6813c69082ef3a10b396bf32382201010e1e4abc2fd41822d508c56bd"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G153.80+33.79.fits",
+    "sha256": "9ecc5ea25149107cdd067516a6c86e8b12235c9ba18314b3197f6c47413d85f8"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G147.17+42.67.fits",
+    "sha256": "20f163a3770c479b353ac937ab1e63cc7e96d9164a1cf650b739a526c8d3bcbd"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G107.39-31.48.fits",
+    "sha256": "666a1051b83fbb36413d1a6399ca7ed7794d44abe4063b35228c94f8c5693837"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/DE/PSZ2G150.56+58.32.fits",
+    "sha256": "7d695d818b31dd2400c0fb85155bbb30d86f16809d557e7e9d21a1371cc6bd3c"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/CHANDRA/DE/PSZ2G150.56+58.32CHANDRA.fits",
+    "sha256": "956d5c7cdbfaf524b6c2492401c67afe98d2b5604274756397e20aa81fbd9580"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G185.08+34.02.fits",
+    "sha256": "566afaa70a71c75af62c17867cbeebd506606f58a2849e977290427607b1ee46"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/DE/PSZ2G031.93+78.71.fits",
+    "sha256": "a2fec26d9d152bfbd425ff3206b01ee643ae504362c0239d45685aa66948dd06"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/CHANDRA/DE/PSZ2G031.93+78.71CHANDRA.fits",
+    "sha256": "e2b0d015ea902afde2151e6bb88baeb9e5d430f1252bd629b3578a42a86e746a"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/DE/PSZ2G148.36+75.23.fits",
+    "sha256": "15010f49517b0caaef7d1dec79169c5296fd5355277b781e947c79fc8ce6a5bb"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/CHANDRA/DE/PSZ2G148.36+75.23CHANDRA.fits",
+    "sha256": "c1ff4fb6f16203efdd5f8d13acc209c8e3636230c68d786c4e7dbe051a5b9e4c"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G073.97-27.82.fits",
+    "sha256": "a57f4bb237ab22ee3be08fa94c10763a2eed3cdb3d1949dda17510d76f1ebe18"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/CHANDRA/NDE/PSZ2G073.97-27.82CHANDRA.fits",
+    "sha256": "3091b277ce7b121865b848c25e00bc2b38ffa7144cdef2d688960ceb5d7f1675"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/DE/PSZ2G023.17+86.71.fits",
+    "sha256": "c1d677845c42f8a48896046d707182b82f8d0def4d07b1a7a36596fffb656bb7"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/CHANDRA/DE/PSZ2G023.17+86.71CHANDRA.fits",
+    "sha256": "15913e0b1fc4975c86ec86b07f8cc30084a0da291d5eee7cc70382b985f699e3"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G189.23+20.55.fits",
+    "sha256": "74d9bb3cf3ac408f07e51bcba34fe4dd5f71242d830ad272705114c21e2e42a5"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G080.41-33.24.fits",
+    "sha256": "3c095dc53a75917d9520a60f0fe18b2fe5c45a352d6ccf3127445b3e51f029bb"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/CHANDRA/NDE/PSZ2G080.41-33.24CHANDRA.fits",
+    "sha256": "8365e4852afff0f65a37c817f7fa532de5405dd70b26c5e1ea08a61db1cbc744"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G088.53+41.18.fits",
+    "sha256": "a6c5969fb04c542b2cabd7c54c5a4def7523a264030ca833ad215d30d26c6ae8"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/DE/PSZ2G165.46+66.15.fits",
+    "sha256": "0eeb2fcc3ec08386d31305cf4518fd9ec9b8a8ff225ec44c58efa5848b8de16a"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/CHANDRA/DE/PSZ2G165.46+66.15CHANDRA.fits",
+    "sha256": "8238b92016dc860cf99f0888123271dc2d1432d7b8a2ab0df677a0a1e078db56"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/DE/PSZ2G049.32+44.37.fits",
+    "sha256": "b75e69164cfe5d52bdb52ca959556ab60fcadd4888f7a58cd260bab4c05370fd"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/CHANDRA/DE/PSZ2G049.32+44.37CHANDRA.fits",
+    "sha256": "3055ca6b2b6bc4d3bfbd4eeda35ac1240b8d973fb5845cffa1a1137a4a8b5378"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G160.94+44.85.fits",
+    "sha256": "de18f9781d9c20f7ee5b78231dccd6a429a0ec771736b5e48ac39ed03a6d0f40"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/DE/PSZ2G084.10+58.72.fits",
+    "sha256": "759e447dd6235932e7a795ffa35158fa8a7716a7bed21b8a16500a24a67d5856"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/CHANDRA/DE/PSZ2G084.10+58.72CHANDRA.fits",
+    "sha256": "0ca4e4713cf51004b41166c1ae46734fb32529ffaaa8891877c0dacfda04d058"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/DE/PSZ2G086.93+53.18.fits",
+    "sha256": "68d269f33534ed68cab2821ee0ef87d59fd68cb2bc3c11937d44c53edf55d07f"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/CHANDRA/DE/PSZ2G086.93+53.18CHANDRA.fits",
+    "sha256": "a6374f5c08e506dce126dcde12e702bbafb16e75f5cda4b66c2d01635afd18e1"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G065.45+78.10.fits",
+    "sha256": "5054f5876fc01a074ee4cd69239f0caaf279fdbf658e4802ed07efcaa8d1c56f"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/DE/PSZ2G133.60+69.04.fits",
+    "sha256": "a95c3002e8f0454970b28086c93411f82d9ad57ab477ab712c865e623495a8d8"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/CHANDRA/DE/PSZ2G133.60+69.04CHANDRA.fits",
+    "sha256": "4493672915435206293f67c340ded3f69ad0b45e259f1553e691c9d83f27edfc"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G134.26-44.28.fits",
+    "sha256": "37c818c75237f56701fec6bc9258718d15ed6976eb995fb2786cb4ec66f963a8"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/DE/PSZ2G176.27+37.54.fits",
+    "sha256": "0a3ab2a625958c46f25091305aae52e2e2873d279f0e4de5bc42fd9199c9c794"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/CHANDRA/DE/PSZ2G176.27+37.54CHANDRA.fits",
+    "sha256": "b0739525b981db6e2bada860dcf1109e863c6dc5d613e7243737b7584a144c98"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G084.69+42.28.fits",
+    "sha256": "b293c10b6f8ec80456f6cd52493bad115f77b12f94fe05d11f9ea0c0ba3a292d"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/DE/PSZ2G046.88+56.48.fits",
+    "sha256": "a69082c92de022bb0d7dc77bf85b02fc4434545249cf2c1d39266dcfdd42bda2"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/CHANDRA/DE/PSZ2G046.88+56.48CHANDRA.fits",
+    "sha256": "55174b9939fa80c599079e3b2fce6d4fe636c762b5e880b92e07d98b6797aeed"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G060.55+27.00.fits",
+    "sha256": "d3608fa2e9f324dff07b499555a4be655bc1515b12af501006ea0b234c1be4df"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/CHANDRA/NDE/PSZ2G060.55+27.00CHANDRA.fits",
+    "sha256": "6d6cc7f9416cfc87d56b0712a495fb9948fbec0cd1d268d7456981a0f757fef0"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/DE/PSZ2G151.19+48.27.fits",
+    "sha256": "52d72f1f1e1f35665030839fd4fa99acabdb7d2110c34aea61fa05c893418b86"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/CHANDRA/DE/PSZ2G151.19+48.27CHANDRA.fits",
+    "sha256": "50bfef282e21d4cacec51a2bc855a9b9b7f912d00a43968093460e65baf554a3"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G083.86+85.09.fits",
+    "sha256": "809288cc1726c86b83d77ccfc3a6e121fb73ad37ae176bde05ae343a59a20d76"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/CHANDRA/NDE/PSZ2G083.86+85.09CHANDRA.fits",
+    "sha256": "1c1486400f3b579c70623d828ffe9bbc95d17d79347d398f1e9762d2dc2195fa"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G080.64+64.31.fits",
+    "sha256": "0ef7914ba55f305cea8edd32c01114b80b75cecb0f1cb033d1c4cb29ec43c13b"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/CHANDRA/NDE/PSZ2G080.64+64.31CHANDRA.fits",
+    "sha256": "9508542ab7b5b85c37a7140bce25984cd90a0b404ffa566e9713ec5ca0ae92e8"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G113.27+48.39.fits",
+    "sha256": "8d99b74387bfd07ff6a2fcc4a44906b3075e30e5ada80c579b1d2529b9a9566f"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G177.03+32.64.fits",
+    "sha256": "68549f2b1caae25af0317ea15a95793fe5e1364a8859c86027ff57c6cd6ac3c6"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G123.66+67.25.fits",
+    "sha256": "a741af421deed15fcb6a052f3213226b0b7801b5e23c3658f1813219b4a93245"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/CHANDRA/NDE/PSZ2G123.66+67.25CHANDRA.fits",
+    "sha256": "9e1dd9580b1f35d08e4f4bf3d1c0e1a4db0e9c43d8472141184b4408c4a587cd"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G135.06+54.39.fits",
+    "sha256": "0de8635c41c4b5b6d70651580e4e8bd84291a34313ac6a3b0cd497fb283430fb"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G144.33+62.85.fits",
+    "sha256": "1149b92532b3079b01ed6a8018bdd4b0e9f83b4620d39988bf2847e5e6a4e8ef"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G065.79+41.80.fits",
+    "sha256": "76b41849d89d01ca68a4f33c8fcfcb72c787c9828d3ca9a0a62eb1075d516666"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G098.39+57.68.fits",
+    "sha256": "c943ffae4c5fd20d99d6df89e2b5b6af0ed81785bdb56b7e4b52dfc24b428b06"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/DE/PSZ2G179.09+60.12.fits",
+    "sha256": "a0dd795a3ec3226aec56bbeb04288ffc9a82a91f0004ad562c988e45558fb779"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/CHANDRA/DE/PSZ2G179.09+60.12CHANDRA.fits",
+    "sha256": "1c50fd7dc00b79d94c4f896a0167ab7b0a4007a29fc5853486d6337d3d2b501f"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G057.92+27.64.fits",
+    "sha256": "9b7a75ff0327d8fe60ffdc37e83227b675ae06e7d1a03de3e5cdfad54d5ca627"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/CHANDRA/NDE/PSZ2G057.92+27.64CHANDRA.fits",
+    "sha256": "3c74368dfe9cc7924c2717826a3399d4280976b29e44f55720a0e345aa4a9788"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G127.44-34.74.fits",
+    "sha256": "5d536b4da92fdaa7fe7a723d4a6c1987c96983de1ffa9977d0d2becec6577eab"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G056.38+23.36.fits",
+    "sha256": "4c83f3d43b35e3769a3e837654357429c2a60369318a99126e1a600dbb6f56e5"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G134.70+48.91.fits",
+    "sha256": "6f640dc831c52e51cdfe4e42d4e944141812c6fa18afd773366c563f824578b0"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/CHANDRA/NDE/PSZ2G134.70+48.91CHANDRA.fits",
+    "sha256": "badd875cb2041864ab2bb1e928934a49613f0e2346ea27774ab7c00fa582c5c8"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G097.15+39.20.fits",
+    "sha256": "a3e70cca5bf54f75102a94f746b8bb2a17f3503a85dafff74c0506dfac65932d"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G087.39-34.58.fits",
+    "sha256": "996fc5b72d6f603fccf457ca39c896a13c868456ebd336ffc19adf5afadd57d5"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G105.76+54.73.fits",
+    "sha256": "0008e45275615393c83665b06221f7d72d9b4a32dde7c42eaf7675010f4f6036"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/DE/PSZ2G166.62+42.13.fits",
+    "sha256": "9285eb12be65ef6298f9ae8c64ef891db5535b3aa5915cd7d69105c98c9b463a"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/CHANDRA/DE/PSZ2G166.62+42.13CHANDRA.fits",
+    "sha256": "4397afe0df258c57cc115103cc41a23a5639f831efa63dd9af38276d47a00e02"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/DE/PSZ2G166.09+43.38.fits",
+    "sha256": "4ba810efe5da214494724aa1c454a3e0677c511f43e0085477c77b4ef378a6ff"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/CHANDRA/DE/PSZ2G166.09+43.38CHANDRA.fits",
+    "sha256": "2d8df0c4770455fa2ba3b2ccdb5d46340b637b211dffb5774592820ff47ace64"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/DE/PSZ2G071.21+28.86.fits",
+    "sha256": "83de28e45aad718ba253a5f647cccd468f78a2f0a6b77ac04cbcf192e12add54"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G086.43-24.95.fits",
+    "sha256": "1a0578dc1e441696c3e8f29f4c894ed884a4cddd25b14f68eae90cbc9fe84300"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G195.60+44.06.fits",
+    "sha256": "5478e877b36c404e8d5ae681d272aa50abbe97bea8f4e8e0b004be796dd57f62"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/CHANDRA/NDE/PSZ2G195.60+44.06CHANDRA.fits",
+    "sha256": "64e5f546f0643a10761030e23daba66473ac520fbe0ba89f30ba0bec12a87910"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G054.85+54.30.fits",
+    "sha256": "f51c0b05f600fe56eaa537d1a1b944e98766ba1f13ce3ff6e47305b766a82f93"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G114.39-20.98.fits",
+    "sha256": "dc4ecabc93e81cd4eb16604bdcf13568b03e22e103afcf16523f6fb2ece4879e"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G114.83+57.25.fits",
+    "sha256": "86cf06439e0b9a8ec5cb514cfbb2b97804f900f0b8442eccb813f08913f30718"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/DE/PSZ2G139.18+56.37.fits",
+    "sha256": "5c6e91f0ccab1b9255764a853e1ffaa8e6a69e2e25423328eb27f67cbe1cc65e"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/CHANDRA/DE/PSZ2G139.18+56.37CHANDRA.fits",
+    "sha256": "b7df55c3e8ec0412f7a24bc73d28d6f73548d46521ffe66178727ec9d0e2ffb3"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G152.47+42.11.fits",
+    "sha256": "08baee902a815f2a5e414ce20e1969c1da38de1dc1bde252d451291261d3cc15"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G126.57+51.61.fits",
+    "sha256": "858d625d315983f1af5d916cff89b387d71b0935507af3d69d73b89bc2d3e139"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/CHANDRA/NDE/PSZ2G126.57+51.61CHANDRA.fits",
+    "sha256": "3a011e2cd0ad13299d196c65fd738bd91c103b7fe6d94cf79a41400bc4e8ef3a"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/DE/PSZ2G089.52+62.34.fits",
+    "sha256": "e8818b02a1b1dd32b25504d2402e12f5bfcd9d398787e15eb6aa7b4fe015cd40"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/CHANDRA/DE/PSZ2G089.52+62.34CHANDRA.fits",
+    "sha256": "b347b42e06de95c5a7e077e1ca296b8288d7ffa65491f5035eb9e312e8d7800c"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G096.14+56.24.fits",
+    "sha256": "677b7ffef76a64ba039374c35222bd6c7e671362e166c084b20ee57cd2319f2e"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G070.89+49.26.fits",
+    "sha256": "d4370343ba1074644cc2dd5e76f609e8944a003e72b055c80028a82a1bb6431c"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/DE/PSZ2G107.10+65.32.fits",
+    "sha256": "f246c054744419d1741fb3d24d3bdfbe35619322c87107a4a45cd27d67351d17"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/CHANDRA/DE/PSZ2G107.10+65.32CHANDRA.fits",
+    "sha256": "d9f06723162b53281b226d31cf3724adf83ab6c6fcd8bef3f59ab888a908d667"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G178.00+42.32.fits",
+    "sha256": "8ad242209ae957ca7ec3059a58c3198ef7f87f8bcc0ecff930350a9cd993aca8"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/DE/PSZ2G048.10+57.16.fits",
+    "sha256": "4bd3aa2ce1a9c42697f48f59253019ccfe392ae1cb331ad8fcb2096716528a15"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/CHANDRA/DE/PSZ2G048.10+57.16CHANDRA.fits",
+    "sha256": "cab6a76939380e36d2f7d081b57f8729a3d8c04d7d28cb4e386de694e150d2b8"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G143.62+42.61.fits",
+    "sha256": "84523a9e2bb2c06618f77246c61073262eb65e66adf857d67bf66dba51a89ea6"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G133.92-42.73.fits",
+    "sha256": "16ec25cf24065ae441b65d1c04d2f964376a3f74399f153a928b2a2799a70736"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G163.87+48.54.fits",
+    "sha256": "d067ad5528ae38306a336e4abcb8fdf17ea453404379a91135e98f79e47aee26"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/CHANDRA/NDE/PSZ2G163.87+48.54CHANDRA.fits",
+    "sha256": "5d4b2434491c6c1205031bbc2efb3c050744ce52882c910916909bc551460505"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G137.24+53.93.fits",
+    "sha256": "254493c1e74d6c3b1ab09e554fc45bc4b54dec7e6ff46e65733a11d649baaf1a"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/DE/PSZ2G186.37+37.26.fits",
+    "sha256": "6079775103664a710d9872510758e8ce462ac3de4c75a317f3f7cab1b1f1107e"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/CHANDRA/DE/PSZ2G186.37+37.26CHANDRA.fits",
+    "sha256": "a6920594ef925437939dd070592a1071b29a2e5b7682e580c3783d7419158f00"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G059.18+32.91.fits",
+    "sha256": "9311c3729e34b29f2ce04a44ecd1b41b4e195f0587ac45ad07c8206753720fba"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G184.24+43.69.fits",
+    "sha256": "63cbf45606018ddf9156c78aed8574ceff92771346fed550c9be77965ee2c975"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G098.62+51.76.fits",
+    "sha256": "33343b4c8e105f55565b1997ff8693c807167319bb2e477b87997553d7109574"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/DE/PSZ2G116.50-44.47.fits",
+    "sha256": "368104936bf949b8ae5c96cf5a1db91a9d29c966fd178776c81060da02d2b952"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/DE/PSZ2G097.72+38.12.fits",
+    "sha256": "6b86afa0e31335ebac5bd79bb1b5222b2c22ac24c20d630965b10043afcb3eb6"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/CHANDRA/DE/PSZ2G097.72+38.12CHANDRA.fits",
+    "sha256": "eb6534aaf306d6c4fb374f0158ed5d5fdde51e5fc8c798b04d62b34ac0eb487c"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G097.78+46.95.fits",
+    "sha256": "076439696c3a7f866f157d6128e65ed85c94f9bdacf70059b59ee78faab08e3c"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G083.14+66.57.fits",
+    "sha256": "63d4db962ce36610b185459b2e5fefd59707635f545ac6f435601adc10ca2370"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G065.89+31.59.fits",
+    "sha256": "53d740b8d68d0a4ac1e7b6b364949c1c5a3d93f91e751c6a03ddb0d0d9aef14e"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G144.84-35.16.fits",
+    "sha256": "ef0e2e1f0116118bca3179bc789d3e57de4f7a3f20cbb053aa9d9a8699da4c52"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G126.72-21.03.fits",
+    "sha256": "c757613e0172e02f0c6fdeef12e6387f28da7b553e70718baa63a672efb638fd"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G052.08+46.13.fits",
+    "sha256": "125cb3dd2659faf077932e78d880892cd05ed5f0c8fa549e2ba4fa9c9ea65f92"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G066.68+68.44.fits",
+    "sha256": "8c588da18c0dd6e59812c62d455c6d4948523decc0588b7e8d46dc4398c16fd1"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/CHANDRA/NDE/PSZ2G066.68+68.44CHANDRA.fits",
+    "sha256": "bef0a5f5b9486074d6dc267f73e37483417ab66618a733eba7354ed37b15882f"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/DE/PSZ2G184.68+28.91.fits",
+    "sha256": "8a73a2321209f671dfeb4fb27ef9a87fdba704e047e4f7fc9a5a4c6c7ccc0afd"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/CHANDRA/DE/PSZ2G184.68+28.91CHANDRA.fits",
+    "sha256": "af2c6505262351e62010ff25dd8a78028ea5b1319b8b8e76fb41c31b83440fa7"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G132.54-42.16.fits",
+    "sha256": "99db605d94a1d4ec5adfc86e5ead2fe46a7590173e36c914dccbd1fa18827c30"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G152.33+81.28.fits",
+    "sha256": "a91b70f6d4f5dc3172cefa120dda49643fb25a471a06623ed95dec3b2c4eef50"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G049.18+65.05.fits",
+    "sha256": "80d7cc4416cb2e1c4049417c801eec279ce4e17d0f02a28ff9138f11e62c7c3e"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/CHANDRA/NDE/PSZ2G049.18+65.05CHANDRA.fits",
+    "sha256": "59bb8aac280922913eec210a78e2b751855588713b380a317c9dcc2833b88a08"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G129.99-22.42.fits",
+    "sha256": "28065d8c9da4f2ef2a5e7475072f5e04d31448b6272238451627dd418508e587"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/DE/PSZ2G080.16+57.65.fits",
+    "sha256": "b5518260c96edf9f028d986533a9d6d95ff70bdf28392b04e877a4eeabceb6f9"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/CHANDRA/DE/PSZ2G080.16+57.65CHANDRA.fits",
+    "sha256": "8f177eb0ef0b1879fc472654d447fbb6d82c961cddda2197d08c6ec3971b407b"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/DE/PSZ2G055.59+31.85.fits",
+    "sha256": "472cd93d75aa009a5d3383995e158478810f2edc422ea79cd62e9ade64be5abd"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/CHANDRA/DE/PSZ2G055.59+31.85CHANDRA.fits",
+    "sha256": "aac6e3ee3e8012d2d12f3beb75953ee6910a2a22b92be9f82577dcde3dd8cd98"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G150.24+48.72.fits",
+    "sha256": "4c1e6afdac883dcafd22a1e40f20da2613277fcadf4883df2e27092ea17a28fb"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G053.80+36.49.fits",
+    "sha256": "664cde679d0c0bce7dc59b70b77f95aff657eddae14f1870bd68dbf963b5007e"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G100.22-29.64.fits",
+    "sha256": "1317719619fb8306e84c94ab9ee97b4ad71aca79773062f65680d7e5f43f043a"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/DE/PSZ2G164.65+46.37.fits",
+    "sha256": "24c04d8704eaec354c1656fb0a19f66c3cdc6d5126f6dc9b5749ef1952e509b4"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/CHANDRA/DE/PSZ2G164.65+46.37CHANDRA.fits",
+    "sha256": "c004826a804f79e002a946de8cd5b40e2d89d2dfc94c4b9f63f5596b75ed232c"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/DE/PSZ2G096.83+52.49.fits",
+    "sha256": "aeacdb83faf32495d4a70de769a3e1347eae717e79cb7042b63e997cc8c9fed1"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/CHANDRA/DE/PSZ2G096.83+52.49CHANDRA.fits",
+    "sha256": "8ca35cfd88cc8d620b7cacf92c06add5aaf68b4dfc933f0c42e2c572771055e3"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G112.07-39.86.fits",
+    "sha256": "a6349247c221325dd3cbf0e16c565ac17f8ea3084a72eb27015ac5d05da2a9b8"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G092.46-35.22.fits",
+    "sha256": "30696ca0dbeb55e8af35e577e33a7e08e0c231a95692e17fb0a81918a1a199b9"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/DE/PSZ2G084.13-35.41.fits",
+    "sha256": "2e18a8180a0fb9023fb7c7f32f391090e2a15ce579cb9d65dd014f0ccc505f3e"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G131.27-25.82.fits",
+    "sha256": "a6ace63957bc6d1866f00f2f75086d9881acb4017e4376cb29f7e97664aec3a0"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/DE/PSZ2G205.90+73.76.fits",
+    "sha256": "f9eb3c80731dcc606d8533aa8188063717f0810d2887c33cd4aa57640bc09f45"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/CHANDRA/DE/PSZ2G205.90+73.76CHANDRA.fits",
+    "sha256": "347c205dd2b9e6724be29e5b29c3d152d8c956c39d832f33b0504f2e764cbf7f"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G180.60+76.65.fits",
+    "sha256": "0344a35debdfa516aae3816bce2cc897226d6d79c87f98dc5d749a667a607967"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/CHANDRA/NDE/PSZ2G180.60+76.65CHANDRA.fits",
+    "sha256": "fd61d69b01a5dc8cb356d0f46c0cedc218f5f6ab9ad003db76192968e7c39534"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/DE/PSZ2G133.59+50.68.fits",
+    "sha256": "9ff159bef5b60fbc5bb1e7ed2b8696cec0c117bf43aeaf7ec8ff77482b052b61"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/DE/PSZ2G192.18+56.12.fits",
+    "sha256": "6bf6862a4f05abdb4520ca43a763646756b842871414cc1800a9b1fe711314d7"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/CHANDRA/DE/PSZ2G192.18+56.12CHANDRA.fits",
+    "sha256": "df6b3891763313798118b946026b6aeca0e2a4ac18df2283ccd594652680376e"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G065.28+44.53.fits",
+    "sha256": "730bf19c5219ff06f44e084005d88543244d5cbea3a69dd53574977a806a70be"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/CHANDRA/NDE/PSZ2G065.28+44.53CHANDRA.fits",
+    "sha256": "d66ed2b726c10ebab6d79c4f846d8b6fbbd1326dc981a825c364fd69b938849e"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G066.26+20.82.fits",
+    "sha256": "89f62087c6bd4a4fc8337d83a3f37a6ef6584e8931261bc3d9a3a38482f82f66"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G199.61+53.41.fits",
+    "sha256": "ed0ec65e91d9a3d40f54f8ffb2378018d676759eabd94503b7abfe26a8c827a8"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/DE/PSZ2G099.86+58.45.fits",
+    "sha256": "e48d1451dfcc78be6a752ca1f97a842b6e270ae4fce8f3262393bcea5ebe5478"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/CHANDRA/DE/PSZ2G099.86+58.45CHANDRA.fits",
+    "sha256": "e7c19e8aab3feecf19d6497e12e19ba0397ecbb945da5f62b13924c7b8b8d693"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/DE/PSZ2G066.41+27.03.fits",
+    "sha256": "600dafefd104f7189b856fa7aa7d42dd9d982f269b2a4e23da6fd064ec6d8715"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/CHANDRA/DE/PSZ2G066.41+27.03CHANDRA.fits",
+    "sha256": "5144a5f590698a3f983940927d4f6951a545a84c054e4744e0a2712d57c23841"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G056.14+28.06.fits",
+    "sha256": "4ff1b0cc4364005194d67ad7adbbc68d6c672aedd12a612e24993642bfa01221"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G136.33-44.53.fits",
+    "sha256": "3865b2f45ac3e957a0deb65af1b82da692a6b62ec6a6d2957e030ef8fdd9ede5"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G153.29+36.56.fits",
+    "sha256": "4f84d5afdbe8f484a8757c471f0a045341351a440c9907aa38bfb408f5e85335"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G159.86+42.57.fits",
+    "sha256": "6956cbac39d87ffc7fafd728362a57ef06ab753e5d7faace668fe70982c92adf"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/DE/PSZ2G112.48+56.99.fits",
+    "sha256": "c2380db45253b27e5632db3426f66e21f26421da7e877d3ea777ea053106270f"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/CHANDRA/DE/PSZ2G112.48+56.99CHANDRA.fits",
+    "sha256": "dc437a15aabedfb562a02cde6a21e46dcaa4ea63db1d6e22a0be4ee7f1a618cc"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/DE/PSZ2G109.97+52.84.fits",
+    "sha256": "fdd489d5d1a9c5e9bfc462a8c0008979ed391b598971c5557872ae4ec30e31b8"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/CHANDRA/DE/PSZ2G109.97+52.84CHANDRA.fits",
+    "sha256": "62010d916c89dafd0a981e55b190fe73f267422a3a6849b8abd87a9aa5fac9c0"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/DE/PSZ2G172.63+35.15.fits",
+    "sha256": "d13caee1382db584d279a769abf6714e4c56ce176ead0f6da36267b5aa648fb2"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/CHANDRA/DE/PSZ2G172.63+35.15CHANDRA.fits",
+    "sha256": "479a2527cc0a83970b61920eb858b040cf68a190726163ab6328d6b01b1b1323"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G121.13+49.64.fits",
+    "sha256": "419cd379afe1d77eb76275cd8105e2b8fb3fc56eed3be67028868fcfaaf5234d"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/DE/PSZ2G077.90-26.63.fits",
+    "sha256": "2a4243d75ecf37deec78b14da855b3f718d76124bbf282115639ef79416f59a0"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/CHANDRA/DE/PSZ2G077.90-26.63CHANDRA.fits",
+    "sha256": "d6326a2f8c579ce8db208a485955fc4fb6f27d19443261f7fdb29c467e5c145b"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G121.77+51.75.fits",
+    "sha256": "28a1c48beddf5aae0813957fa4380b5679fea24e4fe34e6a105e98997ec411cb"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/DE/PSZ2G186.99+38.65.fits",
+    "sha256": "148be345d06ff37842b31d8e1da53adc2aafc4f50e0a55f0a39b85cbe47d79b2"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/CHANDRA/DE/PSZ2G186.99+38.65CHANDRA.fits",
+    "sha256": "c1fdb82169c62a98feb17c742fbc530409f908fe5b3004a01ee24b03b936a1b2"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G092.11-33.73.fits",
+    "sha256": "05f2a060346a17ff79ab746d620b0fb35c526d521e4f022bf2ed888a0a0babbe"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G100.45-38.42.fits",
+    "sha256": "d5da04d263d5a412c0076d732648b03896430f9faf80bde4d87f97a91ba8e41d"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/CHANDRA/NDE/PSZ2G100.45-38.42CHANDRA.fits",
+    "sha256": "29f2316314ad51f168b25ff7412ac20b307c1a82fdff393971a7cd58b88f81bf"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G134.59+53.38.fits",
+    "sha256": "8e24f6738da34363856e5a8a6433078115812e428e8521543664821d9df0fbc6"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G091.27-38.62.fits",
+    "sha256": "df27575221b1de6184cdfe9a472f4f130d2ee1d9e141751b74335b432a274206"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G102.90-31.04.fits",
+    "sha256": "ce77194965871e36a8824441491a458f8ee98a7a577f181e752321ca8e25ba5a"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G128.15-24.71.fits",
+    "sha256": "28832a8c46a91760b132aceec8b35e4369f426413d526d868792dd1421c5cee5"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G050.46+67.54.fits",
+    "sha256": "f6de03de2d16f78cc222c37bfe88695928f5d1359d2bfb924214e6362013c273"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/CHANDRA/NDE/PSZ2G050.46+67.54CHANDRA.fits",
+    "sha256": "d30d09665882981b9daeddf0b724c9a87fc928631e8ab6fe9b2429ac5f18bdc6"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G112.35-32.86.fits",
+    "sha256": "94adc4dd76e8896d8fa67acd8a6c23b17b3530304e3c131b5173fd99a1115e0b"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G057.73+51.58.fits",
+    "sha256": "e900fc7845b390f444543155fd0b4c0e1f23f14cab4bc3251c33d927c1a952f9"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G146.82+40.97.fits",
+    "sha256": "58d88ed47e9bba131ee4b7817cc658d20f6eaed3935ebb00c37d36920c546093"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G137.74-27.08.fits",
+    "sha256": "1acdf06fd1ca0be5698b34d2163471000c31c8a40b829c8195f416763fed2fa2"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G118.49+48.17.fits",
+    "sha256": "0b91bbae5129f36be1a74431b41f6c9b1bb67aaf3e6498328ff86098fb95f573"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G098.44+56.59.fits",
+    "sha256": "c9fefdcbf1b34d3f416ad67e098bc126a0e8221928e172e5c9d5ef89b8bc52c2"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/DE/PSZ2G040.58+77.12.fits",
+    "sha256": "50942cc71a5fbbba6f9a3edd0da66555460aff3b96f69170e0b5e18f2576074a"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/CHANDRA/DE/PSZ2G040.58+77.12CHANDRA.fits",
+    "sha256": "7d25873387680a9221281ab572ac5ddfa1459c4fe80c7f1333ad9203237b4038"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G045.13+67.78.fits",
+    "sha256": "d5103b37795746756420d42c18d73230fe9c4ed78cac6205702568875ae17b97"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/DE/PSZ2G045.87+57.70.fits",
+    "sha256": "e324d8f73b5beca87cbeae78e7902eb11a49f81ceee2b76a7e7e6cc71003df2c"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G048.75+53.18.fits",
+    "sha256": "e1da86530b6f46ebc2da6eeded6e72cbd6a1aaa0cd30e9d7e015ba7937f880a4"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/CHANDRA/NDE/PSZ2G048.75+53.18CHANDRA.fits",
+    "sha256": "6b660b6663bb94bf103244e3b8bf4ceeb8207b9a4aa0daff2684d2b45dd79934"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/DE/PSZ2G053.53+59.52.fits",
+    "sha256": "f6d7d1bc0459d2554d6a17d608ac304c8de4b99323ef80ea1c77ef418039668f"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/CHANDRA/DE/PSZ2G053.53+59.52CHANDRA.fits",
+    "sha256": "29477b2c8344d3e7768a31cfa3b0e0e357a0cffa8eb13ecec9d1fcd4ff1da43e"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G055.80+32.90.fits",
+    "sha256": "7dd96fe3756e1cd7f1266c2057d99ea33e3eca770732259d0ea6ac36d6bfe31d"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/DE/PSZ2G056.77+36.32.fits",
+    "sha256": "ef04d16a6266f0b0dc54afa72713d968a39c3899102e07274e47ec10d094924b"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/CHANDRA/DE/PSZ2G056.77+36.32CHANDRA.fits",
+    "sha256": "1c159f5a8e1b600d2122917683aeaaead42b5b1da9255035721b478cddc62a80"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G057.78+52.32.fits",
+    "sha256": "fdfdf004fe697a69eaaae6fbfb456a7f07f4d533f1f7db6a5c8fa375992bd81b"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/CHANDRA/NDE/PSZ2G057.78+52.32CHANDRA.fits",
+    "sha256": "ebd1e8d30f8dc2597160819f1be5e023e8d8809c86738a8dbcf2214beb7061b5"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G060.16+64.50.fits",
+    "sha256": "01b31aa37d0fdecd8ed373ce55bcc5b6fd748e82156a357feac149944ce3595e"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G067.52+34.75.fits",
+    "sha256": "c90f33635963fde923608b0fb6c38a81ba4a5e028803b9afc13674c9584ec384"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/CHANDRA/NDE/PSZ2G067.52+34.75CHANDRA.fits",
+    "sha256": "cce69745be2cf3821a51b3770251ac8778348410c016faf06e6a3527e983d7bb"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G068.36+81.81.fits",
+    "sha256": "f31ab51a5c590025b1867145358d3054a84daa3cd5b7caf3945535298f08617b"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/DE/PSZ2G071.39+59.54.fits",
+    "sha256": "46dce1fe231e6b773dc6154416d874c7984ddf330deeb5f8d6bddea01c9ba248"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/CHANDRA/DE/PSZ2G071.39+59.54CHANDRA.fits",
+    "sha256": "1b62ef20733fb59e64d37022723f22489c6280732e400cdcb7541ed5a2a88eb1"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/DE/PSZ2G081.02+50.57.fits",
+    "sha256": "4d5194e6f1ac649dfa76f3d7606cf9113ebe5a9c73095f10967a7f690895894a"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G095.00-37.14.fits",
+    "sha256": "8faf48c506def2f887814708dcd40f93c22f1ba7c4fe6cd449167f6f3e8bd0f3"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G098.38+77.22.fits",
+    "sha256": "c0b0a5981421942d7bb8fc6cece1b07ec9d6bba840ab4dd3b4e7a6a05829b827"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/DE/PSZ2G099.48+55.60.fits",
+    "sha256": "539fcfe2126047203a2a8d7f7c738cbe3c3ac64a76f4c2a0331402da75f7d44e"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/CHANDRA/DE/PSZ2G099.48+55.60CHANDRA.fits",
+    "sha256": "18334c5706bbf305cf1a26b1e5545e46872af2c190496ca4a6b842e8806bd2e3"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G100.22+33.81.fits",
+    "sha256": "eb98fc02737ec0a17539829415b8729fc1af4049b103a82352c5fe596f23d773"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G104.15-38.85.fits",
+    "sha256": "732bc210528d232cb2dafbdf6841b6317627e90a3a51af7c3fcb72c7ae38631d"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G105.82-38.36.fits",
+    "sha256": "9667181009a5c3d736ef44b8bca8c5a11142a11610f6316581aa66b474f9bef9"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/DE/PSZ2G106.61+66.71.fits",
+    "sha256": "6dde4202b6f171af46172885e4f7d117fb875f01c62c4ce9ef83c9c280e060e7"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/CHANDRA/DE/PSZ2G106.61+66.71CHANDRA.fits",
+    "sha256": "dfaa59bb1f3b427810f0bf346d40bd9d1996777b40edd1687ccf5704e1adb91d"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/DE/PSZ2G111.75+70.37.fits",
+    "sha256": "c06cebb91ca3efc63187b63b0d130f4b1c4c4b9c68fea9ff6242b58aa1b0b851"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/CHANDRA/DE/PSZ2G111.75+70.37CHANDRA.fits",
+    "sha256": "b927662f832b302eb4949848c491ce345f17e0f4021e9e8bb1a41e3fc2b13295"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G112.54+59.53.fits",
+    "sha256": "44a8b81f9eefae3eb99811eeb85fcc3e5480ee564a9de033a56a895f686c1c8b"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/DE/PSZ2G113.91-37.01.fits",
+    "sha256": "a3ad0c21fad5f0c3f3bd155e5e28eff90b45c476d0464c6859df20d4f87b0bc3"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/CHANDRA/DE/PSZ2G113.91-37.01CHANDRA.fits",
+    "sha256": "906b97e318b4d9442bbb1f6df29fdc9e3cb4ae485a2a0dfac1c9a29c4fa89555"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G115.58-44.56.fits",
+    "sha256": "0f404eb2fe43660cc316cb5d7d72195facab783a3d84a85c1e8472c7a69c01e0"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G126.20-33.17.fits",
+    "sha256": "29a191deb4a301f978ee56cd5ef77809f531d96e2136f67aaa972e7382fc34dc"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G127.50-30.52.fits",
+    "sha256": "8884956f4b8c6ca14b05e371f42a3b18a3e55d3152b09d74ba28201141c81c34"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G136.31+54.67.fits",
+    "sha256": "ad32bc4da96f8744548c31d66919a7137db996c3e22de3753f195e3b8ff4665a"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G137.58+53.88.fits",
+    "sha256": "d3e4da8d5ad7b8c6733fc3eceeaf954b1455b63b002171b07239b7be183dfe96"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/DE/PSZ2G138.32-39.82.fits",
+    "sha256": "9a2ade1ce678d0e6241962e351f735cfe05d304dd42b875f641c9ecf3c9ca0d1"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/CHANDRA/DE/PSZ2G138.32-39.82CHANDRA.fits",
+    "sha256": "2f9f2f14ba3006d982c839c85d6129f869fedd7d982335f46a6110da4db5f7c2"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G139.72-17.13.fits",
+    "sha256": "d4044b02dcc04ee66af426d0c4fc2cb198451a6dde789c07b41deab474c3b40c"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G141.98+69.31.fits",
+    "sha256": "6c241b22b5181f9e12b58e811e2abd331aca200d0c960fa9d2e16f7571a56b43"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G145.25+50.84.fits",
+    "sha256": "5602d44cd7674fb4d70992bdb609fcbfaddce7a09b04c5735a7bbd526a794f84"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G152.40+75.00.fits",
+    "sha256": "df96cb37a19e35ad2fb7428a1b3ac5499778eb30e06b7132ba4a418b25a33484"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G153.56+36.82.fits",
+    "sha256": "0aa1bca848beb1aab5fb3f05153f60d170558f7b87af59b774a50b31a013ca19"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G153.68+36.96.fits",
+    "sha256": "717beb98ec4cecd59773b3beb602c42f730c8e9151c43ff147e40e57d3a6935b"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G155.80+70.40.fits",
+    "sha256": "0c6cd49d6848bcf4c4e0409e520490822148d3941859e6d81b194ab0c7cace62"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/DE/PSZ2G160.83+81.66.fits",
+    "sha256": "6a68a862e1c650bdb8f3f309ef36bf9b8d356e106d7004ffea7a8ba7e9b757fc"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/CHANDRA/DE/PSZ2G160.83+81.66CHANDRA.fits",
+    "sha256": "827cc19c79243229ba9be69f30dff7696ab4b4118f4bf3436f0884f592d345cf"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/DE/PSZ2G165.06+54.13.fits",
+    "sha256": "16431840d50c65facb6e2ffacc84589058cf3ec7834be9e58a1423b8c1dca212"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/CHANDRA/DE/PSZ2G165.06+54.13CHANDRA.fits",
+    "sha256": "462d976caaf60b937b2cd5fc299ca889407d2d30eb16b518fe7a206c56188aef"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G178.94+56.00.fits",
+    "sha256": "98147db702a54ae0a9bc89f76400148a30e84dde42a06f7e45e840d18bd36695"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/DE/PSZ2G181.06+48.47.fits",
+    "sha256": "c0c2f3b6c330e4fd6b12fef19c3e767ede5cc2dc07ba0efcc4a8b84401ebb23e"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/CHANDRA/DE/PSZ2G181.06+48.47CHANDRA.fits",
+    "sha256": "3adb40e43af69a4d86ed2138178909a70a00380418fbdc0f096e6761577f20ee"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G191.57+58.88.fits",
+    "sha256": "c1f04502f3226984400e32f5b943d742c0ff9167235b42867beee5a24ba7f868"
+  },
+  {
+    "path": "scratch/data/PSZ2/classified/RAW/NDE/PSZ2G199.75+46.59.fits",
+    "sha256": "3e5f85a95f41c838f096a4d759cb9781b2a888d7709f0074b665bce216abc2d6"
+  }
+]
